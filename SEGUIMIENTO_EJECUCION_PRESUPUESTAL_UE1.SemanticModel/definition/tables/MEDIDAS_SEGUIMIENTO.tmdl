@@ -1,0 +1,69 @@
+table MEDIDAS_SEGUIMIENTO
+	lineageTag: 341f992b-c569-4abf-ac55-1fa779c6c778
+
+	measure 'SEGUIMIENTO CERTIFICADO' = CALCULATE(SUM(F_CERTIFICADO_GRP[MONTO_CERTIFICADO]))
+		lineageTag: e706b995-5982-4680-986f-69939767ccde
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SEGUIMIENTO COMP ANUAL' = CALCULATE(SUM(F_CERTIFICADO_GRP[MONTO_COMPROMISO_ANUAL]))
+		lineageTag: 6032c4f3-2cec-43f6-b711-5e59e958d4a5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SEGUIMIENTO SALDO CERTIFICADO' = MEDIDAS_SEGUIMIENTO[SEGUIMIENTO CERTIFICADO]-MEDIDAS_SEGUIMIENTO[SEGUIMIENTO COMP ANUAL]
+		lineageTag: ba0e712f-67d5-48d8-b5ff-af00ad927ec8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SEGUIMIENTO SALDO CERTIFICADO IND' = ```
+			
+			VAR SEL = SELECTEDVALUE(INDICADOR_SALDO[VALOR])
+			VAR CON_SALDO = CALCULATE(MEDIDAS_SEGUIMIENTO[SEGUIMIENTO SALDO CERTIFICADO],F_CERTIFICADO_GRP[FILTRO SALDO POSITIVO]=1)
+			VAR SIN_SALDO = CALCULATE(MEDIDAS_SEGUIMIENTO[SEGUIMIENTO SALDO CERTIFICADO],F_CERTIFICADO_GRP[FILTRO SALDO POSITIVO]=0)
+			RETURN SWITCH(SEL,1,CON_SALDO,0,SIN_SALDO,[SEGUIMIENTO SALDO CERTIFICADO])
+			
+			```
+		lineageTag: 2b4f62f6-2edc-4dc2-834f-b39612abacc7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MONTO COMPROMISO GRP' = CALCULATE(SUM(F_EXPEDIENTE_GRP[MONTO_COMPROMISO]))
+		lineageTag: 278a1e61-545f-4257-aef5-bc1139300c41
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MONTO DEVENGADO GRP' = CALCULATE(SUM(F_EXPEDIENTE_GRP[MONTO_DEVENGADO]))
+		lineageTag: 532014dc-8ef7-45e3-ac90-334fed902423
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MONTO GIRADO GRP' = CALCULATE(SUM(F_EXPEDIENTE_GRP[MONTO_GIRADO]))
+		lineageTag: 301a4a81-dfcb-4509-8cfa-9fccb34a8c69
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SALDO POR DEVENGAR' = [MONTO COMPROMISO GRP] - [MONTO DEVENGADO GRP]
+		lineageTag: 0268d21c-3437-4f26-97ac-1c144009e3ff
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Columna1
+		dataType: string
+		lineageTag: 05e3888a-02af-4fca-ba05-dc767fa5a928
+		summarizeBy: none
+		sourceColumn: Columna1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MEDIDAS_SEGUIMIENTO = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Columna1", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

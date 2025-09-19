@@ -1,0 +1,35 @@
+table REFRESHTIME
+	lineageTag: a3bf405c-1634-4c85-abb5-b14eda3d5d94
+
+	column Fecha
+		dataType: dateTime
+		formatString: d/mm/yyyy hh:nn:ss
+		lineageTag: 21da6ef4-0517-46e7-a971-2cdb947e724a
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		variation Variation
+			isDefault
+			relationship: 69b21c18-380d-4a08-ac82-5a52d315ea2d
+			defaultHierarchy: LocalDateTable_1a451bd8-3939-43a6-93b6-dcd3cf903926.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition REFRESHTIME-88fcfbde-1cd0-4c7d-b9e4-c3702d2180d1 = m
+		mode: import
+		source =
+				let
+				    Origen = DateTime.LocalNow(),
+				    #"Convertida en tabla" = #table(1, {{Origen}}),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Convertida en tabla",{{"Column1", "Fecha"}}),
+				    Fecha = #"Columnas con nombre cambiado"{0}[Fecha],
+				    #"Convertida en tabla1" = #table(1, {{Fecha}}),
+				    #"Columnas con nombre cambiado1" = Table.RenameColumns(#"Convertida en tabla1",{{"Column1", "Fecha"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Columnas con nombre cambiado1",{{"Fecha", type datetime}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,545 @@
+table MEDIDAS
+	lineageTag: 48287ed5-88f0-4699-9f29-0225b982f7a1
+
+	measure 'PORC AVANCE CERTIFICADO' = DIVIDE([TOTAL CERTIFICADO],[TOTAL PIM],0)
+		formatString: #,0.00\ %;-#,0.00\ %;#,0.00\ %
+		displayFolder: EJECUCION GASTO
+		lineageTag: 726320a6-d12b-4785-89a3-3cec38172e6a
+
+	measure 'PORC AVANCE COMP ANUAL' = DIVIDE([TOTAL COMP ANUAL],[TOTAL PIM],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: EJECUCION GASTO
+		lineageTag: 533a05ac-4d2a-438d-b230-8a6feaeb7e9e
+
+	measure 'PORC AVANCE COMPROMISO' = DIVIDE([TOTAL COMPROMISO],[TOTAL PIM],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: EJECUCION GASTO
+		lineageTag: 88d97757-1b7e-4b0c-9a87-335718fdb6f6
+
+	measure 'PORC AVANCE DEVENGADO' = DIVIDE([TOTAL DEVENGADO],[TOTAL PIM],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: EJECUCION GASTO
+		lineageTag: 8558fb31-c9c5-4e44-ba89-89a0894372f6
+
+	measure 'PORC AVANCE GIRADO' = DIVIDE([TOTAL GIRADO],[TOTAL PIM],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: EJECUCION GASTO
+		lineageTag: 89755311-e36f-474c-9a03-8a0ca610538c
+
+	measure 'TOTAL CERTIFICADO' = CALCULATE(SUM(EJECUCION_GASTO[NMEF_CERTIFICACION]))
+		formatString: #,0.00
+		displayFolder: EJECUCION GASTO
+		lineageTag: 2362af4d-c91b-426b-9196-a64e49ebec38
+
+	measure 'TOTAL COMP ANUAL' = CALCULATE(SUM(EJECUCION_GASTO[NMEF_COMPROMISO_ANUAL]))
+		formatString: #,0.00
+		displayFolder: EJECUCION GASTO
+		lineageTag: 200133b3-d999-43ff-9660-60ec7080eafa
+
+	measure 'TOTAL COMPROMISO' = CALCULATE(SUM(EJECUCION_GASTO[NMEF_COMPROMISO]))
+		formatString: #,0.00
+		displayFolder: EJECUCION GASTO
+		lineageTag: 485220aa-e02b-4c42-9f7e-dae03201f486
+
+	measure 'TOTAL DEVENGADO' = CALCULATE(SUM(EJECUCION_GASTO[NMEF_DEVENGADO]))
+		formatString: #,0.00
+		displayFolder: EJECUCION GASTO
+		lineageTag: 647fcedf-331a-4a2f-b909-f48671fb7db0
+
+	measure 'TOTAL GIRADO' = CALCULATE(SUM(EJECUCION_GASTO[NMEF_GIRADO]))
+		formatString: #,0.00
+		displayFolder: EJECUCION GASTO
+		lineageTag: c60ccfc0-699f-45f7-a289-a6dc61ea2734
+
+	measure 'TOTAL PIM' = CALCULATE(SUM(EJECUCION_GASTO[NMEF_PIM]))
+		formatString: #,0
+		displayFolder: EJECUCION GASTO
+		lineageTag: afa8004c-5816-45fe-9c8b-ee046ed9ef6e
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'TOTAL PIA' = CALCULATE(SUM(EJECUCION_GASTO[NMEF_PIA]))
+		formatString: #,0
+		displayFolder: EJECUCION GASTO
+		lineageTag: 767db4f8-e557-44eb-8701-6dd7e58dbbde
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'FUENTE DE DATOS' = "FUENTE DE DATOS : SIAF CLIENTE AL "&format([MAX FECHA],"dd/mm/yyyy")
+		lineageTag: 791831aa-1f39-43b0-b8df-7df8672890c4
+
+	measure 'TOTAL PIA INGRESO' = CALCULATE(SUM(EJECUCION_INGRESO[NMEF_PIA]))
+		displayFolder: EJECUCION INGRESO
+		lineageTag: 78b518a1-dbea-452e-9dd7-131ec8835501
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TOTAL PIM INGRESO' = CALCULATE(SUM(EJECUCION_INGRESO[NMEF_PIM]))
+		displayFolder: EJECUCION INGRESO
+		lineageTag: ea606827-431f-41ad-bac9-68a7853050f0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TOTAL RECAUDADO' = CALCULATE(SUM(EJECUCION_INGRESO[NMEF_RECAUDADO]))
+		displayFolder: EJECUCION INGRESO
+		lineageTag: 3a673b74-3d42-4ce0-b37d-80462d136552
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TOT PIM' = CALCULATE(SUM(PIM[monto]))
+		formatString: #,0.00
+		lineageTag: 1c6241a7-5452-4b28-b415-ff584a63cae1
+
+		changedProperty = FormatString
+
+	measure 'SALDO CERTIFICADO' = [TOTAL F_CERTIFICADO] - [TOTAL F_COMP_ANUAL]
+		displayFolder: F_CERTIFICADO
+		lineageTag: 56b77814-20b9-4158-90d3-be6aedb9939a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TOTAL F_CERTIFICADO' = CALCULATE(SUM(F_CERTIFICADO[NMEF_MONTO_CERTIFICADO]))
+		displayFolder: F_CERTIFICADO
+		lineageTag: 0001399b-1779-475d-acc6-5c3a8f17d0a7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TOTAL F_COMP_ANUAL' = CALCULATE(SUM(F_CERTIFICADO[NMEF_MONTO_COMPROMETIDO_ANUAL]))
+		displayFolder: F_CERTIFICADO
+		lineageTag: c167f243-095a-4d58-ae79-1c67e7716c17
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TOT AL MES CERTIFICADO' = ```
+			
+			 VAR MesSeleccionado = SELECTEDVALUE(CALENDARIO[Mes Número])
+			 RETURN 
+			     CALCULATE(SUM(F_CERTIFICADO[NMEF_MONTO_CERTIFICADO]),ALL(CALENDARIO[Mes Número]),CALENDARIO[Mes Número]<=MesSeleccionado)
+			```
+		displayFolder: F_CERTIFICADO
+		lineageTag: 884496f5-ae44-4a3a-8162-f327e8606a22
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'COMPROMISO TOTAL' = CALCULATE(SUM(F_EXPEDIENTE[NMEF_MONTO_NACIONAL]),F_EXPEDIENTE[FASE NOMBRE]="COMPROMISO")
+		displayFolder: F_EXPEDIENTE
+		lineageTag: 9ad64532-c7d5-41b0-a699-0de43f3ff857
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'DEVENGADO TOTAL' = CALCULATE(SUM(F_EXPEDIENTE[NMEF_MONTO_NACIONAL]),F_EXPEDIENTE[FASE NOMBRE]="DEVENGADO")
+		displayFolder: F_EXPEDIENTE
+		lineageTag: fb77bd8a-0d99-4c95-b6cb-83da6d58797a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'GIRADO TOTAL' = CALCULate(SUM(F_EXPEDIENTE[NMEF_MONTO_NACIONAL]),F_EXPEDIENTE[FASE NOMBRE]="GIRADO")
+		displayFolder: F_EXPEDIENTE
+		lineageTag: b1cfdf7c-2f20-4f8f-810c-d1d2ded6b726
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'RENDIDO TOTAL' = CALCULATE(SUM(F_EXPEDIENTE[NMEF_MONTO_NACIONAL]),F_EXPEDIENTE[FASE NOMBRE]="RENDIDO")
+		displayFolder: F_EXPEDIENTE
+		lineageTag: d2039ade-e1b7-4f8d-b340-d10776695608
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'DETERMINADO TOTAL' = CALCULATE(SUM(F_EXPEDIENTE[NMEF_MONTO_NACIONAL]),F_EXPEDIENTE[FASE NOMBRE]="DETERMINADO")
+		displayFolder: F_EXPEDIENTE
+		lineageTag: 7027db00-544c-459c-a103-3ea89f2d84de
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'RECAUDADO TOTAL' = CALCULATE(SUM(F_EXPEDIENTE[NMEF_MONTO_NACIONAL]),F_EXPEDIENTE[FASE NOMBRE]="RECAUDADO")
+		displayFolder: F_EXPEDIENTE
+		lineageTag: a000a728-1693-43a3-bb66-120590cc335e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PENDIENTE DEVENGAR' = [COMPROMISO TOTAL] - [DEVENGADO TOTAL]
+		displayFolder: F_EXPEDIENTE
+		lineageTag: ce3d3313-5d4a-45dd-b7dc-c75f9261a4a9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PENDIENTE GIRAR' = [DEVENGADO TOTAL] - [GIRADO TOTAL]
+		displayFolder: F_EXPEDIENTE
+		lineageTag: 4ede41de-22c6-419e-8e40-78f9ab8a6f4b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TOT PIA' = CALCULATE(SUM(PIM[monto]),PIM[tipo_modificacion]="000")
+		formatString: #,0
+		lineageTag: c260e893-f723-4fd8-9444-22440429d8f6
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'PROVEEDOR SELECCIONADO' = SELECTEDVALUE(F_EXPEDIENTE[PROVEEDOR NOMBRE])
+		displayFolder: F_EXPEDIENTE
+		lineageTag: 7b78dc1f-4efc-4ce9-8cfc-76fdf3c9e509
+
+	measure 'SALDO PIM COMPROMISO' = [TOTAL PIM] - [COMPROMISO TOTAL]
+		displayFolder: EJECUCION GASTO
+		lineageTag: 355a7d29-4a42-4fe1-9b69-b80cb022e9b1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SALDO PIM CERTIFICADO' = [TOTAL PIM] - [TOTAL CERTIFICADO]
+		formatString: #,0.00
+		displayFolder: EJECUCION GASTO
+		lineageTag: 8bce24a6-35d2-47bc-9533-d34cf9320a7b
+
+	measure 'SALDO PIM COMP MENSUAL' = [TOTAL PIM] - [TOTAL COMPROMISO]
+		formatString: #,0.00
+		displayFolder: EJECUCION GASTO
+		lineageTag: 61bf5358-1c27-4997-b9c1-bb67c4adea0c
+
+	measure 'SALDO PIM DEVENGADO' = [TOTAL PIM] - [TOTAL DEVENGADO]
+		formatString: #,0.00
+		displayFolder: EJECUCION GASTO
+		lineageTag: 5c3b6333-cb8a-4091-b4fa-4bdaf14fff12
+
+	measure 'SALDO PIM VS COMPROMISO ANUAL' = [TOTAL PIM] - [TOTAL COMP ANUAL]
+		displayFolder: EJECUCION GASTO
+		lineageTag: 1a458cc8-4440-4847-83ec-d6dddf097a7f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SALDO PIM GIRADO' = [TOTAL DEVENGADO] - [TOTAL GIRADO]
+		formatString: #,0.00
+		displayFolder: EJECUCION GASTO
+		lineageTag: a0650c9d-3b23-4894-a743-d5b8fbb9cbf3
+
+	measure 'MONTO EJECUTADO' = ```
+			
+			  VAR psel = SELECTEDVALUE('SELECCION GASTOS'[Valores])
+			  VAR pCalculo = IF(PSEL=1,CALCULATE(SUM(EJECUCION_GASTO[NMEF_CERTIFICACION])),IF(PSEL=2,CALCULATE(SUM(EJECUCION_GASTO[NMEF_COMPROMISO_ANUAL])),IF(PSEL=3,CALCULATE(SUM(EJECUCION_GASTO[NMEF_COMPROMISO])),IF(PSEL=4,CALCULATE(sum(EJECUCION_GASTO[NMEF_DEVENGADO])),IF(PSEL=5,caLCULATE(SUM(EJECUCION_GASTO[NMEF_GIRADO])))))))
+			  RETURN pCalculo
+			```
+		displayFolder: EJECUCION GASTO
+		lineageTag: 6f20a87e-ba05-4072-bf0e-5ceed7c5491f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MONTO EJECUTADO 01' = ```
+			
+			  VAR psel = SELECTEDVALUE('SELECCION GASTOS'[Valores])
+			  VAR pCalculo = IF(PSEL=1,CALCULATE(SUM(EJECUCION_GASTO[NMEF_CERTIFICACION_01])),IF(PSEL=2,CALCULATE(SUM(EJECUCION_GASTO[NMEF_COMPROMISO_ANUAL_01])),IF(PSEL=3,CALCULATE(SUM(EJECUCION_GASTO[NMEF_COMPROMISO_01])),IF(PSEL=4,CALCULATE(sum(EJECUCION_GASTO[NMEF_DEVENGADO_01])),IF(PSEL=5,caLCULATE(SUM(EJECUCION_GASTO[NMEF_GIRADO_01])))))))
+			  RETURN pCalculo
+			```
+		displayFolder: EJECUCION GASTO
+		lineageTag: c98a5a63-24a9-45d1-ab25-bffc9ba64a9e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MONTO EJECUTADO 02' = ```
+			
+			  VAR psel = SELECTEDVALUE('SELECCION GASTOS'[Valores])
+			  VAR pCalculo = IF(PSEL=1,CALCULATE(SUM(EJECUCION_GASTO[NMEF_CERTIFICACION_02])),IF(PSEL=2,CALCULATE(SUM(EJECUCION_GASTO[NMEF_COMPROMISO_ANUAL_02])),IF(PSEL=3,CALCULATE(SUM(EJECUCION_GASTO[NMEF_COMPROMISO_02])),IF(PSEL=4,CALCULATE(sum(EJECUCION_GASTO[NMEF_DEVENGADO_02])),IF(PSEL=5,caLCULATE(SUM(EJECUCION_GASTO[NMEF_GIRADO_02])))))))
+			  RETURN pCalculo
+			```
+		displayFolder: EJECUCION GASTO
+		lineageTag: abcc732c-59f9-4e7a-bc35-418f1510b33e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MONTO EJECUTADO 03' = ```
+			
+			  VAR psel = SELECTEDVALUE('SELECCION GASTOS'[Valores])
+			  VAR pCalculo = IF(PSEL=1,CALCULATE(SUM(EJECUCION_GASTO[NMEF_CERTIFICACION_03])),IF(PSEL=2,CALCULATE(SUM(EJECUCION_GASTO[NMEF_COMPROMISO_ANUAL_03])),IF(PSEL=3,CALCULATE(SUM(EJECUCION_GASTO[NMEF_COMPROMISO_03])),IF(PSEL=4,CALCULATE(sum(EJECUCION_GASTO[NMEF_DEVENGADO_03])),IF(PSEL=5,caLCULATE(SUM(EJECUCION_GASTO[NMEF_GIRADO_03])))))))
+			  RETURN pCalculo
+			```
+		displayFolder: EJECUCION GASTO
+		lineageTag: e79d1d0a-4b95-4a6b-8554-c7b0f440e5b3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MONTO EJECUTADO 04' = ```
+			
+			  VAR psel = SELECTEDVALUE('SELECCION GASTOS'[Valores])
+			  VAR pCalculo = IF(PSEL=1,CALCULATE(SUM(EJECUCION_GASTO[NMEF_CERTIFICACION_04])),IF(PSEL=2,CALCULATE(SUM(EJECUCION_GASTO[NMEF_COMPROMISO_ANUAL_04])),IF(PSEL=3,CALCULATE(SUM(EJECUCION_GASTO[NMEF_COMPROMISO_04])),IF(PSEL=4,CALCULATE(sum(EJECUCION_GASTO[NMEF_DEVENGADO_04])),IF(PSEL=5,caLCULATE(SUM(EJECUCION_GASTO[NMEF_GIRADO_04])))))))
+			  RETURN pCalculo
+			```
+		displayFolder: EJECUCION GASTO
+		lineageTag: 555693fb-3345-44a3-b9a0-066166ba158a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MONTO EJECUTADO 05' = ```
+			
+			  VAR psel = SELECTEDVALUE('SELECCION GASTOS'[Valores])
+			  VAR pCalculo = IF(PSEL=1,CALCULATE(SUM(EJECUCION_GASTO[NMEF_CERTIFICACION_05])),IF(PSEL=2,CALCULATE(SUM(EJECUCION_GASTO[NMEF_COMPROMISO_ANUAL_05])),IF(PSEL=3,CALCULATE(SUM(EJECUCION_GASTO[NMEF_COMPROMISO_05])),IF(PSEL=4,CALCULATE(sum(EJECUCION_GASTO[NMEF_DEVENGADO_05])),IF(PSEL=5,caLCULATE(SUM(EJECUCION_GASTO[NMEF_GIRADO_05])))))))
+			  RETURN pCalculo
+			```
+		displayFolder: EJECUCION GASTO
+		lineageTag: 49b18a86-8ac4-41d9-b0ad-73f89bfe07fb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MONTO EJECUTADO 06' = ```
+			
+			  VAR psel = SELECTEDVALUE('SELECCION GASTOS'[Valores])
+			  VAR pCalculo = IF(PSEL=1,CALCULATE(SUM(EJECUCION_GASTO[NMEF_CERTIFICACION_06])),IF(PSEL=2,CALCULATE(SUM(EJECUCION_GASTO[NMEF_COMPROMISO_ANUAL_06])),IF(PSEL=3,CALCULATE(SUM(EJECUCION_GASTO[NMEF_COMPROMISO_06])),IF(PSEL=4,CALCULATE(sum(EJECUCION_GASTO[NMEF_DEVENGADO_06])),IF(PSEL=5,caLCULATE(SUM(EJECUCION_GASTO[NMEF_GIRADO_06])))))))
+			  RETURN pCalculo
+			```
+		displayFolder: EJECUCION GASTO
+		lineageTag: 54cc4e74-dfe8-420b-9317-10bd9b810c5b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MONTO EJECUTADO 07' = ```
+			
+			  VAR psel = SELECTEDVALUE('SELECCION GASTOS'[Valores])
+			  VAR pCalculo = IF(PSEL=1,CALCULATE(SUM(EJECUCION_GASTO[NMEF_CERTIFICACION_07])),IF(PSEL=2,CALCULATE(SUM(EJECUCION_GASTO[NMEF_COMPROMISO_ANUAL_07])),IF(PSEL=3,CALCULATE(SUM(EJECUCION_GASTO[NMEF_COMPROMISO_07])),IF(PSEL=4,CALCULATE(sum(EJECUCION_GASTO[NMEF_DEVENGADO_07])),IF(PSEL=5,caLCULATE(SUM(EJECUCION_GASTO[NMEF_GIRADO_07])))))))
+			  RETURN pCalculo
+			```
+		displayFolder: EJECUCION GASTO
+		lineageTag: 9aee5beb-ff5c-4d9a-81be-abeae3c1ecea
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MONTO EJECUTADO 08' = ```
+			
+			  VAR psel = SELECTEDVALUE('SELECCION GASTOS'[Valores])
+			  VAR pCalculo = IF(PSEL=1,CALCULATE(SUM(EJECUCION_GASTO[NMEF_CERTIFICACION_08])),IF(PSEL=2,CALCULATE(SUM(EJECUCION_GASTO[NMEF_COMPROMISO_ANUAL_08])),IF(PSEL=3,CALCULATE(SUM(EJECUCION_GASTO[NMEF_COMPROMISO_08])),IF(PSEL=4,CALCULATE(sum(EJECUCION_GASTO[NMEF_DEVENGADO_08])),IF(PSEL=5,caLCULATE(SUM(EJECUCION_GASTO[NMEF_GIRADO_08])))))))
+			  RETURN pCalculo
+			```
+		displayFolder: EJECUCION GASTO
+		lineageTag: 80f096d5-9477-4ceb-a2a5-9fedbfc04ade
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MONTO EJECUTADO 09' = ```
+			
+			  VAR psel = SELECTEDVALUE('SELECCION GASTOS'[Valores])
+			  VAR pCalculo = IF(PSEL=1,CALCULATE(SUM(EJECUCION_GASTO[NMEF_CERTIFICACION_09])),IF(PSEL=2,CALCULATE(SUM(EJECUCION_GASTO[NMEF_COMPROMISO_ANUAL_09])),IF(PSEL=3,CALCULATE(SUM(EJECUCION_GASTO[NMEF_COMPROMISO_09])),IF(PSEL=4,CALCULATE(sum(EJECUCION_GASTO[NMEF_DEVENGADO_09])),IF(PSEL=5,caLCULATE(SUM(EJECUCION_GASTO[NMEF_GIRADO_09])))))))
+			  RETURN pCalculo
+			```
+		displayFolder: EJECUCION GASTO
+		lineageTag: db94f1f7-b352-47fb-92a3-71f088a0aee9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MONTO EJECUTADO 10' = ```
+			
+			  VAR psel = SELECTEDVALUE('SELECCION GASTOS'[Valores])
+			  VAR pCalculo = IF(PSEL=1,CALCULATE(SUM(EJECUCION_GASTO[NMEF_CERTIFICACION_10])),IF(PSEL=2,CALCULATE(SUM(EJECUCION_GASTO[NMEF_COMPROMISO_ANUAL_10])),IF(PSEL=3,CALCULATE(SUM(EJECUCION_GASTO[NMEF_COMPROMISO_10])),IF(PSEL=4,CALCULATE(sum(EJECUCION_GASTO[NMEF_DEVENGADO_10])),IF(PSEL=5,caLCULATE(SUM(EJECUCION_GASTO[NMEF_GIRADO_10])))))))
+			  RETURN pCalculo
+			```
+		displayFolder: EJECUCION GASTO
+		lineageTag: 17e75e13-3ecb-4f52-90b1-7ce815c4f367
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MONTO EJECUTADO 11' = ```
+			
+			  VAR psel = SELECTEDVALUE('SELECCION GASTOS'[Valores])
+			  VAR pCalculo = IF(PSEL=1,CALCULATE(SUM(EJECUCION_GASTO[NMEF_CERTIFICACION_11])),IF(PSEL=2,CALCULATE(SUM(EJECUCION_GASTO[NMEF_COMPROMISO_ANUAL_11])),IF(PSEL=3,CALCULATE(SUM(EJECUCION_GASTO[NMEF_COMPROMISO_11])),IF(PSEL=4,CALCULATE(sum(EJECUCION_GASTO[NMEF_DEVENGADO_11])),IF(PSEL=5,caLCULATE(SUM(EJECUCION_GASTO[NMEF_GIRADO_11])))))))
+			  RETURN pCalculo
+			```
+		displayFolder: EJECUCION GASTO
+		lineageTag: 2e1ad70c-619a-4cbd-ac2f-ba2869c4df0f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MONTO EJECUTADO 12' = ```
+			
+			  VAR psel = SELECTEDVALUE('SELECCION GASTOS'[Valores])
+			  VAR pCalculo = IF(PSEL=1,CALCULATE(SUM(EJECUCION_GASTO[NMEF_CERTIFICACION_12])),IF(PSEL=2,CALCULATE(SUM(EJECUCION_GASTO[NMEF_COMPROMISO_ANUAL_12])),IF(PSEL=3,CALCULATE(SUM(EJECUCION_GASTO[NMEF_COMPROMISO_12])),IF(PSEL=4,CALCULATE(sum(EJECUCION_GASTO[NMEF_DEVENGADO_12])),IF(PSEL=5,caLCULATE(SUM(EJECUCION_GASTO[NMEF_GIRADO_12])))))))
+			  RETURN pCalculo
+			```
+		displayFolder: EJECUCION GASTO
+		lineageTag: 051135f4-1534-40f0-a4c4-a83ec5e4969f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TOT PIM INDICADOR' =
+			
+			VAR SEL = SELECTEDVALUE(CALENDARIO[Mes Número])
+			VAR IND = SELECTEDVALUE(INDICADOR[VALOR])
+			VAR SELX = IF(ISBLANK(SEL),12,SEL)
+			VAR TOTAL = SWITCH(IND,1,[TOT PIM],2,CALCULATE([TOT PIM],FILTER(ALL(CALENDARIO),CALENDARIO[Mes Número]<=SELX)),[TOT PIM])
+			RETURN TOTAL
+		formatString: #,0.00
+		lineageTag: 576c7618-f709-4b2b-911a-a7951c3020e9
+
+		changedProperty = FormatString
+
+	measure 'PORC AVANCE EJECUTADO' = DIVIDE([MONTO EJECUTADO],[TOTAL PIM],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: EJECUCION GASTO
+		lineageTag: c5a6c526-c817-4bcb-a965-e2e1beeecbf3
+
+		changedProperty = FormatString
+
+	measure 'PAGADO TOTAL' = CALCULate(SUM(F_EXPEDIENTE[NMEF_MONTO_NACIONAL]),F_EXPEDIENTE[FASE NOMBRE]="PAGADO")
+		displayFolder: F_EXPEDIENTE
+		lineageTag: 2ace2ffc-8644-4552-b7aa-5b0e24388734
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PENDIENTE PAGAR' = [GIRADO TOTAL] - [PAGADO TOTAL]
+		displayFolder: F_EXPEDIENTE
+		lineageTag: 1072d247-3d1a-40de-81db-cab17ae1b0cc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'COMPROMISO TOTAL X MES' = CALCULATE([COMPROMISO TOTAL],USERELATIONSHIP(CALENDARIO[Fecha],F_EXPEDIENTE[FECHA_DOC]))
+		displayFolder: F_EXPEDIENTE
+		lineageTag: b1f13606-8b41-46cf-97b8-ada8747716d9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'DEVENGADO TOTAL X MES' = CALCULATE([DEVENGADO TOTAL],USERELATIONSHIP(CALENDARIO[Fecha],F_EXPEDIENTE[FECHA_DOC]))
+		displayFolder: F_EXPEDIENTE
+		lineageTag: f9137858-c0b9-495e-b24f-e38256133de0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'GIRADO TOTAL X MES' = CALCULATE([GIRADO TOTAL],USERELATIONSHIP(CALENDARIO[Fecha],F_EXPEDIENTE[FECHA_DOC]))
+		displayFolder: F_EXPEDIENTE
+		lineageTag: 5156d594-6a3e-4bdb-a249-4f3d91770ccc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TOTAL F_CERTIFICADO X NES' = CALCULATE([TOTAL CERTIFICADO],USERELATIONSHIP(CALENDARIO[Fecha],F_CERTIFICADO[Dmef_fecha_doc]))
+		displayFolder: F_CERTIFICADO
+		lineageTag: 04f52f5a-fd49-4287-8684-575f56b6be94
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MAX FECHA' = CALCULATE(MAX(F_EXPEDIENTE[dmef_fecha_bd_oracle]))
+		formatString: General Date
+		displayFolder: F_EXPEDIENTE
+		lineageTag: ecec3d74-84bd-481c-a011-8dd6880ce524
+
+	measure 'FUENTE DE DATOS REFRESH' = "FUENTE DE DATOS : SIAF CLIENTE AL "&FORMAT(MIN(REFRESHTIME[Fecha])- TIME(5,0,0),"dd/mm/yyyy hh:nn:ss AMPM")
+		lineageTag: 2bf040ec-b384-47fb-82a5-397c87dc2625
+
+	measure 'IND SALDO' = IF([SALDO CERTIFICADO]>0,1,0)
+		formatString: 0
+		displayFolder: F_CERTIFICADO
+		lineageTag: 4e223501-6773-4298-9221-aed21e8277ca
+
+	measure 'SALDO CERTIFICADO IND' = ```
+			
+			 VAR SEL = SELECTEDVALUE(INDICADOR_SALDO[VALOR])
+			 VAR CON_SALDO=CALCULATE([SEGUIMIENTO SALDO CERTIFICADO],FILTER(F_CERTIFICADO_GRP,F_CERTIFICADO_GRP[MONTO SALDO]>0))
+			 VAR SIN_SALDO=CALCULATE([SEGUIMIENTO SALDO CERTIFICADO],FILTER(F_CERTIFICADO_GRP,F_CERTIFICADO_GRP[MONTO SALDO]=0))
+			 RETURN  SWITCH(sel,1,CON_SALDO,0,SIN_SALDO,[SEGUIMIENTO SALDO CERTIFICADO])
+			```
+		lineageTag: 308ff95f-3b3c-4092-ae84-dbc6bbd68ffc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PENDIENTE X DEVENGAR' = [TOTAL COMPROMISO] - [TOTAL DEVENGADO]
+		formatString: #,0.00
+		displayFolder: EJECUCION GASTO
+		lineageTag: 561fc25f-2503-44c5-a125-6fffc1fa111a
+
+	measure 'PENDIENTE COMP.ANUAL' = [TOTAL CERTIFICADO] - [TOTAL COMP ANUAL]
+		formatString: #,0.00
+		displayFolder: EJECUCION GASTO
+		lineageTag: 8865e282-65aa-4809-9c11-5f3f9ab6db7c
+
+	measure 'PENDIENTE COMP ANUAL' = [TOTAL CERTIFICADO] - [TOTAL COMP ANUAL]
+		displayFolder: EJECUCION GASTO
+		lineageTag: 9220e138-3122-46ea-9a48-7523c96d1786
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PENDIENTE COMP. MENSUAL' = [TOTAL COMP ANUAL] - [TOTAL COMPROMISO]
+		formatString: #,0.00
+		displayFolder: EJECUCION GASTO
+		lineageTag: 80ee27d1-9c13-4979-ba02-260414a04707
+
+	measure 'TOTAL CERTIFICADO GRP' = CALCULATE(SUM(F_CERTIFICADO_GRP[MONTO_CERTIFICADO]))
+		formatString: #,0.00
+		displayFolder: CERTIFICADO_GRP
+		lineageTag: 946437f6-f93f-40e9-8042-b651ed9b4083
+
+	measure 'TOTAL COMP ANUAL GRP' = CALCULATE(SUM(F_CERTIFICADO_GRP[MONTO_COMPROMISO_ANUAL]))
+		formatString: #,0.00
+		displayFolder: CERTIFICADO_GRP
+		lineageTag: 40ff9ce0-8c7c-4aeb-bbe1-555d0d032ec5
+
+	measure 'TOTAL COMPROMISO GRP' = CALCULATE(SUM(F_EXPEDIENTE_GRP[MONTO_COMPROMISO]))
+		formatString: #,0.00
+		displayFolder: CERTIFICADO_GRP
+		lineageTag: 96e812cd-1443-4ca5-a93e-1cd34b0e74c6
+
+	measure 'TOTAL DEVENGADO GRP' = CALCULATE(SUM(F_EXPEDIENTE_GRP[MONTO_DEVENGADO]))
+		formatString: #,0.00
+		displayFolder: CERTIFICADO_GRP
+		lineageTag: 9d263374-4109-45d0-8f7d-6b3c0d6dd88e
+
+	measure 'SALDO PIM CERTIFICADO GRP' = [TOTAL PIM] - [TOTAL CERTIFICADO GRP]
+		formatString: #,0.00
+		displayFolder: CERTIFICADO_GRP
+		lineageTag: 486afbff-247e-42ae-b523-420ac8617f89
+
+	measure 'PENDIENTE COMP ANUAL GRP' = [TOTAL CERTIFICADO GRP] - [TOTAL COMP ANUAL GRP]
+		formatString: #,0.00
+		displayFolder: CERTIFICADO_GRP
+		lineageTag: d5c87ebb-e265-43f6-9f78-1c1f26ed3137
+
+	measure 'PENDIENTE COMP. MENSUAL GRP' = [TOTAL COMP ANUAL GRP] - [TOTAL COMPROMISO GRP]
+		formatString: #,0.00
+		displayFolder: CERTIFICADO_GRP
+		lineageTag: b3f8d02c-1b23-426f-a71b-4299494adb1d
+
+	measure 'PENDIENTE X DEVENGAR GRP' = [TOTAL COMPROMISO GRP] - [TOTAL DEVENGADO GRP]
+		formatString: #,0.00
+		displayFolder: CERTIFICADO_GRP
+		lineageTag: 091c4f0a-cc4e-46f9-81ee-341c284471ab
+
+	measure 'SALDO X DEVENGAR' = [TOTAL COMPROMISO] - [TOTAL DEVENGADO]
+		formatString: #,0.00
+		displayFolder: EJECUCION GASTO
+		lineageTag: 1fa47aa4-8803-4cc2-a23c-4977c6c54b14
+
+	measure 'SALDO POR GIRAR' = [TOTAL DEVENGADO] - [TOTAL GIRADO]
+		formatString: #,0.00
+		displayFolder: EJECUCION GASTO
+		lineageTag: 4bc7d7dd-affa-425b-9e78-5fba1db6b8f0
+
+	measure '% AV DEVENGADO' = DIVIDE([DEVENGADO TOTAL], [COMPROMISO TOTAL],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: F_EXPEDIENTE
+		lineageTag: 6b6f8d8c-2838-454b-8b44-f3746bf8a62b
+
+	measure '% AV GIRADO' = DIVIDE([GIRADO TOTAL], [COMPROMISO TOTAL],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: F_EXPEDIENTE
+		lineageTag: 313d7f10-0268-4446-becc-1129acaad677
+
+	measure 'MONTO CONTRATO PS' = CALCULATE(SUM(CONTRATO_PS[nmef_monto_contrato]))
+		displayFolder: CONTRATO PS
+		lineageTag: 6090a617-1a5f-40e3-9a38-5f3601e7647e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% AV DEV CONTRATO PS' = DIVIDE('MEDIDAS CONTRATO'[TOTAL DEVENGADO CONTRATO_PS], [MONTO CONTRATO PS],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: CONTRATO PS
+		lineageTag: 784449d6-3fbe-4a6a-a20d-d96ec9f09f12
+
+	column Columna
+		isHidden
+		formatString: 0
+		lineageTag: 7bb0b803-ca0e-4e11-8fff-425dab8e7cbb
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Columna]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MEDIDAS-9554e3aa-f4a4-4f09-acbe-5a45c389c3a7 = calculated
+		mode: import
+		source = Row("Columna", BLANK())
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

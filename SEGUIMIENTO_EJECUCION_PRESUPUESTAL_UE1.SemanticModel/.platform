@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SEGUIMIENTO_EJECUCION_PRESUPUESTAL_UE1"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "14af7070-0cb8-4e1f-9289-67f870e7eea4"
+  }
+}

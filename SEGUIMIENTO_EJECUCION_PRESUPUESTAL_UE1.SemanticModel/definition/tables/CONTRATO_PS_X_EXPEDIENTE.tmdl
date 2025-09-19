@@ -1,0 +1,110 @@
+table CONTRATO_PS_X_EXPEDIENTE
+	lineageTag: 21fe3ba8-5311-4d77-b124-2f90bb79dc2d
+
+	column NMEF_MONTO_NACIONAL
+		dataType: double
+		lineageTag: d8802bba-036d-41eb-8238-4391a54f598a
+		summarizeBy: sum
+		sourceColumn: NMEF_MONTO_NACIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PK_CONTRATO_PS = CONTRATO_PS_X_EXPEDIENTE[CMEF_SEC_EJEC]&CONTRATO_PS_X_EXPEDIENTE[CMEF_ID_PROCESO]&CONTRATO_PS_X_EXPEDIENTE[CMEF_ID_CONTRATO]
+		lineageTag: 9d6dabae-8bcc-40f8-844c-9fc6731c6e7a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'REGISTRO SIAF' = CONTRATO_PS_X_EXPEDIENTE[CMEF_ANO_EJE]&"-"&CONTRATO_PS_X_EXPEDIENTE[CMEF_EXPEDIENTE]
+		lineageTag: 6ceccf33-9827-4f83-9672-bb01ef325817
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ano_eje
+		dataType: string
+		lineageTag: c4010547-f89c-4f9b-9917-6e36d42b8f36
+		summarizeBy: none
+		sourceColumn: cmef_ano_eje
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_ejec
+		dataType: string
+		lineageTag: 2d558b56-1698-4a14-8ff2-3d513d64e85c
+		summarizeBy: none
+		sourceColumn: cmef_sec_ejec
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_expediente
+		dataType: string
+		lineageTag: d78a4d74-983a-44e4-b73d-35b3176f9fdf
+		summarizeBy: none
+		sourceColumn: cmef_expediente
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ciclo
+		dataType: string
+		lineageTag: bcbfcc78-7a76-4112-8e29-d5c497d6386c
+		summarizeBy: none
+		sourceColumn: cmef_ciclo
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fase
+		dataType: string
+		lineageTag: 86bbcda7-610d-4e45-afb6-4bf9e8bcb060
+		summarizeBy: none
+		sourceColumn: cmef_fase
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ
+		dataType: string
+		lineageTag: 9ef875a9-f1ca-4825-aaac-656b7c372045
+		summarizeBy: none
+		sourceColumn: cmef_fuente_financ
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_ejec_contrato
+		dataType: string
+		lineageTag: 06f84dcc-9b76-4dee-85c3-50195e633cf0
+		summarizeBy: none
+		sourceColumn: cmef_sec_ejec_contrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_id_proceso
+		dataType: string
+		lineageTag: bb78f694-d78e-458c-a1ab-fb9549d006f4
+		summarizeBy: none
+		sourceColumn: cmef_id_proceso
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_id_contrato
+		dataType: string
+		lineageTag: baecec38-ced2-49c4-9cb9-6586fafa2bcc
+		summarizeBy: none
+		sourceColumn: cmef_id_contrato
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CONTRATO_PS_X_EXPEDIENTE-544b5e57-766b-41be-9377-982af09009c8 = m
+		mode: import
+		source =
+				let
+				    Source = F_EXPEDIENTE,
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([cmef_id_proceso] <> "")),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Filtered Rows",{"cmef_ano_eje", "cmef_sec_ejec", "cmef_expediente", "cmef_ciclo", "cmef_fase", "cmef_fuente_financ", "cmef_sec_ejec_contrato", "cmef_id_proceso", "cmef_id_contrato", "nmef_monto_nacional"}),
+				    #"Grouped Rows" = Table.Group(#"Removed Other Columns", {"cmef_ano_eje", "cmef_sec_ejec", "cmef_expediente", "cmef_ciclo", "cmef_fase", "cmef_fuente_financ", "cmef_sec_ejec_contrato", "cmef_id_proceso", "cmef_id_contrato"}, {{"NMEF_MONTO_NACIONAL", each List.Sum([nmef_monto_nacional]), type nullable number}})
+				in
+				    #"Grouped Rows"
+
+	annotation PBI_ResultType = Table
+

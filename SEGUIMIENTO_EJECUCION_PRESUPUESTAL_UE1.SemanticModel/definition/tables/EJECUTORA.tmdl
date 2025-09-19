@@ -1,0 +1,95 @@
+table EJECUTORA
+	lineageTag: 7163bcf8-0eae-4876-b1da-f44e1d9fa9e4
+
+	column 'EJECUTORA NONBRE' = "["&EJECUTORA[CMEF_SEC_EJEC]&"] "&EJECUTORA[CMEF_EJECUTORA_NOMBRE]
+		lineageTag: 0e2ce605-f7e0-4996-a702-970bfa090682
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PK_EJECUTORA = EJECUTORA[CMEF_ANO_EJE]&EJECUTORA[CMEF_SEC_EJEC]
+		lineageTag: 3c1decb2-19b3-46c0-b6da-e3956c71c082
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ano_eje
+		dataType: string
+		lineageTag: 49a26bda-6521-4f0a-bc19-467d4e16fdf4
+		summarizeBy: none
+		sourceColumn: cmef_ano_eje
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_ejec
+		dataType: string
+		lineageTag: de71b0e3-e031-491b-a49f-b142d12239f4
+		summarizeBy: none
+		sourceColumn: cmef_sec_ejec
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ejecutora
+		dataType: string
+		lineageTag: c926ddf1-5a43-44c0-b185-4636686f1c01
+		summarizeBy: none
+		sourceColumn: cmef_ejecutora
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ejecutora_nombre
+		dataType: string
+		lineageTag: 8939d987-78cf-44a4-ab78-8ca1c3e67c62
+		summarizeBy: none
+		sourceColumn: cmef_ejecutora_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sector
+		dataType: string
+		lineageTag: 0bd1c13e-704b-43f1-a48f-d93b7e8c30a0
+		summarizeBy: none
+		sourceColumn: cmef_sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sector_nombre
+		dataType: string
+		lineageTag: 73bfcd88-1111-4e61-960c-3b1ed6db1d60
+		summarizeBy: none
+		sourceColumn: cmef_sector_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_pliego
+		dataType: string
+		lineageTag: 19eb434e-827d-4cd6-90ca-8ee9548db081
+		summarizeBy: none
+		sourceColumn: cmef_pliego
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_pliego_nombre
+		dataType: string
+		lineageTag: 04c183e6-ac90-4e97-93a1-6c29f7f73480
+		summarizeBy: none
+		sourceColumn: cmef_pliego_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	partition EJECUTORA-871abb11-8d40-4317-9405-0432e38ee32b = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\DIM_EJECUTORA"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File (2)", each #"Transform File (2)"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File (2)"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File (2)", Table.ColumnNames(#"Transform File (2)"(#"Sample File (2)"))),
+				    #"Removed Columns" = Table.RemoveColumns(#"Expanded Table Column1",{"Source.Name"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

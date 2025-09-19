@@ -1,0 +1,37 @@
+table 'TIPO ACTIVIDAD PROYECTO'
+	lineageTag: f0dca2b6-f7fa-4b6e-afcc-c12498c16a4d
+
+	column 'TIPO ACTIVIDAD PROYECTO'
+		dataType: int64
+		formatString: 0
+		lineageTag: ca5d0fed-458f-4dba-a069-1e252be8c2f4
+		summarizeBy: none
+		sourceColumn: TIPO ACTIVIDAD PROYECTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOMBRE
+		dataType: string
+		lineageTag: dc127b83-275e-464e-bab8-c69789bc2eb6
+		summarizeBy: none
+		sourceColumn: NOMBRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TIPO ACTIVIDAD PROYECTO NOMBRE' = 'TIPO ACTIVIDAD PROYECTO'[TIPO ACTIVIDAD PROYECTO]&"-"&'TIPO ACTIVIDAD PROYECTO'[NOMBRE]
+		lineageTag: a5f4fd24-3602-4f4b-8881-8714e846122d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'TIPO ACTIVIDAD PROYECTO-d71f7778-80a7-4414-bc7a-28633ac37c53' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUXJ0DvEM83RxdFGK1YlWMgKKBAT5R7o6h/iDBYwhAu5Bjr6OSrGxAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"TIPO ACTIVIDAD PROYECTO" = _t, NOMBRE = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"TIPO ACTIVIDAD PROYECTO", Int64.Type}, {"NOMBRE", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

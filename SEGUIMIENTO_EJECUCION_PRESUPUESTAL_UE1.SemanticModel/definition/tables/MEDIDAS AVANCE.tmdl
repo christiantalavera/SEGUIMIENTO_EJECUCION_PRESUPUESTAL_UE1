@@ -1,0 +1,91 @@
+table 'MEDIDAS AVANCE'
+	lineageTag: 21c65d7f-8317-4d29-8454-8a0a71a4c058
+
+	measure 'COMPROMISO TOTAL AVANCE' = CALCULATE(CALCULATE(SUM(CERTIFICADO_EXPEDIENTE[NMEF_MONTO_NACIONAL]),CERTIFICADO_EXPEDIENTE[CMEF_FASE]="C"),USERELATIONSHIP(CERTIFICADO_AVANCE[PK_CERTIFICADO],CERTIFICADO_EXPEDIENTE[PK_CERTIFICADO]))
+		lineageTag: 68f3fba6-f676-4d96-8a9e-d7df11850aac
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'DEVENGADO TOTAL AVANCE' = CALCULATE(CALCULATE(SUM(CERTIFICADO_EXPEDIENTE[NMEF_MONTO_NACIONAL]),CERTIFICADO_EXPEDIENTE[CMEF_FASE]="D"),USERELATIONSHIP(CERTIFICADO_AVANCE[PK_CERTIFICADO],CERTIFICADO_EXPEDIENTE[PK_CERTIFICADO]))
+		lineageTag: 5229238c-2f34-41d6-9093-9e7278f0c268
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'GIRADO TOTAL AVANCE' = CALCULATE(CALCULATE(SUM(CERTIFICADO_EXPEDIENTE[NMEF_MONTO_NACIONAL]),CERTIFICADO_EXPEDIENTE[CMEF_FASE]="G"),USERELATIONSHIP(CERTIFICADO_AVANCE[PK_CERTIFICADO],CERTIFICADO_EXPEDIENTE[PK_CERTIFICADO]))
+		lineageTag: 8635e224-b63c-4365-a540-bbef2717a228
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MONTO CERTIFICADO AVANCE' = CALCULATE(SUM(VW_CERTIFICADO[NMEF_MONTO_CERTIFICADO]))
+		lineageTag: b79b79cd-d28d-4c0c-8126-720067e44e22
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MONTO COMPROMISO ANUAL AVANCE' = CALCULATE(SUM(CERTIFICADO_AVANCE[nmef_monto_comprometido_anual]))
+		lineageTag: d69e7232-2d49-4977-b1ec-133b7775f7b3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MONTO C' = [MONTO CERTIFICADO AVANCE] - [MONTO COMPROMISO ANUAL AVANCE]
+		lineageTag: 0454d103-9787-4795-af10-9a92bee224ee
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MONTO E' = [MONTO COMPROMISO ANUAL AVANCE] - [COMPROMISO TOTAL AVANCE]
+		lineageTag: 26e89a02-917f-46cd-a69e-a576c92e0c15
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MONTO G' = [COMPROMISO TOTAL AVANCE] - [DEVENGADO TOTAL AVANCE]
+		lineageTag: cb71151e-9b22-445b-87fc-e5cd2b31bc5b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MONTO I' = [DEVENGADO TOTAL AVANCE]- [GIRADO TOTAL AVANCE]
+		lineageTag: f17370f2-1e7b-4ed6-a28f-afe566584b96
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% AVANCE C' = DIVIDE([MONTO COMPROMISO ANUAL AVANCE],[MONTO CERTIFICADO AVANCE],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: c09d34e5-7011-48d7-9e2f-83795e77dbb3
+
+		changedProperty = FormatString
+
+	measure '% AVANCE G' = DIVIDE([COMPROMISO TOTAL AVANCE],[DEVENGADO TOTAL AVANCE],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 89d67050-4369-46d6-aeec-17bac8d3414f
+
+		changedProperty = FormatString
+
+	measure '% AVANCE E' = DIVIDE([COMPROMISO TOTAL AVANCE],[MONTO COMPROMISO ANUAL AVANCE],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 91b3cd4f-2f0c-4ddd-9169-90a612eda097
+
+		changedProperty = FormatString
+
+	measure '% AVANCE I' = DIVIDE([GIRADO TOTAL AVANCE],[DEVENGADO TOTAL AVANCE],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 0953699b-4426-4cd2-8d23-3e5129f01ed0
+
+		changedProperty = FormatString
+
+	column MEDIDAS
+		dataType: string
+		lineageTag: 7a8cdbd9-005d-4a31-9c03-24f7bff0b7dd
+		summarizeBy: none
+		sourceColumn: MEDIDAS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'MEDIDAS AVANCE-d419d688-d3f3-452e-aeb3-7542e3cc414e' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [MEDIDAS = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"MEDIDAS", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

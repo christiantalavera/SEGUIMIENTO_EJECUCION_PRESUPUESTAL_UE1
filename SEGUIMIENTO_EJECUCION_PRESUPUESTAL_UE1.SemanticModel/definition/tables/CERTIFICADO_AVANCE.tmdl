@@ -1,0 +1,119 @@
+table CERTIFICADO_AVANCE
+	lineageTag: 7b68d1d2-6b43-4a69-8b17-5f3a52112c5c
+
+	column cmef_ano_eje
+		dataType: string
+		lineageTag: edf2043c-1304-4cb9-b1e9-4dd2f86c41a0
+		summarizeBy: none
+		sourceColumn: cmef_ano_eje
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_ejec
+		dataType: string
+		lineageTag: 02264b68-0b01-43f6-b4e9-41ee41a97f5a
+		summarizeBy: none
+		sourceColumn: cmef_sec_ejec
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_certificado
+		dataType: string
+		lineageTag: 58398310-3c50-49d2-8168-b91b81ad0a1d
+		summarizeBy: none
+		sourceColumn: cmef_certificado
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_secuencia
+		dataType: string
+		lineageTag: a97f7666-4727-42cd-b17b-8bed7f76a5c4
+		summarizeBy: none
+		sourceColumn: cmef_secuencia
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ
+		dataType: string
+		lineageTag: aa4e5327-beb4-4273-be36-662889de0e81
+		summarizeBy: none
+		sourceColumn: cmef_fuente_financ
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column PK_CERTIFICADO = CERTIFICADO_AVANCE[cmef_ano_eje]&CERTIFICADO_AVANCE[cmef_sec_ejec]&CERTIFICADO_AVANCE[cmef_certificado]&CERTIFICADO_AVANCE[cmef_secuencia]
+		lineageTag: 9864746b-c561-46b0-bf4e-5065805d843e
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NRO CERTIFICADO' = CERTIFICADO_AVANCE[cmef_ano_eje]&"-"&CERTIFICADO_AVANCE[cmef_certificado]
+		lineageTag: 6d1626d5-bb3a-49b5-b6f1-62c6654b777e
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column PK_CERTIFICADO_PADRE = CERTIFICADO_AVANCE[cmef_ano_eje]&CERTIFICADO_AVANCE[cmef_sec_ejec]&CERTIFICADO_AVANCE[cmef_certificado]
+		lineageTag: e7ffb0d4-891f-4c0d-ae6a-ce8417fcf44f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_glosa
+		dataType: string
+		lineageTag: 300613c6-0a6f-41bb-9695-2145ac526bcb
+		summarizeBy: none
+		sourceColumn: cmef_glosa
+
+		annotation SummarizationSetBy = Automatic
+
+	column NMEF_MONTO_CERTIFICADO
+		dataType: double
+		lineageTag: 545b56fb-6b4c-49aa-919b-02352dd46103
+		summarizeBy: sum
+		sourceColumn: NMEF_MONTO_CERTIFICADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NMEF_MONTO_COMPROMETIDO_ANUAL
+		dataType: double
+		lineageTag: b5348f15-b1b4-43b4-9955-a14abf3efcc8
+		summarizeBy: sum
+		sourceColumn: NMEF_MONTO_COMPROMETIDO_ANUAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition CERTIFICADO_AVANCE-da1b3ceb-447c-490f-b2dd-710f6d020aaf = m
+		mode: import
+		source =
+				let
+				    Source = VW_CERTIFICADO,
+				    #"Merged Queries" = Table.NestedJoin(Source, {"cmef_ano_eje", "cmef_sec_ejec", "cmef_certificado", "cmef_secuencia"}, VW_COMPROMISO_ANUAL, {"cmef_ano_eje", "cmef_sec_ejec", "cmef_certificado", "cmef_secuencia_padre"}, "VW_COMPROMISO_ANUAL", JoinKind.LeftOuter),
+				    #"Removed Columns" = Table.RemoveColumns(#"Merged Queries",{"NMEF_MONTO_COMPROMETIDO_ANUAL"}),
+				    #"Expanded VW_COMPROMISO_ANUAL" = Table.ExpandTableColumn(#"Removed Columns", "VW_COMPROMISO_ANUAL", {"NMEF_MONTO_COMPROMETIDO_ANUAL"}, {"VW_COMPROMISO_ANUAL.NMEF_MONTO_COMPROMETIDO_ANUAL"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Expanded VW_COMPROMISO_ANUAL",{{"VW_COMPROMISO_ANUAL.NMEF_MONTO_COMPROMETIDO_ANUAL", "NMEF_MONTO_COMPROMETIDO_ANUAL"}})
+				in
+				    #"Renamed Columns"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

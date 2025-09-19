@@ -1,0 +1,165 @@
+table F_INGRESOS
+	lineageTag: e5b5ff4e-0827-4517-88c6-0f0f9acde7d5
+
+	column cmef_ano_eje
+		dataType: string
+		lineageTag: f1a792d9-1fed-4310-b96d-47dbdd89b65c
+		summarizeBy: none
+		sourceColumn: cmef_ano_eje
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_ejec
+		dataType: string
+		lineageTag: 85ddc00e-2e7e-4674-b40e-71adedb7b08e
+		summarizeBy: none
+		sourceColumn: cmef_sec_ejec
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ciclo
+		dataType: string
+		lineageTag: c27f86f3-d283-4e1f-95cd-5b344c312a4d
+		summarizeBy: none
+		sourceColumn: cmef_ciclo
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fase
+		dataType: string
+		lineageTag: b3a398c3-f423-4199-8188-322d096e2b5e
+		summarizeBy: none
+		sourceColumn: cmef_fase
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_operacion
+		dataType: string
+		lineageTag: b0c27c6e-8dce-4946-933b-a5602861a0f1
+		summarizeBy: none
+		sourceColumn: cmef_tipo_operacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_operacion_nombre
+		dataType: string
+		lineageTag: a99814dc-54ee-4125-8397-ac12d8f436dd
+		summarizeBy: none
+		sourceColumn: cmef_tipo_operacion_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_recurso
+		dataType: string
+		lineageTag: dc8c5f64-6e4c-44ce-9392-2850d60b06ba
+		summarizeBy: none
+		sourceColumn: cmef_tipo_recurso
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_recurso_nombre
+		dataType: string
+		lineageTag: 730ec230-31f4-49cb-a034-ec42af39fd6a
+		summarizeBy: none
+		sourceColumn: cmef_tipo_recurso_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ
+		dataType: string
+		lineageTag: 05978de5-3eba-4744-91ff-800b95683241
+		summarizeBy: none
+		sourceColumn: cmef_fuente_financ
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ_nombre
+		dataType: string
+		lineageTag: 1d6c609c-9ea1-4a26-b212-fd11757f31ce
+		summarizeBy: none
+		sourceColumn: cmef_fuente_financ_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column FECHA_DOC
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7353e9b3-c447-404b-8bf1-79e624db9535
+		summarizeBy: none
+		sourceColumn: FECHA_DOC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cmef_id_clasificador
+		dataType: string
+		lineageTag: 2f364b06-a233-4c49-87d3-7b941fe7f5d9
+		summarizeBy: none
+		sourceColumn: cmef_id_clasificador
+
+		annotation SummarizationSetBy = Automatic
+
+	column nmef_monto_nacional
+		dataType: double
+		lineageTag: 9ca74bf6-3c9f-4520-b8b6-bb99189198d1
+		summarizeBy: sum
+		sourceColumn: nmef_monto_nacional
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dmef_fecha_bd_oracle
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 83c55dec-feb0-4cc4-8789-93d10775d9b9
+		summarizeBy: none
+		sourceColumn: dmef_fecha_bd_oracle
+
+		variation Variation
+			isDefault
+			relationship: bf8259f5-b03c-4c81-9e7e-1f766ec1e8f9
+			defaultHierarchy: LocalDateTable_fa199a5b-0699-473d-89b9-1a4a7299499a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PK_INGRESO = F_INGRESOS[CMEF_ANO_EJE]&F_INGRESOS[CMEF_SEC_EJEC]&F_INGRESOS[CMEF_FUENTE_FINANC]&F_INGRESOS[CMEF_ID_CLASIFICADOR]
+		lineageTag: 1b7169dc-e128-4f2d-9942-6a2aedd94cb2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PK_IDCLASIFICADOR = F_INGRESOS[CMEF_ANO_EJE]&F_INGRESOS[CMEF_SEC_EJEC]&F_INGRESOS[CMEF_ID_CLASIFICADOR]
+		lineageTag: 20b414ea-a7e9-4b2b-b881-bb9b7b96c9f3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RUBRO NOMBRE' = F_INGRESOS[CMEF_FUENTE_FINANC]&"-"&F_INGRESOS[CMEF_FUENTE_FINANC_NOMBRE]
+		lineageTag: fbffb47e-c5ca-4095-b725-d329ec7e1651
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TIPO OPERACION' = F_INGRESOS[CMEF_TIPO_OPERACION]&"-"&F_INGRESOS[CMEF_TIPO_OPERACION_NOMBRE]
+		lineageTag: 93b8db96-5b9d-4ae6-ac86-0f8202c50973
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition F_INGRESOS-b83150ba-e068-4e26-af36-5cc54894b2ab = m
+		mode: import
+		source =
+				let
+				    Source = F_EXPEDIENTE,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"cmef_ano_eje", "cmef_sec_ejec", "cmef_ciclo", "cmef_fase", "cmef_tipo_operacion", "cmef_tipo_operacion_nombre", "cmef_tipo_recurso", "cmef_tipo_recurso_nombre", "cmef_fuente_financ", "cmef_fuente_financ_nombre", "cmef_id_clasificador", "nmef_monto_nacional", "dmef_fecha_bd_oracle", "FECHA_DOC"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Other Columns", each ([cmef_ciclo] = "I") and ([cmef_fuente_financ] <> "88")),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Filtered Rows",{{"dmef_fecha_bd_oracle", type date}, {"FECHA_DOC", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

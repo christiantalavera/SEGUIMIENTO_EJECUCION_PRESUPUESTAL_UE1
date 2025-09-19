@@ -1,0 +1,230 @@
+table CLASIFICADOR
+	lineageTag: 7ee19419-688d-450e-9543-0567663bbcd4
+
+	column 'CLASIFICADOR NOMBRE' = CLASIFICADOR[CMEF_CLASIFICADOR]&" "&CLASIFICADOR[CMEF_CLASIFICADOR_NOMBRE]
+		lineageTag: 878be43d-de04-45cd-bd47-cee56420b9ab
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GENERICA NOMBRE' = CLASIFICADOR[CMEF_GENERICA]&" "&CLASIFICADOR[CMEF_GENERICA_NOMBRE]
+		lineageTag: f308cf27-c3a9-43d2-890c-18cc96b9cf63
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PK_CLASIFICADOR = CLASIFICADOR[CMEF_ANO_EJE]&CLASIFICADOR[CMEF_SEC_EJEC]&CLASIFICADOR[CMEF_ID_CLASIFICADOR]
+		lineageTag: 6a8a43c1-d066-43d2-9a6c-c5fd5c0192cb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CATEGORIA GASTO NOMBRE' = CLASIFICADOR[CMEF_CATEGORIA_GASTO]&" "&CLASIFICADOR[CMEF_CATEGORIA_GASTO_NOMBRE]
+		lineageTag: 381b27cd-520a-4eea-88d9-057743492c22
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CATEGORIA INGRESO NOMBRE' = CLASIFICADOR[CMEF_CATEGORIA_INGRESO]&" "&CLASIFICADOR[CMEF_CATEGORIA_INGRESO_NOMBRE]
+		lineageTag: 69d568fe-79fd-49f4-a5b3-4f6400009eaf
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PK_SUBGENERICA = CLASIFICADOR[CMEF_ANO_EJE]&CLASIFICADOR[CMEF_CATEGORIA_GASTO]&CLASIFICADOR[CMEF_SUBGENERICA_DET]
+		lineageTag: 13feaea1-6a3f-47cd-99f1-48bd07feb8c5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ano_eje
+		dataType: string
+		lineageTag: f6207b75-35cb-4dde-a167-45c3f1d3f5b3
+		summarizeBy: none
+		sourceColumn: cmef_ano_eje
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_ejec
+		dataType: string
+		lineageTag: ee6faba5-8d7d-4eea-8680-ff6de6a5cc8b
+		summarizeBy: none
+		sourceColumn: cmef_sec_ejec
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_id_clasificador
+		dataType: string
+		lineageTag: 3daccc7d-15d1-441a-a1df-23323abb799c
+		summarizeBy: none
+		sourceColumn: cmef_id_clasificador
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_clasificador
+		dataType: string
+		lineageTag: c3baaab7-ebf7-4bd7-943f-fd87b730c0f3
+		summarizeBy: none
+		sourceColumn: cmef_clasificador
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_categoria_gasto
+		dataType: string
+		lineageTag: b408998d-659a-486a-b887-bdc50153293a
+		summarizeBy: none
+		sourceColumn: cmef_categoria_gasto
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_categoria_ingreso
+		dataType: string
+		lineageTag: 5f40f425-426e-4f33-aa2d-f1cbe4670b89
+		summarizeBy: none
+		sourceColumn: cmef_categoria_ingreso
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_transaccion
+		dataType: string
+		lineageTag: 83c86dbb-cc5a-4bf4-b195-486704c01333
+		summarizeBy: none
+		sourceColumn: cmef_tipo_transaccion
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_generica
+		dataType: string
+		lineageTag: 0dc4955c-735c-412b-a02a-8604fbfca4d6
+		summarizeBy: none
+		sourceColumn: cmef_generica
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_subgenerica
+		dataType: string
+		lineageTag: e214f0b9-da0a-427b-85f5-4028f3b9ffab
+		summarizeBy: none
+		sourceColumn: cmef_subgenerica
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_subgenerica_det
+		dataType: string
+		lineageTag: 5dc68477-5c80-4c3c-b906-cd32293d409e
+		summarizeBy: none
+		sourceColumn: cmef_subgenerica_det
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_especifica
+		dataType: string
+		lineageTag: 47d7921a-f405-48be-8a1e-534886470946
+		summarizeBy: none
+		sourceColumn: cmef_especifica
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_especifica_det
+		dataType: string
+		lineageTag: 5c211c73-ebea-4e26-a0e2-c8396cb1443e
+		summarizeBy: none
+		sourceColumn: cmef_especifica_det
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_categoria_gasto_nombre
+		dataType: string
+		lineageTag: 01b1858b-16c8-4cb9-96ce-51b36246ce4b
+		summarizeBy: none
+		sourceColumn: cmef_categoria_gasto_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_categoria_ingreso_nombre
+		dataType: string
+		lineageTag: 6f3a94b7-1817-4a5a-874d-879608024a29
+		summarizeBy: none
+		sourceColumn: cmef_categoria_ingreso_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_transaccion_nombre
+		dataType: string
+		lineageTag: 3a610346-023f-4308-9113-28393f8be928
+		summarizeBy: none
+		sourceColumn: cmef_tipo_transaccion_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_generica_nombre
+		dataType: string
+		lineageTag: 72343bbf-1847-4783-982b-94acfca090de
+		summarizeBy: none
+		sourceColumn: cmef_generica_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_subgenerica_nombre
+		dataType: string
+		lineageTag: c3df88a2-b0e9-4bdc-9986-2f373b8194b6
+		summarizeBy: none
+		sourceColumn: cmef_subgenerica_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_subgenerica_det_nombre
+		dataType: string
+		lineageTag: 6641cf43-4fdd-41a8-9e40-d61d5c1415df
+		summarizeBy: none
+		sourceColumn: cmef_subgenerica_det_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_especifica_nombre
+		dataType: string
+		lineageTag: 5066fd2a-9143-407a-94f3-a905bde0b16b
+		summarizeBy: none
+		sourceColumn: cmef_especifica_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_clasificador_nombre
+		dataType: string
+		lineageTag: e2682285-475e-4b7f-b30f-f2a044d039cf
+		summarizeBy: none
+		sourceColumn: cmef_clasificador_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy GENERICA
+		lineageTag: 1ddd3d30-578e-44a4-bce5-e5cd578fc431
+
+		level GENERICA
+			lineageTag: 8b67e464-6d5b-464b-bd75-13f33ba53728
+			column: 'GENERICA NOMBRE'
+
+		level 'CLASIFICADOR NOMBRE'
+			lineageTag: 58396989-8004-496b-8f85-2b1afe3da76c
+			column: 'CLASIFICADOR NOMBRE'
+
+	partition CLASIFICADOR-c26a3d03-b2de-49c0-8395-fa7faf65dc32 = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\DIM_CLASIFICADOR\"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File", each #"Transform File"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File", Table.ColumnNames(#"Transform File"(#"Sample File"))),
+				    #"Removed Columns" = Table.RemoveColumns(#"Expanded Table Column1",{"Source.Name"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Columns"),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Removed Duplicates",{{"cmef_clasificador_nombre", type text}, {"cmef_especifica_nombre", type text}, {"cmef_subgenerica_det_nombre", type text}, {"cmef_subgenerica_nombre", type text}, {"cmef_tipo_transaccion_nombre", type text}, {"cmef_generica_nombre", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

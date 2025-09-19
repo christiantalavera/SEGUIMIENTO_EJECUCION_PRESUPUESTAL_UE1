@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "SEGUIMIENTO_EJECUCION_PRESUPUESTAL_UE1"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0ab41de3-d684-4461-9804-38fcd386e4e9"
+  }
+}

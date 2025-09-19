@@ -1,0 +1,92 @@
+table VW_CERTIFICADO
+	lineageTag: bd7a9afd-3803-436e-9db4-85ea69e4c016
+
+	column NMEF_MONTO_CERTIFICADO
+		dataType: double
+		lineageTag: d2ada22b-bf31-454b-9ed4-b828aabfc542
+		summarizeBy: sum
+		sourceColumn: NMEF_MONTO_CERTIFICADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NMEF_MONTO_COMPROMETIDO_ANUAL
+		dataType: double
+		lineageTag: 8624e7a8-aa02-4db5-983b-46b8386aedbb
+		summarizeBy: sum
+		sourceColumn: NMEF_MONTO_COMPROMETIDO_ANUAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PK_CERTIFICADO_PADRE = VW_CERTIFICADO[CMEF_ANO_EJE]&VW_CERTIFICADO[CMEF_SEC_EJEC]&VW_CERTIFICADO[CMEF_CERTIFICADO]
+		lineageTag: d36e74e3-6ec6-414a-9afa-34a4d166e03a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ano_eje
+		dataType: string
+		lineageTag: a04f20d4-b861-450f-b888-91b94122e238
+		summarizeBy: none
+		sourceColumn: cmef_ano_eje
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_ejec
+		dataType: string
+		lineageTag: 81b6fd22-8eec-4659-b635-7ab1665e1148
+		summarizeBy: none
+		sourceColumn: cmef_sec_ejec
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_certificado
+		dataType: string
+		lineageTag: b5411539-8648-4c8f-9361-7e9b1ef0636e
+		summarizeBy: none
+		sourceColumn: cmef_certificado
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_secuencia
+		dataType: string
+		lineageTag: 2d247822-73fe-4a38-857a-21b513a4143a
+		summarizeBy: none
+		sourceColumn: cmef_secuencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_glosa
+		dataType: string
+		lineageTag: e96e7405-1817-43b7-8666-509bddba05c7
+		summarizeBy: none
+		sourceColumn: cmef_glosa
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ
+		dataType: string
+		lineageTag: 4723600c-80b7-40f7-a866-32cfdde51e61
+		summarizeBy: none
+		sourceColumn: cmef_fuente_financ
+
+		annotation SummarizationSetBy = Automatic
+
+	partition VW_CERTIFICADO-7a44bc75-9c13-4230-8865-10bf3050212c = m
+		mode: import
+		source =
+				let
+				    Source = F_CERTIFICADO,
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([cmef_es_compromiso] = "N")),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Filtered Rows",{"cmef_ano_eje", "cmef_sec_ejec", "cmef_certificado", "cmef_secuencia", "cmef_glosa", "cmef_fuente_financ", "nmef_monto_certificado", "nmef_monto_comprometido_anual"}),
+				    #"Grouped Rows" = Table.Group(#"Removed Other Columns", {"cmef_ano_eje", "cmef_sec_ejec", "cmef_certificado", "cmef_secuencia", "cmef_glosa", "cmef_fuente_financ"}, {{"NMEF_MONTO_CERTIFICADO", each List.Sum([nmef_monto_certificado]), type nullable number}, {"NMEF_MONTO_COMPROMETIDO_ANUAL", each List.Sum([nmef_monto_comprometido_anual]), type nullable number}})
+				in
+				    #"Grouped Rows"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

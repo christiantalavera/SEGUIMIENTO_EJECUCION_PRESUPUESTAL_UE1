@@ -1,0 +1,58 @@
+table DIM_TIPO_PROCESO
+	lineageTag: 353ac17a-d9a3-43cf-98f1-be54a48933b8
+
+	column cmef_nombre
+		dataType: string
+		lineageTag: be9572e4-6096-4346-8f63-4d0c2a8e3d55
+		summarizeBy: none
+		sourceColumn: cmef_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_descripcion_abreviada
+		dataType: string
+		lineageTag: 6874fe80-3dbc-4ea5-809c-dca4df3b8558
+		summarizeBy: none
+		sourceColumn: cmef_descripcion_abreviada
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TIPO DE PROCESO NOMBRE' = DIM_TIPO_PROCESO[cmef_tipo_proceso]&"-"&DIM_TIPO_PROCESO[CMEF_NOMBRE]
+		lineageTag: 53406ed4-3eb9-416d-8205-fcefd5385c91
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_proceso
+		dataType: string
+		lineageTag: 82b79739-72b4-4bf5-88e4-975b58ff3bd9
+		summarizeBy: none
+		sourceColumn: cmef_tipo_proceso
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_TIPO_PROCESO-d6f93baf-c3c6-4030-ae1d-96d363cdea45 = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\DIM_TIPO_PROCESO"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File (23)", each #"Transform File (23)"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File (23)"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File (23)", Table.ColumnNames(#"Transform File (23)"(#"Sample File (23)"))),
+				    #"Removed Columns" = Table.RemoveColumns(#"Expanded Table Column1",{"Source.Name"}),
+				    #"Added Custom Column" = Table.AddColumn(#"Removed Columns", "Custom", each Text.PadStart(Text.From([cmef_tipo_proceso], "es-PE"), 2, "0"), type text),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Added Custom Column",{"cmef_tipo_proceso"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns1",{{"Custom", "cmef_tipo_proceso"}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Renamed Columns"),
+				    #"Uppercased Text" = Table.TransformColumns(#"Removed Duplicates",{{"cmef_nombre", Text.Upper, type text}, {"cmef_descripcion_abreviada", Text.Upper, type text}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Uppercased Text", each ([cmef_nombre] <> "EXONERACIONES")),
+				    #"Removed Duplicates1" = Table.Distinct(#"Filtered Rows", {"cmef_tipo_proceso"})
+				in
+				    #"Removed Duplicates1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

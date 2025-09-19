@@ -1,0 +1,283 @@
+table CONTRATO_PS
+	lineageTag: d452878c-b658-4107-85c9-d4a4e9464bb6
+
+	column PK_CONTRATO_PS = CONTRATO_PS[CMEF_SEC_EJEC]&CONTRATO_PS[CMEF_ID_PROCESO]&CONTRATO_PS[CMEF_ID_CONTRATO]
+		lineageTag: bf241b3b-18f3-40aa-a693-f8c120606996
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CLAVE CONTRATO' = CONTRATO_PS[CMEF_ID_PROCESO]&"-"&CONTRATO_PS[CMEF_ID_CONTRATO]
+		lineageTag: d527b9d3-6732-48f8-9832-6a53f8e02716
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TIPO PROCESO NOMBRE' = RELATED(DIM_TIPO_PROCESO[TIPO DE PROCESO NOMBRE])
+		lineageTag: 678253cd-e292-4172-baf8-534de7884efd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NUMERO PROCESO' = RELATED(DIM_TIPO_PROCESO[cmef_descripcion_abreviada])&"-"&CONTRATO_PS[CMEF_NUMERO_PROCESO]&"-"&CONTRATO_PS[CMEF_ANO_CONVOCATORIA]&IF(ISBLANK(CONTRATO_PS[CMEF_SIGLAS]),"-"&CONTRATO_PS[cmef_siglas])
+		lineageTag: ccfe954e-682f-49fc-8ac8-1ea36685d07e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_RUC = CONTRATO_PS[CMEF_SEC_EJEC]&CONTRATO_PS[CMEF_TIPO_ID]&CONTRATO_PS[CMEF_RUC]
+		lineageTag: 76e7fad5-a3b0-43c0-ab4e-37ab3f220a74
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_ejec
+		dataType: string
+		lineageTag: c342de25-b165-44c2-87f7-a57acee513ce
+		summarizeBy: none
+		sourceColumn: cmef_sec_ejec
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_id_proceso
+		dataType: string
+		lineageTag: ba0efb27-b742-4926-b0f9-87d4d09e4b24
+		summarizeBy: none
+		sourceColumn: cmef_id_proceso
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_id_contrato
+		dataType: string
+		lineageTag: 6968e90a-2cdc-49dd-b7ef-653faadd3685
+		summarizeBy: none
+		sourceColumn: cmef_id_contrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_proceso
+		dataType: string
+		lineageTag: 2d730776-e599-439e-b31c-a0bd41f97fc1
+		summarizeBy: none
+		sourceColumn: cmef_tipo_proceso
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_numero_proceso
+		dataType: string
+		lineageTag: 0ffe23c3-6514-4d81-8477-cf1a9c1ebc27
+		summarizeBy: none
+		sourceColumn: cmef_numero_proceso
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ano_convocatoria
+		dataType: string
+		lineageTag: c0459fbb-47e9-4e41-87f6-b018d64bfe99
+		summarizeBy: none
+		sourceColumn: cmef_ano_convocatoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_siglas
+		dataType: string
+		lineageTag: bbea277b-f554-419f-9544-2f3bd41471c8
+		summarizeBy: none
+		sourceColumn: cmef_siglas
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_id
+		dataType: string
+		lineageTag: ce22b29a-b49e-48c0-a734-8851094f8e67
+		summarizeBy: none
+		sourceColumn: cmef_tipo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ruc
+		dataType: string
+		lineageTag: 76248553-3212-471b-8095-f7116d6d3688
+		summarizeBy: none
+		sourceColumn: cmef_ruc
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fecha_contrato
+		dataType: string
+		lineageTag: 334cfbd4-461f-412e-809e-afd363faed33
+		summarizeBy: none
+		sourceColumn: cmef_fecha_contrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_descripcion_contrato1
+		dataType: string
+		lineageTag: db04fd50-c00c-441e-b02c-cb3f9fcc8931
+		summarizeBy: none
+		sourceColumn: cmef_descripcion_contrato1
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_descripcion_contrato2
+		dataType: string
+		lineageTag: 93871f56-621a-4072-bae5-b338ce059be7
+		summarizeBy: none
+		sourceColumn: cmef_descripcion_contrato2
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_moneda
+		dataType: string
+		lineageTag: 88f46e4c-9a56-440d-ab2a-285f0aa35c4b
+		summarizeBy: none
+		sourceColumn: cmef_moneda
+
+		annotation SummarizationSetBy = Automatic
+
+	column nmef_monto_contrato
+		dataType: double
+		lineageTag: fbb8987a-3814-42d4-91db-8f98ecf82b3f
+		summarizeBy: sum
+		sourceColumn: nmef_monto_contrato
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cmef_sec_ejec_ejecuta
+		dataType: string
+		lineageTag: 4f665fd3-daf3-4fc4-bc0e-66b692419a79
+		summarizeBy: none
+		sourceColumn: cmef_sec_ejec_ejecuta
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fecha_inicio_contrato
+		dataType: string
+		lineageTag: f93553b3-254d-409e-8711-40789f7cd5c9
+		summarizeBy: none
+		sourceColumn: cmef_fecha_inicio_contrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fecha_fin_contrato
+		dataType: string
+		lineageTag: 8399b1c1-875f-4e69-97bb-ee422bc9a531
+		summarizeBy: none
+		sourceColumn: cmef_fecha_fin_contrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_numero_contrato
+		dataType: string
+		lineageTag: a360258f-6369-4a59-99de-c2ce4826825e
+		summarizeBy: none
+		sourceColumn: cmef_numero_contrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column nmef_monto_comprometido
+		dataType: double
+		lineageTag: 5ad197cc-1a5c-40fd-9618-9534cf55ba09
+		summarizeBy: sum
+		sourceColumn: nmef_monto_comprometido
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cmef_cod_doc
+		dataType: string
+		lineageTag: 4c607ff9-910f-4bb8-9c71-272408aec527
+		summarizeBy: none
+		sourceColumn: cmef_cod_doc
+
+		annotation SummarizationSetBy = Automatic
+
+	column nmef_monto_a_cuenta
+		dataType: double
+		lineageTag: c4a7cc96-7500-403d-bb9c-7302f3e2bbeb
+		summarizeBy: sum
+		sourceColumn: nmef_monto_a_cuenta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_monto_adelanto
+		dataType: double
+		lineageTag: f035ee70-d8f5-4001-b225-52db02097b04
+		summarizeBy: sum
+		sourceColumn: nmef_monto_adelanto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_monto_devengado
+		dataType: double
+		lineageTag: f6aef055-79c7-4f35-b01f-be7035903f51
+		summarizeBy: sum
+		sourceColumn: nmef_monto_devengado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_monto_girado
+		dataType: double
+		lineageTag: 2d86f63b-5ee7-4f31-9d51-b301954d39cc
+		summarizeBy: sum
+		sourceColumn: nmef_monto_girado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_monto_liquidacion
+		dataType: double
+		lineageTag: 5218fc85-8638-490a-80ea-3ea4b785bec6
+		summarizeBy: sum
+		sourceColumn: nmef_monto_liquidacion
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_monto_pagado
+		dataType: double
+		lineageTag: 1682d092-9ad4-44ac-b1c7-613d9e74984e
+		summarizeBy: sum
+		sourceColumn: nmef_monto_pagado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PROVEEDOR = CONTRATO_PS[cmef_ruc]&"-"&RELATED(DIM_PERSONA[cmef_nombre])
+		lineageTag: e6a35d52-04ce-4f46-bfe2-33e3ca1a6c1c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CONTRATO_PS-b82c8748-92ac-4aa2-9470-112dd81f1ca0 = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\DIM_CONTRATO_PS"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File (14)", each #"Transform File (14)"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File (14)"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File (14)", Table.ColumnNames(#"Transform File (14)"(#"Sample File (14)"))),
+				    #"Removed Columns" = Table.RemoveColumns(#"Expanded Table Column1",{"Source.Name"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Columns",{{"nmef_monto_contrato", type number}, {"nmef_monto_comprometido", type number}, {"nmef_monto_a_cuenta", type number}, {"nmef_monto_adelanto", type number}, {"nmef_monto_devengado", type number}, {"nmef_monto_girado", type number}, {"nmef_monto_liquidacion", type number}, {"nmef_monto_pagado", type number}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Changed Type", {"cmef_sec_ejec", "cmef_id_proceso", "cmef_id_contrato"})
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

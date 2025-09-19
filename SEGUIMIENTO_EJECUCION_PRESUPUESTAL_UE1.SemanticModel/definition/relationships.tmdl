@@ -1,0 +1,479 @@
+relationship 6cf0e54d-a87f-4014-a7a4-adac4243569c
+	fromColumn: PIM.'PK CLASIFICADOR'
+	toColumn: CLASIFICADOR.PK_CLASIFICADOR
+
+relationship 31629015-2295-4d95-9fa6-8540302751e4
+	fromColumn: PIM.PK_SECfUNC
+	toColumn: DIM_META.PK_SECFUNC
+
+relationship c2c38658-3f75-42fb-8640-0edfc2402a22
+	fromColumn: F_CERTIFICADO.PK_CLASIFICADOR
+	toColumn: CLASIFICADOR.PK_CLASIFICADOR
+
+relationship d8acdfa7-24f7-440b-9bb9-a7055d71df54
+	fromColumn: F_CERTIFICADO.PK_SECFUNC
+	toColumn: DIM_META.PK_SECFUNC
+
+relationship 2b96241f-1c6f-4dc2-ad6c-e94f3ad33a21
+	fromColumn: F_EXPEDIENTE.PK_SECFUNC
+	toColumn: DIM_META.PK_SECFUNC
+
+relationship 89fff72a-6753-4592-af11-0de4da8581bd
+	crossFilteringBehavior: bothDirections
+	securityFilteringBehavior: bothDirections
+	fromColumn: F_EXPEDIENTE.PK_CLASIFICADOR
+	toColumn: CLASIFICADOR.PK_CLASIFICADOR
+
+relationship b44c104c-b548-495b-a554-85ce6dd62d1b
+	fromColumn: F_EXPEDIENTE.FASE
+	toColumn: FASES.FASE
+
+relationship 2e6df23d-3fa6-4638-bca4-b2c31f7d927d
+	fromColumn: F_EXPEDIENTE.ID_RUC
+	toColumn: DIM_PERSONA.ID_RUC
+
+relationship 4d84366b-4c91-43ea-bd47-8a3a1b2438ca
+	fromColumn: DIM_META.'TIPO ACTIVIDAD PROYECTO'
+	toColumn: 'TIPO ACTIVIDAD PROYECTO'.'TIPO ACTIVIDAD PROYECTO'
+
+relationship 69b21c18-380d-4a08-ac82-5a52d315ea2d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: REFRESHTIME.Fecha
+	toColumn: LocalDateTable_1a451bd8-3939-43a6-93b6-dcd3cf903926.Date
+
+relationship 9b9e709b-ad5c-40fd-be8b-d1cfb95e0459
+	fromColumn: PIM.cmef_fuente_financ
+	toColumn: 'RUBRO ABREVIATURA'.RUBRO
+
+relationship d9bf2d36-1a48-41e9-b03f-46097fb482d2
+	fromColumn: NOTAS.PK_ID_CLASIFICADOR
+	toColumn: CLASIFICADOR.PK_CLASIFICADOR
+
+relationship 408f56fa-009d-4702-b939-a0f25b485d26
+	crossFilteringBehavior: bothDirections
+	securityFilteringBehavior: bothDirections
+	fromColumn: NOTAS.PK_SECFUNC
+	toColumn: DIM_META.PK_SECFUNC
+
+relationship 7b014c5d-c34b-4caf-9d1a-28bf22463407
+	fromColumn: NOTAS.cmef_tipo_modificacion
+	toColumn: 'TIPO MODIFICACION'.TIPO
+
+relationship 0d0bd65a-f5f5-47e5-a5da-435ceaa0dc2b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: PADRON_PERSONA.cmef_fecha_nacimiento
+	toColumn: LocalDateTable_d67a600f-667e-42ba-aa10-955cf83e7acd.Date
+
+relationship c141adb1-6b5e-4e96-831a-b423e4a6b965
+	joinOnDateBehavior: datePartOnly
+	fromColumn: PADRON_PERSONA.cmef_fecha_fallecimiento
+	toColumn: LocalDateTable_041df73d-424e-4514-a343-09ec4cce9a53.Date
+
+relationship bae9f9ab-ae86-4ade-9900-4a2942ab82f1
+	crossFilteringBehavior: bothDirections
+	fromColumn: CONTRATO_PS.ID_RUC
+	toColumn: DIM_PERSONA.ID_RUC
+
+relationship 12dbd3d5-baad-4927-a4b2-0e7493141721
+	fromColumn: CONTRATO_PS_X_EXPEDIENTE.PK_CONTRATO_PS
+	toColumn: CONTRATO_PS.PK_CONTRATO_PS
+
+relationship 42db92e1-10c5-4491-b919-3dba851a807a
+	fromColumn: F_EXPEDIENTE.PK_DL
+	toColumn: DISPOSITIVO_LEGAL.PK_DL
+
+relationship 3962ea99-362f-4cae-a143-5dd05963bfb3
+	fromColumn: EJECUCION_GASTO.PK_SECFUNC
+	toColumn: DIM_META.PK_SECFUNC
+
+relationship 96f52c41-c1d9-41e3-b3b9-5eba2c4b4b95
+	fromColumn: EJECUCION_GASTO.'PK CLASIFICADOR'
+	toColumn: CLASIFICADOR.PK_CLASIFICADOR
+
+relationship 3ccd6864-215c-455e-bcc3-8d4964d849e3
+	fromColumn: EJECUCION_INGRESO.PK_CLASIFICADOR
+	toColumn: CLASIFICADOR.PK_CLASIFICADOR
+
+relationship 37cfb038-2b86-445c-9c4b-b706a4716530
+	joinOnDateBehavior: datePartOnly
+	fromColumn: F_PERSONAL_ACTIVO.cmef_fecha_nacimiento
+	toColumn: LocalDateTable_4ffd8f9b-76ef-4d77-98e7-dd794cb37af6.Date
+
+relationship dda76dcb-62ee-496e-8c2a-a07819846913
+	fromColumn: F_PERSONAL_ACTIVO.cmef_tipo_planilla
+	toColumn: DIM_TIPO_PLANILLA.cmef_tipo_planilla
+
+relationship 6887d17b-eee5-4605-a7d6-ffa682eb6675
+	fromColumn: F_PERSONAL_ACTIVO.cmef_clase_planilla
+	toColumn: DIM_CLASE_PLANILLA.cmef_clase_planilla
+
+relationship 3fa5522f-98ca-4d53-a9a5-85c8c7a607d9
+	fromColumn: F_PERSONAL_ACTIVO.'RANGO INEI'
+	toColumn: 'RANGO INEI'.'RANGO INEI'
+
+relationship 34e06df3-6647-4c10-aea7-a9e86b92c110
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: PADRON_PERSONA.PK_NRODOC
+	toColumn: PLANILLA.PK_NRODOC
+
+relationship b0c71bbb-d8a5-47ee-b47b-8c6603046f64
+	fromColumn: PLANILLA.cmef_tipo_planilla
+	toColumn: DIM_TIPO_PLANILLA.cmef_tipo_planilla
+
+relationship f5f73f37-1115-417c-9ac5-8706a38e9f6c
+	fromColumn: PLANILLA.cmef_forma_pago_mcpp
+	toColumn: DIM_FORMA_PAGO.forma_pago
+
+relationship df25b79c-8bf1-436b-bf7d-43b1fa7fd7f1
+	fromColumn: PLANILLA.cmef_clase_planilla
+	toColumn: DIM_CLASE_PLANILLA.cmef_clase_planilla
+
+relationship 3e639918-8acb-4315-96f6-d8bf8d8dda2c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CALENDARIO.Fecha
+	toColumn: LocalDateTable_0bdd0bcb-d826-47cc-b6a5-232665800149.Date
+
+relationship 4176ebc5-b7cd-48fe-abc7-d3e9d4a6643c
+	fromColumn: PIM.fecha_aprueba
+	toColumn: CALENDARIO.Fecha
+
+relationship 8bd4c7e6-3948-4b4f-b190-c6a1ae99e964
+	fromColumn: NOTAS.cmef_fecha
+	toColumn: CALENDARIO.Fecha
+
+relationship eef3f6f3-0443-4211-a26c-239207dbd207
+	crossFilteringBehavior: bothDirections
+	fromColumn: PLANILLA.'FECHA PLANILLA'
+	toColumn: CALENDARIO.Fecha
+
+relationship 8c257a51-e7ae-4b17-a578-dd146305bd92
+	fromColumn: PLANILLA.cmef_banco
+	toColumn: BANCO.banco
+
+relationship 1a66d825-596c-4bce-a9e9-7c3d5ad2710e
+	isActive: false
+	toCardinality: many
+	fromColumn: CERTIFICADO_EXPEDIENTE.PK_CERTIFICADO
+	toColumn: CERTIFICADO_AVANCE.PK_CERTIFICADO
+
+relationship 1a766f39-8eca-4d73-bc0b-a12ec1659eff
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: VW_CERTIFICADO.PK_CERTIFICADO_PADRE
+	toColumn: CERTIFICADO_AVANCE.PK_CERTIFICADO_PADRE
+
+relationship 21d1b287-c89f-4f2e-8556-61a3b1833e1a
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: CERTIFICADO_AVANCE.PK_CERTIFICADO_PADRE
+	toColumn: F_CERTIFICADO_REF.PK_CERTIFICADO_PADRE
+
+relationship 3925ac3c-8f4b-4735-b4d8-efdedf2a5a8d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CERTIFICADO_FECHA.Dmef_fecha_doc
+	toColumn: LocalDateTable_3c1aeb7a-4a50-4ecf-ab9f-4b172d6bcaa3.Date
+
+relationship 597f1eda-77ce-499b-aa0c-6d146b17e1b2
+	fromColumn: CERTIFICADO_AVANCE.PK_CERTIFICADO_PADRE
+	toColumn: CERTIFICADO_FECHA.PK_CERTIFICADO
+
+relationship a07ebd6e-9cbb-4edb-a5f6-24c0796800c5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: PIA.FECHA_APRUEBA
+	toColumn: LocalDateTable_e085a861-7c85-4b9d-9291-542bac85c5bc.Date
+
+relationship 248c108f-72e7-4106-8361-07af45f3f657
+	isActive: false
+	fromColumn: EJECUCION_INGRESO.cmef_ano_eje
+	toColumn: EJECUTORA.cmef_ano_eje
+
+relationship 56f7649a-451b-4b6e-818e-000242d83b2a
+	isActive: false
+	fromColumn: F_CERTIFICADO.cmef_ano_eje
+	toColumn: EJECUTORA.cmef_ano_eje
+
+relationship ce3718e6-eef0-4b8c-9376-82e88a1625bf
+	isActive: false
+	fromColumn: F_EXPEDIENTE.cmef_ano_eje
+	toColumn: EJECUTORA.cmef_ano_eje
+
+relationship 4e52e67e-bb21-49ac-bde9-ab83cdd4bcb1
+	fromColumn: PIA.cmef_ano_eje
+	toColumn: EJECUTORA.cmef_ano_eje
+
+relationship 216d105f-f8f6-42fd-8b14-161807c618b0
+	fromColumn: MODIFICACION.cmef_ano_eje
+	toColumn: EJECUTORA.cmef_ano_eje
+
+relationship 77a4aa25-9783-4045-8c09-237fbb6a1594
+	fromColumn: CONTRATO_PS_X_EXPEDIENTE.cmef_ano_eje
+	toColumn: EJECUTORA.cmef_ano_eje
+
+relationship cf0df595-f36e-4c66-ab1c-063be0455217
+	fromColumn: CEAM_OCE.cmef_ano_eje
+	toColumn: EJECUTORA.cmef_ano_eje
+
+relationship c290ac75-40c4-499b-ad59-b013d45dd13b
+	isActive: false
+	fromColumn: DISPOSITIVO_LEGAL.cmef_ano_eje
+	toColumn: EJECUTORA.cmef_ano_eje
+
+relationship 24ab93b9-79ed-49c8-b578-35508732e1f4
+	fromColumn: CERTIFICADO_AVANCE.cmef_ano_eje
+	toColumn: EJECUTORA.cmef_ano_eje
+
+relationship 79bff8e4-aa66-40c8-9c58-74a037c11621
+	isActive: false
+	fromColumn: F_CERTIFICADO_REF.cmef_ano_eje
+	toColumn: EJECUTORA.cmef_ano_eje
+
+relationship fabbe10d-7378-4268-96b4-a023a054d62b
+	fromColumn: EJECUCION_GASTO.cmef_fuente_financ
+	toColumn: RUBRO_FINANCIAMIENTO.cmef_fuente_financ
+
+relationship be3be260-e349-48a2-a82d-b8a12dd92630
+	fromColumn: F_CERTIFICADO.cmef_fuente_financ
+	toColumn: RUBRO_FINANCIAMIENTO.cmef_fuente_financ
+
+relationship b8ee82da-f49e-4a3d-9903-b4636dbe3fe3
+	fromColumn: F_EXPEDIENTE.cmef_fuente_financ
+	toColumn: RUBRO_FINANCIAMIENTO.cmef_fuente_financ
+
+relationship 6d74f74c-774d-411a-890f-baccb8e4d026
+	fromColumn: PIA.cmef_fuente_financ
+	toColumn: RUBRO_FINANCIAMIENTO.cmef_fuente_financ
+
+relationship 30b1cf25-8a8b-4eb5-b0f9-7feba5df5f05
+	fromColumn: MODIFICACION.cmef_fuente_financ
+	toColumn: RUBRO_FINANCIAMIENTO.cmef_fuente_financ
+
+relationship 21c5226a-85c6-4107-8be4-1954576f8e80
+	isActive: false
+	fromColumn: NOTAS.cmef_fuente_financ
+	toColumn: RUBRO_FINANCIAMIENTO.cmef_fuente_financ
+
+relationship 4acc56e7-a823-4597-8030-ace9a066d24f
+	fromColumn: CONTRATO_PS_X_EXPEDIENTE.cmef_fuente_financ
+	toColumn: RUBRO_FINANCIAMIENTO.cmef_fuente_financ
+
+relationship b708f5db-f478-4333-9ca2-8934c59675ef
+	fromColumn: CEAM_OCE_X_EXPEDIENTE.cmef_fuente_financ
+	toColumn: RUBRO_FINANCIAMIENTO.cmef_fuente_financ
+
+relationship d88d1239-9744-4ea7-92ad-6d91256ec70d
+	isActive: false
+	fromColumn: PLANILLA.cmef_fuente_financ
+	toColumn: RUBRO_FINANCIAMIENTO.cmef_fuente_financ
+
+relationship 30912e55-3820-4965-aa73-902bd6ca76aa
+	fromColumn: PLANILLA_DET.cmef_fuente_financ
+	toColumn: RUBRO_FINANCIAMIENTO.cmef_fuente_financ
+
+relationship dbd69a1e-4584-4096-9d62-86b4cb1f2364
+	fromColumn: CERTIFICADO_AVANCE.cmef_fuente_financ
+	toColumn: RUBRO_FINANCIAMIENTO.cmef_fuente_financ
+
+relationship cb96f879-c050-49bd-94b5-fd13a5492ece
+	isActive: false
+	fromColumn: F_CERTIFICADO_REF.cmef_fuente_financ
+	toColumn: RUBRO_FINANCIAMIENTO.cmef_fuente_financ
+
+relationship c028e1c2-c5d1-43f5-a81f-edd0ab19ea53
+	joinOnDateBehavior: datePartOnly
+	fromColumn: MODIFICACION.dmef_fecha
+	toColumn: LocalDateTable_7c9fd78c-21d2-42f9-ad6d-81a71a44b06b.Date
+
+relationship e6e3e8bc-9b37-482d-9f69-443a25376854
+	fromColumn: F_INGRESOS.cmef_fuente_financ
+	toColumn: RUBRO_FINANCIAMIENTO.cmef_fuente_financ
+
+relationship b5171ac2-828c-4b2d-9017-b51dba63da25
+	fromColumn: F_INGRESOS.PK_IDCLASIFICADOR
+	toColumn: CLASIFICADOR.PK_CLASIFICADOR
+
+relationship bf8259f5-b03c-4c81-9e7e-1f766ec1e8f9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: F_INGRESOS.dmef_fecha_bd_oracle
+	toColumn: LocalDateTable_fa199a5b-0699-473d-89b9-1a4a7299499a.Date
+
+relationship 8c1576b8-9da2-4087-94f2-dcda08beec60
+	fromColumn: F_INGRESOS.FECHA_DOC
+	toColumn: CALENDARIO.Fecha
+
+relationship fabba1ad-2179-4fc5-829d-f17320a1925b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: F_CERTIFICADO_REF.Dmef_fecha_doc
+	toColumn: LocalDateTable_e0f95a9e-180d-4ff5-b82f-0a317e154c6e.Date
+
+relationship 1ddb83f6-304c-46fc-a7f3-14da8cabc2cf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: F_EXPEDIENTE.dmef_fecha_autorizacion
+	toColumn: LocalDateTable_29b75da3-8c06-4882-adba-7df5b5a6a580.Date
+
+relationship 4e6df2fe-0858-42b1-9ac0-b9ce1d39dd40
+	joinOnDateBehavior: datePartOnly
+	fromColumn: F_EXPEDIENTE.dmef_fecha_bd_oracle
+	toColumn: LocalDateTable_033788f7-548f-4fbb-bfe0-79bf4bdf4f11.Date
+
+relationship 31872100-44c1-4138-9085-3e7ad607eeb6
+	isActive: false
+	fromColumn: F_EXPEDIENTE.FECHA_DOC
+	toColumn: CALENDARIO.Fecha
+
+relationship 7674886f-bb39-4927-bdf3-be1a3506e078
+	joinOnDateBehavior: datePartOnly
+	fromColumn: F_CERTIFICADO.cmef_fecha_bd_oracle
+	toColumn: LocalDateTable_6868b670-4029-4c3a-9cd2-267569b99bfa.Date
+
+relationship d239319f-e50c-4b29-bcac-509d345575c0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: F_CERTIFICADO.cmef_fecha_creacion_clt
+	toColumn: LocalDateTable_6c45bd31-56e7-48db-accb-10ca793fa1e1.Date
+
+relationship bb8d1174-0bc3-4f9c-8626-49cfbf5aae30
+	joinOnDateBehavior: datePartOnly
+	fromColumn: F_CERTIFICADO.cmef_fecha_modificacion_clt
+	toColumn: LocalDateTable_f188d802-af37-4b6f-bc4c-3df5b9d98285.Date
+
+relationship c14cd536-50ff-4ca7-a09d-70ec2e8ddfb4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: F_CERTIFICADO.cmef_ceam_fecha
+	toColumn: LocalDateTable_a5d4e5c2-7f9d-4810-b793-f36b26fd2875.Date
+
+relationship cd097478-a14b-43bf-8d44-f36adb369733
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CEAM_OCE.cmef_ceam_fecha
+	toColumn: LocalDateTable_b57d1a55-c489-4cd7-a722-7d6061861b53.Date
+
+relationship c0e109cc-b2e6-4d3c-886f-56fd7c317c52
+	joinOnDateBehavior: datePartOnly
+	fromColumn: F_CERTIFICADO_REF.cmef_fecha_bd_oracle
+	toColumn: LocalDateTable_0ccab48e-806b-441f-b17b-a810f3c81079.Date
+
+relationship 1a26a317-b64f-444f-bb89-157845c86c3e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: F_CERTIFICADO_REF.cmef_fecha_creacion_clt
+	toColumn: LocalDateTable_645291cc-ed8c-4b25-8302-52289a6e2cc6.Date
+
+relationship 7abb773a-859c-46cb-8128-22c9659b817d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: F_CERTIFICADO_REF.cmef_fecha_modificacion_clt
+	toColumn: LocalDateTable_296defd9-76bd-4135-95b3-45eceb0c0bae.Date
+
+relationship 46a762ff-01ae-4b64-9658-6fad2c214721
+	joinOnDateBehavior: datePartOnly
+	fromColumn: F_CERTIFICADO_REF.cmef_ceam_fecha
+	toColumn: LocalDateTable_c1c9bb4e-0138-4282-9577-7f8c0d2ab462.Date
+
+relationship adcde8fd-6cc9-4fb9-be69-e8d74bd6e312
+	fromColumn: F_CERTIFICADO.Dmef_fecha_doc
+	toColumn: CALENDARIO.Fecha
+
+relationship 937d8582-ecd7-4842-bd43-a9479c3dc79b
+	fromColumn: CEAM_OCE.cmef_ceam_ruc
+	toColumn: DIM_PERSONA.cmef_ruc
+
+relationship 2b6c2683-ac92-464c-8421-977388b4f254
+	isActive: false
+	fromColumn: VW_CERTIFICADO.cmef_ano_eje
+	toColumn: EJECUTORA.cmef_ano_eje
+
+relationship 235d4015-a71a-46cc-a177-3a6e2e9f40ac
+	fromColumn: VW_COMPROMISO_ANUAL.cmef_ano_eje
+	toColumn: EJECUTORA.cmef_ano_eje
+
+relationship 9c987e7a-a18a-4237-a9ac-3b677be490fa
+	isActive: false
+	fromColumn: VW_CERTIFICADO.cmef_fuente_financ
+	toColumn: RUBRO_FINANCIAMIENTO.cmef_fuente_financ
+
+relationship 8aedbc46-20b5-4ddc-aee2-3f746f126be1
+	fromColumn: VW_COMPROMISO_ANUAL.cmef_fuente_financ
+	toColumn: RUBRO_FINANCIAMIENTO.cmef_fuente_financ
+
+relationship 4438d89d-ac0d-4a62-afe9-3f5b1692eff4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CERTIFICADO_EXPEDIENTE.FECHA_DOC
+	toColumn: LocalDateTable_f50d16a5-dafb-4557-8003-e0bfaa8d493d.Date
+
+relationship b3d9b73d-d6c2-421f-ba48-7254a60f7e88
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CERTIFICADO_EXPEDIENTE.dmef_fecha_autorizacion
+	toColumn: LocalDateTable_ca29f488-b71c-4e61-a7fb-7b7463678f50.Date
+
+relationship 712508ca-d0a3-48ea-934e-c6ac8edc67a5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CERTIFICADO_EXPEDIENTE.dmef_fecha_bd_oracle
+	toColumn: LocalDateTable_dd8d395d-6ce8-4a01-ba88-d0c9a1e8b690.Date
+
+relationship 49bf5971-3cc5-40e9-911a-88aa6d008725
+	fromColumn: CERTIFICADO_EXPEDIENTE.cmef_fuente_financ
+	toColumn: RUBRO_FINANCIAMIENTO.cmef_fuente_financ
+
+relationship 90273542-15b1-400f-9cc6-600d6e376ff1
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: DIM_META.PK_SECFUNC
+	toColumn: DIM_META_CC.PK_SECFUNC
+
+relationship 041c6f64-5d24-4b4a-9b4c-ac5148e38354
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CEAM_OCE_X_EXPEDIENTE.FECHA_DOC
+	toColumn: LocalDateTable_43a860b4-eb9f-4ba3-ab10-16e88583d5e0.Date
+
+relationship dc91c74b-df84-4105-8aca-9cfab93cb06f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CEAM_OCE_X_EXPEDIENTE.dmef_fecha_autorizacion
+	toColumn: LocalDateTable_664656ca-9be9-4130-b6a2-5b3e4773f6e5.Date
+
+relationship 99b5e720-bb94-4ae7-9879-a2184a0da29c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CEAM_OCE_X_EXPEDIENTE.dmef_fecha_bd_oracle
+	toColumn: LocalDateTable_f26448f8-2fd7-46f1-9b6d-c8b45e4ed286.Date
+
+relationship 0094bd8e-d5c8-9e1e-a2ed-9970b9439d2e
+	fromColumn: EJECUCION_GASTO.PK_EJECUTORA
+	toColumn: EJECUTORA.PK_EJECUTORA
+
+relationship 2c1bcd1e-fd33-49e0-a87d-546b516ab51d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: SEGUIMIENTO_CERTIFICADO.cmef_fecha_doc
+	toColumn: LocalDateTable_aa27c203-982c-4cb7-9689-e879b821465b.Date
+
+relationship 2981fa6d-fd0d-3a46-d8bc-8b766d950a9f
+	fromColumn: SEGUIMIENTO_CERTIFICADO.PK_EJECUTORA
+	toColumn: EJECUTORA.PK_EJECUTORA
+
+relationship ebaf0312-cac8-2607-165f-ff16d3248490
+	fromColumn: F_CERTIFICADO_GRP.PK_EJECUTORA
+	toColumn: EJECUTORA.PK_EJECUTORA
+
+relationship 95a45782-782a-cb1c-28fe-29a71ae6c565
+	fromColumn: F_CERTIFICADO_GRP.PK_CLASIFICADOR
+	toColumn: CLASIFICADOR.PK_CLASIFICADOR
+
+relationship 00444df7-3ab4-5b7d-e544-20a8a809d4b9
+	fromColumn: F_CERTIFICADO_GRP.PK_SECFUNC
+	toColumn: DIM_META.PK_SECFUNC
+
+relationship 5b85a26f-430d-470e-98ec-3a51bdb0feb5
+	fromColumn: F_EXPEDIENTE_GRP.PK_EJECUTORA
+	toColumn: EJECUTORA.PK_EJECUTORA
+
+relationship 9c4c1ccf-3927-e6d3-af42-68200db533a7
+	fromColumn: F_EXPEDIENTE_GRP.PK_CLASIFICADOR
+	toColumn: CLASIFICADOR.PK_CLASIFICADOR
+
+relationship 5d5099e0-9ec2-6e69-7f80-b71121a9b93a
+	fromColumn: F_EXPEDIENTE_GRP.PK_SECFUNC
+	toColumn: DIM_META.PK_SECFUNC
+
+relationship 63d867e3-d6b6-3ff5-05ca-cdc7f4de916d
+	fromColumn: CONTRATO_PS.cmef_tipo_proceso
+	toColumn: DIM_TIPO_PROCESO.cmef_tipo_proceso
+
+relationship 73a63d24-728b-deec-6f40-0a0aeb3eb843
+	fromColumn: CEAM_OCE_X_EXPEDIENTE.cmef_ceam_oce_id
+	toColumn: CEAM_OCE.cmef_ceam_oce_id
+

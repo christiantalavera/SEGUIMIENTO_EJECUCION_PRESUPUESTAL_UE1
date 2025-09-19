@@ -1,0 +1,54 @@
+table ParametroEjecGasto
+	lineageTag: 725ec1db-a169-4aa4-aab0-d9c80768b639
+
+	column ParametroEjecGasto
+		lineageTag: a875d5bc-1814-4555-b787-c15ed69085fc
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'ParametroEjecGasto Order'
+
+		relatedColumnDetails
+			groupByColumn: 'ParametroEjecGasto Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ParametroEjecGasto Fields'
+		isHidden
+		lineageTag: af0ae362-5aac-453a-9aa4-c06cd630be43
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'ParametroEjecGasto Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ParametroEjecGasto Order'
+		isHidden
+		formatString: 0
+		lineageTag: 6ae19cba-d041-47d6-b3ae-a009b4cd878a
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ParametroEjecGasto = calculated
+		mode: import
+		source =
+				{
+				    ("AÑO", NAMEOF('EJECUCION_GASTO'[cmef_ano_eje]), 0),
+				    ("RUBRO DE FINANCIAMIENTO", NAMEOF('RUBRO_FINANCIAMIENTO'[RUBRO FINANCIAMIENTO]), 1),
+				    ("GENERICA DE GASTO", NAMEOF('CLASIFICADOR'[GENERICA NOMBRE]), 2),
+				    ("CLASIFICADOR DE GASTO", NAMEOF('CLASIFICADOR'[CLASIFICADOR NOMBRE]), 3),
+				    ("META PRESUPUESTAL", NAMEOF('DIM_META'[META NOMBRE]), 4),
+				    ("PROGRAMA PRESUPUESTAL", NAMEOF('DIM_META'[PROGRAMA PRESUPUESTAL]), 5),
+				    ("ACT\AI\OBRA", NAMEOF('DIM_META'[COMPONENTE NOMBRE]), 6),
+				    ("PRODUCTO\PROYECTO", NAMEOF('DIM_META'[ACT PROY NOMBRE]), 7)
+				}
+
+	annotation PBI_Id = 884d8bea4f324281aed053ceb65a6735
+

@@ -1,0 +1,305 @@
+table DIM_META
+	lineageTag: f1ade49c-39a2-4456-995b-c07b4f17dd28
+
+	column PK_SECFUNC = DIM_META[CMEF_ANO_EJE]&DIM_META[CMEF_SEC_EJEC]&DIM_META[CMEF_SEC_FUNC]
+		lineageTag: 14d93b42-fa6b-40c2-9d50-36376c0e1c51
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'META NOMBRE' = DIM_META[CMEF_SEC_FUNC]&" - "&DIM_META[CMEF_SEC_FUNC_NOMBRE]
+		lineageTag: 137d66ee-29a6-4467-b1a2-effdab0f4990
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAIS = "PERU"
+		lineageTag: f8c93a37-89bc-4641-99d7-c8bc7bd2b65d
+		dataCategory: Country
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column REGION = DIM_META[PAIS]&","&DIM_META[CMEF_DEPARTAMENTO_NOMBRE]
+		lineageTag: ca0d5be9-35c7-4483-9607-4c005abe386e
+		dataCategory: Place
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ACT PROY NOMBRE' = DIM_META[CMEF_ACT_PROY]&"-"&DIM_META[CMEF_ACT_PROY_NOMBRE]
+		lineageTag: 983a153b-7a57-4c6c-9995-24cc1fad850d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TIPO ACTIVIDAD PROYECTO' = LEFT(DIM_META[CMEF_ACT_PROY],1)
+		lineageTag: 3eb8aef8-827a-41b0-bccd-d5a9eb83c1c9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TIPO ACIVIDAD PROYECTO NOMBRE' = RELATED('TIPO ACTIVIDAD PROYECTO'[TIPO ACTIVIDAD PROYECTO NOMBRE])
+		lineageTag: cb150045-3a94-4e81-a6ed-b438af12be90
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PROGRAMA PRESUPUESTAL' = DIM_META[CMEF_PROGRAMA_PPTO]&"-"&DIM_META[CMEF_PROGRAMA_PPTO_NOMBRE]
+		lineageTag: 1d3dbb7e-aa5e-42ea-a8e5-17e40ffa8a52
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'COMPONENTE NOMBRE' = DIM_META[CMEF_COMPONENTE]&"-"&DIM_META[CMEF_COMPONENTE_NOMBRE]
+		lineageTag: 1871c6ca-5582-41e4-89e8-955cb1414644
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TIPO COMPONENTE' = LEFT(DIM_META[CMEF_COMPONENTE],1)
+		lineageTag: b8b3768c-66fd-4606-bd5c-d9b29c243fbe
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FUNCION NOMBRE' = DIM_META[CMEF_FUNCION]&"-"&DIM_META[CMEF_FUNCION_NOMBRE]
+		lineageTag: 225aae89-2f3a-495b-981d-11d7b792e65b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ano_eje
+		dataType: string
+		lineageTag: 1e231041-f151-4374-acfa-a384bb5a3358
+		summarizeBy: none
+		sourceColumn: cmef_ano_eje
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_ejec
+		dataType: string
+		lineageTag: 7d13568d-2837-4127-adfd-8005be5690d6
+		summarizeBy: none
+		sourceColumn: cmef_sec_ejec
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_func
+		dataType: string
+		lineageTag: 0783b6be-6b74-43e7-9129-b7d39e63c838
+		summarizeBy: none
+		sourceColumn: cmef_sec_func
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_func_nombre
+		dataType: string
+		lineageTag: bfb5df87-a79c-4c54-aba7-195a5b70cc54
+		summarizeBy: none
+		sourceColumn: cmef_sec_func_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_funcion
+		dataType: string
+		lineageTag: bc434471-a0d2-444b-a51d-fb1ee3d9abe6
+		summarizeBy: none
+		sourceColumn: cmef_funcion
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_funcion_nombre
+		dataType: string
+		lineageTag: 747500f0-e8be-46d9-ba9b-36bf1a0f1a67
+		summarizeBy: none
+		sourceColumn: cmef_funcion_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_programa
+		dataType: string
+		lineageTag: d28f67c4-00e1-4889-b155-9342f36f4889
+		summarizeBy: none
+		sourceColumn: cmef_programa
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_programa_nombre
+		dataType: string
+		lineageTag: fdff383a-4ac9-4e59-8f7a-30e903b0c766
+		summarizeBy: none
+		sourceColumn: cmef_programa_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sub_programa
+		dataType: string
+		lineageTag: f5befc53-425c-43e8-803c-11fad4bdb09e
+		summarizeBy: none
+		sourceColumn: cmef_sub_programa
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sub_programa_nombre
+		dataType: string
+		lineageTag: d54ed300-599a-458d-986d-37cfc4324a61
+		summarizeBy: none
+		sourceColumn: cmef_sub_programa_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_programa_ppto
+		dataType: string
+		lineageTag: f0591a53-5d3f-47d3-ae65-ddd571ff66cf
+		summarizeBy: none
+		sourceColumn: cmef_programa_ppto
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_programa_ppto_nombre
+		dataType: string
+		lineageTag: 2e72a8a0-6439-4b2d-8655-6ae7d0543477
+		summarizeBy: none
+		sourceColumn: cmef_programa_ppto_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_act_proy
+		dataType: string
+		lineageTag: 3521be8e-f929-4947-83c5-86c5ea61a20d
+		summarizeBy: none
+		sourceColumn: cmef_act_proy
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_act_proy_nombre
+		dataType: string
+		lineageTag: cbbbf111-7be0-4530-ba4f-cd32f1d4325c
+		summarizeBy: none
+		sourceColumn: cmef_act_proy_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_componente
+		dataType: string
+		lineageTag: b4cf6488-4c9f-4bb7-8a1e-b7d4561f19fb
+		summarizeBy: none
+		sourceColumn: cmef_componente
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_componente_nombre
+		dataType: string
+		lineageTag: 1e44cc8f-46d0-46ab-a4a4-ac56383bfc17
+		summarizeBy: none
+		sourceColumn: cmef_componente_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_meta
+		dataType: string
+		lineageTag: 2b6eda20-7ae1-4c63-9b44-5f1eb28ba7c8
+		summarizeBy: none
+		sourceColumn: cmef_meta
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_finalidad
+		dataType: string
+		lineageTag: 9e652de5-4eb9-4a14-8fb2-c9d7991f698e
+		summarizeBy: none
+		sourceColumn: cmef_finalidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_unidad_medida
+		dataType: string
+		lineageTag: e34da7c0-798c-43e9-944e-8a465a746ffd
+		summarizeBy: none
+		sourceColumn: cmef_unidad_medida
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_unidad_medida_nombre
+		dataType: string
+		lineageTag: 1d495906-4272-4ebf-9f0b-29bf279c8ba9
+		summarizeBy: none
+		sourceColumn: cmef_unidad_medida_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column nmef_cantidad
+		dataType: string
+		lineageTag: eebe9ab0-7dfa-45e8-a588-376a4b50a46a
+		summarizeBy: none
+		sourceColumn: nmef_cantidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_departamento
+		dataType: string
+		lineageTag: f4f8266e-dcfc-4219-881a-0c9719422399
+		summarizeBy: none
+		sourceColumn: cmef_departamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_departamento_nombre
+		dataType: string
+		lineageTag: 7d53a05f-2797-4bd0-800a-b2101a48ea5d
+		summarizeBy: none
+		sourceColumn: cmef_departamento_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_provincia
+		dataType: string
+		lineageTag: ac68635a-07fd-4cf7-9738-a1e242767b1e
+		summarizeBy: none
+		sourceColumn: cmef_provincia
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_provincia_nombre
+		dataType: string
+		lineageTag: 11a05892-a13c-4dad-82dc-cf1592966ae9
+		summarizeBy: none
+		sourceColumn: cmef_provincia_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_distrito
+		dataType: string
+		lineageTag: 405884a4-3fce-414f-afdf-149a94412284
+		summarizeBy: none
+		sourceColumn: cmef_distrito
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_distrito_nombre
+		dataType: string
+		lineageTag: ea211c33-5775-468b-82b6-aba3d09f8883
+		summarizeBy: none
+		sourceColumn: cmef_distrito_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_META-2da08ba0-e59d-451e-8988-8411d80d930b = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\DIM_META"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File (3)", each #"Transform File (3)"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File (3)"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File (3)", Table.ColumnNames(#"Transform File (3)"(#"Sample File (3)"))),
+				    #"Removed Columns" = Table.RemoveColumns(#"Expanded Table Column1",{"Source.Name"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

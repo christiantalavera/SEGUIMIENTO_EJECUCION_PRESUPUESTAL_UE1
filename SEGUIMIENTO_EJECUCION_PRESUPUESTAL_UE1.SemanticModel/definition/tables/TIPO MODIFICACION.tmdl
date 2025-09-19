@@ -1,0 +1,44 @@
+table 'TIPO MODIFICACION'
+	lineageTag: 1999563c-48a0-43f5-99d5-1bd20d9009bd
+
+	column TIPO
+		dataType: string
+		lineageTag: 3c20e531-4ce3-4212-958a-febea910ffc1
+		summarizeBy: none
+		sourceColumn: TIPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DENOMINACION
+		dataType: string
+		lineageTag: 79eb6cbb-b926-4231-8e01-b5429008d268
+		summarizeBy: none
+		sourceColumn: DENOMINACION
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLASE
+		dataType: string
+		lineageTag: 6963f32b-ee58-4a5c-9f78-4afce976551e
+		summarizeBy: none
+		sourceColumn: CLASE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TIPO DE MODIFICACION' = 'TIPO MODIFICACION'[TIPO]&"-"&'TIPO MODIFICACION'[DENOMINACION]
+		lineageTag: 2d303bd2-38ce-4e54-a226-8bd9653add2d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'TIPO MODIFICACION-050ef21c-ade4-43e6-9602-7b6a72f464f4' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("rZLPSgMxEMZfJeypQinrH/QsuoKHQvHPqexhSGbLSDpZJhnBx/Ho2UfYF3PWVtSLsNRLSMh8v2++Sdbrqq6Pq3n1IMC5Q0H2BC6gW4EUCpDdrOEido6Em5SPrHaZAnXkwVNizK4XzNor5gJCJkB2GB3Ts63EuVDRsRJi1c5HuxNDXMnwFqik7O61j7hFHsUpH04//UVffaujwV7cJWv8Qs+uzVbSmPZx0SwmRuuUd8ZWlTYC2+G1kE/7Ns4mtLEbcPOEXksSmDrjvxs5N9gdmlDUFxUDDu88Rr5RS2/o/zS7+DQL6vcks1mC2PXBz1ob4pbJPmf8sWvbDw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [TIPO = _t, DENOMINACION = _t, CLASE = _t]),
+				    #"Uppercased Text" = Table.TransformColumns(Source,{{"CLASE", Text.Upper, type text}, {"DENOMINACION", Text.Upper, type text}})
+				in
+				    #"Uppercased Text"
+
+	annotation PBI_ResultType = Table
+

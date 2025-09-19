@@ -1,0 +1,42 @@
+table MEDIDAS_INGRESOS
+	lineageTag: 3e32197b-231b-4aa0-985a-b7e24d4d229d
+
+	measure 'MONTO DETERMINADO' = CALCULATE(SUM(F_INGRESOS[NMEF_MONTO_NACIONAL]),F_INGRESOS[CMEF_FASE]="D")
+		lineageTag: f51a55ac-1e17-4695-9097-826970c6c9d8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MONTO RECAUDADO' = CALCULATE(SUM(F_INGRESOS[NMEF_MONTO_NACIONAL]),F_INGRESOS[CMEF_FASE]="R")
+		lineageTag: db721572-b9f4-4a38-a606-3013be8e70fc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MONTO INGRESO' = ```
+			
+			  VAR psel = SELECTEDVALUE('SELECCION INGRESOS'[Valores])
+			  VAR pCalculo = IF(PSEL=1,CALCULATE(SUM(F_INGRESOS[NMEF_MONTO_NACIONAL]),F_INGRESOS[CMEF_FASE]="D"),IF(PSEL=2,CALCULATE(SUM(F_INGRESOS[NMEF_MONTO_NACIONAL]),F_INGRESOS[CMEF_FASE]="R")))
+			  RETURN pCalculo
+			```
+		lineageTag: b4d436b0-1b31-4bca-ab11-dd928ef579ca
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MEDIDA
+		dataType: string
+		lineageTag: 84d9a18b-130d-4270-99fe-aa764af173bb
+		summarizeBy: none
+		sourceColumn: MEDIDA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MEDIDAS_INGRESOS-e31c01e3-636d-4438-a412-4ee16b5e3eef = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [MEDIDA = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"MEDIDA", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

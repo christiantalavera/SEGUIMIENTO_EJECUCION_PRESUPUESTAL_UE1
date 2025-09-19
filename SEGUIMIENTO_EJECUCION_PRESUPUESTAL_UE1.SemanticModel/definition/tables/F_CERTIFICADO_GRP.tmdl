@@ -1,0 +1,148 @@
+table F_CERTIFICADO_GRP
+	lineageTag: 7858c3e2-3a47-415a-932f-f386ae32c018
+
+	column cmef_ano_eje
+		dataType: string
+		lineageTag: ade8d617-6f5c-4401-b12a-af75ff41c36b
+		summarizeBy: none
+		sourceColumn: cmef_ano_eje
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_ejec
+		dataType: string
+		lineageTag: e8ee0549-e97d-4c63-beab-fd5ee3a49c76
+		summarizeBy: none
+		sourceColumn: cmef_sec_ejec
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_certificado
+		dataType: string
+		lineageTag: 0b33b9cb-8a5a-49c0-ad45-79b2d7062237
+		summarizeBy: none
+		sourceColumn: cmef_certificado
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ
+		dataType: string
+		lineageTag: bbb709a2-7042-4f98-9f13-d3d7e88b43da
+		summarizeBy: none
+		sourceColumn: cmef_fuente_financ
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ_nombre
+		dataType: string
+		lineageTag: 63d0b1dc-ca04-4188-8bec-de3b3b0f88cb
+		summarizeBy: none
+		sourceColumn: cmef_fuente_financ_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_id_clasificador
+		dataType: string
+		lineageTag: 000ffbea-51a5-4c73-bbb1-4f2bdd917e3f
+		summarizeBy: none
+		sourceColumn: cmef_id_clasificador
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_func
+		dataType: string
+		lineageTag: acdaa8d5-a291-467d-80c6-de6687674592
+		summarizeBy: none
+		sourceColumn: cmef_sec_func
+
+		annotation SummarizationSetBy = Automatic
+
+	column MONTO_CERTIFICADO
+		dataType: double
+		lineageTag: 17093751-2088-4f40-808f-f7fadbb8fa2b
+		summarizeBy: sum
+		sourceColumn: MONTO_CERTIFICADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MONTO_COMPROMISO_ANUAL
+		dataType: double
+		lineageTag: 8c26d0f2-aec5-4b1c-b225-53695788238f
+		summarizeBy: sum
+		sourceColumn: MONTO_COMPROMISO_ANUAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PK_EJECUTORA = F_CERTIFICADO_GRP[cmef_ano_eje]&F_CERTIFICADO_GRP[cmef_sec_ejec]
+		lineageTag: 6ba11b1e-21b4-4831-9d7b-8404b11a8c68
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PK_CLASIFICADOR = F_CERTIFICADO_GRP[CMEF_ANO_EJE]&F_CERTIFICADO_GRP[CMEF_SEC_EJEC]&F_CERTIFICADO_GRP[CMEF_ID_CLASIFICADOR]
+		lineageTag: 3cab2583-51df-4fd4-a313-7787592d4fbf
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PK_SECFUNC = F_CERTIFICADO_GRP[CMEF_ANO_EJE]&F_CERTIFICADO_GRP[CMEF_SEC_EJEC]&F_CERTIFICADO_GRP[CMEF_SEC_FUNC]
+		lineageTag: f5aa9490-5a4d-44e4-a9ac-16eaa637c17f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RUBRO NOMBRE' = F_CERTIFICADO_GRP[cmef_fuente_financ]&"-"&F_CERTIFICADO_GRP[cmef_fuente_financ_nombre]
+		lineageTag: 65383751-0fa7-4a2e-93f3-60afc4fcc510
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CLASIFICADOR NOMBRE' = RELATED(CLASIFICADOR[CLASIFICADOR NOMBRE])
+		lineageTag: 2cd97b37-7985-4472-b8ac-12f1b87efba1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'META NOMBRE' = RELATED(DIM_META[META NOMBRE])
+		lineageTag: d01f0776-0770-4229-b772-7088706c5319
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MONTO SALDO' = F_CERTIFICADO_GRP[MONTO_CERTIFICADO]-F_CERTIFICADO_GRP[MONTO_COMPROMISO_ANUAL]
+		lineageTag: e80f80f3-da48-4261-b6a2-97b6c97dfdfc
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'FILTRO SALDO POSITIVO' = IF(F_CERTIFICADO_GRP[MONTO SALDO] > 0, "CON SALDO", "SIN SALDO")
+		lineageTag: 67541729-1b2d-470b-a891-ca1ca232fd92
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PK_CERTIFICADO = F_CERTIFICADO_GRP[cmef_ano_eje]&F_CERTIFICADO_GRP[cmef_sec_ejec]&F_CERTIFICADO_GRP[cmef_certificado]
+		lineageTag: 30b8da4d-0be6-40ce-9464-377b6048b458
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition F_CERTIFICADO_GRP = m
+		mode: import
+		source =
+				let
+				    Origen = F_CERTIFICADO,
+				    #"Filas agrupadas" = Table.Group(Origen, {"cmef_ano_eje", "cmef_sec_ejec", "cmef_certificado", "cmef_fuente_financ", "cmef_fuente_financ_nombre", "cmef_id_clasificador", "cmef_sec_func"}, {{"MONTO_CERTIFICADO", each List.Sum([nmef_monto_certificado]), type nullable number}, {"MONTO_COMPROMISO_ANUAL", each List.Sum([nmef_monto_comprometido_anual]), type nullable number}})
+				in
+				    #"Filas agrupadas"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,45 @@
+table 'SELECCION GASTOS'
+	lineageTag: 733b388f-5f29-4c72-a4ba-d331c86bf4d2
+
+	column Valores
+		dataType: int64
+		formatString: 0
+		lineageTag: 467ef1ce-db0c-4ae9-9fce-1566c95f0ce6
+		summarizeBy: sum
+		sourceColumn: Valores
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Seleccion
+		dataType: string
+		lineageTag: 5385b864-af9e-4db9-8d0a-d0788cc6aa7e
+		summarizeBy: none
+		sourceColumn: Seleccion
+		sortByColumn: Valores
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Medida
+		dataType: string
+		lineageTag: 5f9d64f3-e61d-434e-b14e-2b8502ccc156
+		summarizeBy: none
+		sourceColumn: Medida
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'SELECCION GASTOS-465a17df-a86a-401e-b2d8-731edf4d9f26' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUXJOLSrJTMtMTkzJB/Kic/PzSvIVkhGCsUqxOtFKRiCV+bkFRfm5mcX5Co55pYk5SMohMqklmTD1xijqMVQCxSDqTIBSLqllqXnpKPanwIQgqkyBMu6ZRShK0sF8iLwZUDggEdWIgkSo/lgA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Valores = _t, Seleccion = _t, Medida = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Valores", Int64.Type}, {"Seleccion", type text}, {"Medida", type text}}),
+				    #"Uppercased Text" = Table.TransformColumns(#"Changed Type",{{"Seleccion", Text.Upper, type text}})
+				in
+				    #"Uppercased Text"
+
+	annotation PBI_ResultType = Table
+

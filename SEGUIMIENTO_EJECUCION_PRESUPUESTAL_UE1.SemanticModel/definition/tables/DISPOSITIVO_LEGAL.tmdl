@@ -1,0 +1,59 @@
+table DISPOSITIVO_LEGAL
+	lineageTag: 6e4bf7c4-1c78-4146-a2c7-6245fa4d0b4d
+
+	column cmef_dispositivo_legal
+		dataType: string
+		lineageTag: 793e953c-9a34-46d1-9345-824e334532e9
+		summarizeBy: none
+		sourceColumn: cmef_dispositivo_legal
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ano_eje
+		dataType: string
+		lineageTag: 25633ccb-4d94-4910-9b47-3035ee34d3f0
+		summarizeBy: none
+		sourceColumn: cmef_ano_eje
+
+		annotation SummarizationSetBy = Automatic
+
+	column PK_DL = DISPOSITIVO_LEGAL[cmef_ano_eje]&DISPOSITIVO_LEGAL[cmef_dispositivo_legal]
+		lineageTag: 42d2f8d4-afba-4053-9988-70f8bdc9fd54
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_nombre
+		dataType: string
+		lineageTag: 0c722c74-84f2-4d37-9304-b15379184027
+		summarizeBy: none
+		sourceColumn: cmef_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_descripcion
+		dataType: string
+		lineageTag: 080d9046-0aec-466b-a1bd-b5fdb9910637
+		summarizeBy: none
+		sourceColumn: cmef_descripcion
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DISPOSITIVO_LEGAL-cc67d6b5-b8bf-484e-860d-f30d0e7caa62 = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\DISPOSITIVO_LEGAL"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File (21)", each #"Transform File (21)"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File (21)"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File (21)", Table.ColumnNames(#"Transform File (21)"(#"Sample File (21)"))),
+				    #"Removed Columns" = Table.RemoveColumns(#"Expanded Table Column1",{"Source.Name"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Columns", each ([cmef_dispositivo_legal] <> null)),
+				    #"Removed Duplicates" = Table.Distinct(#"Filtered Rows", {"cmef_ano_eje", "cmef_dispositivo_legal"})
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_ResultType = Table
+

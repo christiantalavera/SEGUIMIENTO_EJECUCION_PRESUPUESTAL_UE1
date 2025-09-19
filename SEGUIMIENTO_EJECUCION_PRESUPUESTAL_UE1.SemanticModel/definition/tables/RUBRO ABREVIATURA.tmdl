@@ -1,0 +1,29 @@
+table 'RUBRO ABREVIATURA'
+	lineageTag: 95b8d93a-320f-4843-81f9-0e8897a7d271
+
+	column RUBRO
+		dataType: string
+		lineageTag: 917a7314-8921-4cf8-b5fa-121daf863cf3
+		summarizeBy: none
+		sourceColumn: RUBRO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ABREVIATURA
+		dataType: string
+		lineageTag: 0a4f1488-b871-418e-b8a1-f534b5abaae1
+		summarizeBy: none
+		sourceColumn: ABREVIATURA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'RUBRO ABREVIATURA-4739b0df-51e2-41d9-be3f-6e33862bef15' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMjBQ0lEK8leK1QGyLUFslyAwxxDEcfVzcQ11cfT1dPULgagxNAYKu/j7OTrrKUQqhAQ5+gW76SnFxgIA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [RUBRO = _t, ABREVIATURA = _t])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,178 @@
+table PADRON_PERSONA
+	lineageTag: febbbe77-a2bd-468f-bff6-97c6d50acbc7
+
+	column cmef_tipo_documento
+		dataType: string
+		lineageTag: 8e504672-e9a8-4152-a747-3db61bf8f588
+		summarizeBy: none
+		sourceColumn: cmef_tipo_documento
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_numero_documento
+		dataType: string
+		lineageTag: 079b1f79-2e57-4356-b1f3-afccd6b43193
+		summarizeBy: none
+		sourceColumn: cmef_numero_documento
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_apellido_paterno
+		dataType: string
+		lineageTag: 762f86f6-6b75-4b95-a22f-78bb6970d677
+		summarizeBy: none
+		sourceColumn: cmef_apellido_paterno
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_apellido_materno
+		dataType: string
+		lineageTag: 1aec6b48-709a-475b-8d00-64d4e90e962c
+		summarizeBy: none
+		sourceColumn: cmef_apellido_materno
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_nombre
+		dataType: string
+		lineageTag: f563d584-8521-4e8f-a417-7a6cb1363f3a
+		summarizeBy: none
+		sourceColumn: cmef_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sexo
+		dataType: string
+		lineageTag: 237f502f-351a-4231-8290-a9b83f3c48e7
+		summarizeBy: none
+		sourceColumn: cmef_sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fecha_nacimiento
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ac853f78-e623-4c41-8d1c-3dea2e0c24c1
+		summarizeBy: none
+		sourceColumn: cmef_fecha_nacimiento
+
+		variation Variation
+			isDefault
+			relationship: 0d0bd65a-f5f5-47e5-a5da-435ceaa0dc2b
+			defaultHierarchy: LocalDateTable_d67a600f-667e-42ba-aa10-955cf83e7acd.'Date Hierarchy'
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cmef_fecha_fallecimiento
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 58059a00-1a0f-458d-8533-2351b6cd2efd
+		summarizeBy: none
+		sourceColumn: cmef_fecha_fallecimiento
+
+		variation Variation
+			isDefault
+			relationship: c141adb1-6b5e-4e96-831a-b423e4a6b965
+			defaultHierarchy: LocalDateTable_041df73d-424e-4514-a343-09ec4cce9a53.'Date Hierarchy'
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cmef_direccion
+		dataType: string
+		lineageTag: 9955a3a8-4f2f-4e16-bbd7-77fb063d10e0
+		summarizeBy: none
+		sourceColumn: cmef_direccion
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_es_titular
+		dataType: string
+		lineageTag: 4ef18ba4-dcc1-4c96-a3d2-deb49d2355b1
+		summarizeBy: none
+		sourceColumn: cmef_es_titular
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_es_validado
+		dataType: string
+		lineageTag: a583e8dc-c917-4849-86ba-3d7bb1340a04
+		summarizeBy: none
+		sourceColumn: cmef_es_validado
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_estado
+		dataType: string
+		lineageTag: 85699c06-e498-44a5-8d4b-9cd5b6b3bea2
+		summarizeBy: none
+		sourceColumn: cmef_estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_estado_envio
+		dataType: string
+		lineageTag: a0da90fa-8158-4fa1-a556-e33d2dc8acc5
+		summarizeBy: none
+		sourceColumn: cmef_estado_envio
+
+		annotation SummarizationSetBy = Automatic
+
+	column PK_NRODOC = PADRON_PERSONA[cmef_tipo_documento]&PADRON_PERSONA[cmef_numero_documento]
+		lineageTag: 62508f73-52e8-4ae2-afee-8095a86ef811
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEXO = IF(PADRON_PERSONA[cmef_sexo]="1","MASCULINO","FEMENINO")
+		lineageTag: 1935cb85-25dc-4883-9d2a-6083d7c9e1d3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fallecido
+		dataType: string
+		lineageTag: 9525c52f-c42d-467e-ac26-ce20ec56dafd
+		summarizeBy: none
+		sourceColumn: cmef_fallecido
+
+		annotation SummarizationSetBy = Automatic
+
+	column AGE
+		dataType: int64
+		formatString: 0
+		lineageTag: e447f7bd-655b-4847-a3db-5ab10142b59e
+		summarizeBy: sum
+		sourceColumn: AGE
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PADRON_PERSONA-3e622204-1526-4e06-849e-435a2f7391a2 = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\DIM_PADRON_PERSONA"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File (12)", each #"Transform File (12)"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File (12)"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File (12)", Table.ColumnNames(#"Transform File (12)"(#"Sample File (12)"))),
+				    #"Removed Columns" = Table.RemoveColumns(#"Expanded Table Column1",{"Source.Name"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Columns",{{"cmef_fecha_nacimiento", type date}, {"cmef_fecha_fallecimiento", type date}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Changed Type"),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Removed Duplicates",{"cmef_motivo_inactivacion", "cmef_fecha_inactivacion", "cmef_tipo_documento_old", "cmef_numero_documento_old", "cmef_origen_dato", "cmef_cci", "cmef_cta_bancaria"}),
+				    #"Added Custom" = Table.AddColumn(#"Removed Columns1", "AGE", each Date.From(DateTime.LocalNow()) - [cmef_fecha_nacimiento]),
+				    #"Calculated Total Years" = Table.TransformColumns(#"Added Custom",{{"AGE", each Duration.TotalDays(_) / 365, type number}}),
+				    #"Rounded Down" = Table.TransformColumns(#"Calculated Total Years",{{"AGE", Number.RoundDown, Int64.Type}})
+				in
+				    #"Rounded Down"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,320 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-PE
+	maxParallelismPerRefresh: 1
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup 'Transform File from DIM_CLASIFICADOR'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from DIM_CLASIFICADOR\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from DIM_EJECUTORA'
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup 'Transform File from DIM_EJECUTORA\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from DIM_META (2)'
+
+	annotation PBI_QueryGroupOrder = 4
+
+queryGroup 'Transform File from DIM_META (2)\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from EJECUCION_GASTO (2)'
+
+	annotation PBI_QueryGroupOrder = 6
+
+queryGroup 'Transform File from EJECUCION_GASTO (2)\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from EJECUCION_INGRESO (2)'
+
+	annotation PBI_QueryGroupOrder = 8
+
+queryGroup 'Transform File from EJECUCION_INGRESO (2)\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from F_CERTIFICADO (2)'
+
+	annotation PBI_QueryGroupOrder = 10
+
+queryGroup 'Transform File from F_CERTIFICADO (2)\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from F_EXPEDIENTE (2)'
+
+	annotation PBI_QueryGroupOrder = 12
+
+queryGroup 'Transform File from F_EXPEDIENTE (2)\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from EJECUCION_GASTO (3)'
+
+	annotation PBI_QueryGroupOrder = 14
+
+queryGroup 'Transform File from EJECUCION_GASTO (3)\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from DIM_TIPO_PROCESO (2)'
+
+	annotation PBI_QueryGroupOrder = 16
+
+queryGroup 'Transform File from DIM_TIPO_PROCESO (2)\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from DIM_PERSONA (2)'
+
+	annotation PBI_QueryGroupOrder = 18
+
+queryGroup 'Transform File from DIM_PERSONA (2)\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from MODIFICACION (2)'
+
+	annotation PBI_QueryGroupOrder = 20
+
+queryGroup 'Transform File from MODIFICACION (2)\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from DIM_PADRON_PERSONA'
+
+	annotation PBI_QueryGroupOrder = 22
+
+queryGroup 'Transform File from DIM_PADRON_PERSONA\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from DIM_PERSONAL_TITULAR'
+
+	annotation PBI_QueryGroupOrder = 24
+
+queryGroup 'Transform File from DIM_PERSONAL_TITULAR\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from DIM_CONTRATO_PS'
+
+	annotation PBI_QueryGroupOrder = 26
+
+queryGroup 'Transform File from DIM_CONTRATO_PS\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from F_PERS_TITU_CAB_MONTO2'
+
+	annotation PBI_QueryGroupOrder = 28
+
+queryGroup 'Transform File from F_PERS_TITU_CAB_MONTO2\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from F_PERS_TITU_DET_MONTO2'
+
+	annotation PBI_QueryGroupOrder = 30
+
+queryGroup 'Transform File from F_PERS_TITU_DET_MONTO2\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from DIM_TIPO_PLANILLA (2)'
+
+	annotation PBI_QueryGroupOrder = 32
+
+queryGroup 'Transform File from DIM_TIPO_PLANILLA (2)\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from DIM_CLASE_PLANILLA (2)'
+
+	annotation PBI_QueryGroupOrder = 34
+
+queryGroup 'Transform File from DIM_CLASE_PLANILLA (2)\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from VW_NOTAS'
+
+	annotation PBI_QueryGroupOrder = 36
+
+queryGroup 'Transform File from VW_NOTAS\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from WV_PERSONAL_ACTIVO'
+
+	annotation PBI_QueryGroupOrder = 38
+
+queryGroup 'Transform File from WV_PERSONAL_ACTIVO\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from DISPOSITIVO_LEGAL (2)'
+
+	annotation PBI_QueryGroupOrder = 40
+
+queryGroup 'Transform File from DISPOSITIVO_LEGAL (2)\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+/// Errors in queries that were loaded on 4/03/2023 16:10:33.
+queryGroup 'Query Errors - 4/03/2023 16:10:33'
+
+	annotation PBI_QueryGroupOrder = 42
+
+queryGroup 'Transform File from META_CC'
+
+	annotation PBI_QueryGroupOrder = 43
+
+queryGroup 'Transform File from META_CC\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transformar archivo de EJECUCION_GASTO'
+
+	annotation PBI_QueryGroupOrder = 45
+
+queryGroup 'Transformar archivo de EJECUCION_GASTO\Consultas auxiliares'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transformar archivo de SEGUIMIENTO_CERTIFICADO'
+
+	annotation PBI_QueryGroupOrder = 47
+
+queryGroup 'Transformar archivo de SEGUIMIENTO_CERTIFICADO\Consultas auxiliares'
+
+	annotation PBI_QueryGroupOrder = 0
+
+/// Errors in queries that were loaded on 21/03/2025 08:16:53 a.m..
+queryGroup 'Query Errors - 21/03/2025 08:16:53 a m'
+
+	annotation PBI_QueryGroupOrder = 49
+
+queryGroup 'Transform File from DIM_TIPO_PROCESO'
+
+	annotation PBI_QueryGroupOrder = 50
+
+queryGroup 'Transform File from DIM_TIPO_PROCESO\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.146.1454.0 (25.08)+901d6c338d1dea81ac3e53073ffb10469f0f37b8
+
+annotation PBI_QueryOrder = ["CLASIFICADOR","EJECUTORA","DIM_META","EJECUCION_GASTO","EJECUCION_INGRESO","F_CERTIFICADO","F_EXPEDIENTE","PIA","FASES","TITULOS","DIM_TIPO_PROCESO","DIM_PERSONA","TIPO ACTIVIDAD PROYECTO","MODIFICACION","RUBRO ABREVIATURA","REFRESHTIME","CONCEPTOS GASTO","SELECCION GASTOS","SELECCION INGRESOS","MEDIDAS_INGRESOS","NOTAS","TIPO MODIFICACION","INDICADOR","PADRON_PERSONA","PERSONAL_TITULAR","CONTRATO_PS","CONTRATO_PS_X_EXPEDIENTE","MEDIDAS CONTRATO","CEAM_OCE","CEAM_OCE_X_EXPEDIENTE","MEDIDAS_CEAM","PLANILLA","PLANILLA_DET","DISPOSITIVO_LEGAL","DIM_TIPO_PLANILLA","RUBRO_FINANCIAMIENTO","DIM_CLASE_PLANILLA","F_PERSONAL_ACTIVO","MEDIDAS PERSONAL","RANGO INEI","BANCO","DIM_FORMA_PAGO","CERTIFICADO_AVANCE","CERTIFICADO_EXPEDIENTE","MEDIDAS AVANCE","VW_CERTIFICADO","F_CERTIFICADO_REF","CERTIFICADO_FECHA","Sample File","Parameter1","Transform Sample File","Transform File","Sample File (2)","Parameter2","Transform Sample File (2)","Transform File (2)","Sample File (3)","Parameter3","Transform Sample File (3)","Transform File (3)","Sample File (4)","Parameter4","Transform Sample File (4)","Transform File (4)","Sample File (5)","Parameter5","Transform Sample File (5)","Transform File (5)","Sample File (6)","Parameter6","Transform Sample File (6)","Transform File (6)","Sample File (7)","Parameter7","Transform Sample File (7)","Transform File (7)","Sample File (8)","Parameter8","Transform Sample File (8)","Transform File (8)","Sample File (9)","Parameter9","Transform Sample File (9)","Transform File (9)","Sample File (10)","Parameter10","Transform Sample File (10)","Transform File (10)","Sample File (11)","Parameter11","Transform Sample File (11)","Transform File (11)","Sample File (12)","Parameter12","Transform Sample File (12)","Transform File (12)","Sample File (13)","Parameter13","Transform Sample File (13)","Transform File (13)","Sample File (14)","Parameter14","Transform Sample File (14)","Transform File (14)","Sample File (15)","Parameter15","Transform Sample File (15)","Transform File (15)","Sample File (16)","Parameter16","Transform Sample File (16)","Transform File (16)","Sample File (17)","Parameter17","Transform Sample File (17)","Transform File (17)","Sample File (18)","Parameter18","Transform Sample File (18)","Transform File (18)","F_INGRESOS","VW_COMPROMISO_ANUAL","Sample File (19)","Parameter19","Transform Sample File (19)","Transform File (19)","Sample File (20)","Parameter20","Transform Sample File (20)","Transform File (20)","Sample File (21)","Parameter21","Transform Sample File (21)","Transform File (21)","Errors in F_PERSONAL_ACTIVO","FechaRefresco","DIM_META_CC","Sample File (22)","Parameter22","Transform Sample File (22)","Transform File (22)","Archivo de ejemplo","Parámetro1","Transformar archivo de ejemplo","Transformar archivo","INDICADOR_SALDO","SEGUIMIENTO_CERTIFICADO","Archivo de ejemplo (2)","Parámetro2","Transformar archivo de ejemplo (2)","Transformar archivo (2)","MEDIDAS_SEGUIMIENTO","F_CERTIFICADO_GRP","F_EXPEDIENTE_GRP","Errors in SEGUIMIENTO_CERTIFICADO","Sample File (23)","Parameter23","Transform Sample File (23)","Transform File (23)"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_604d6df8-95e3-45ed-bf82-bd8620787b99
+ref table MEDIDAS
+ref table CLASIFICADOR
+ref table EJECUTORA
+ref table DIM_META
+ref table EJECUCION_GASTO
+ref table EJECUCION_INGRESO
+ref table F_CERTIFICADO
+ref table F_EXPEDIENTE
+ref table PIA
+ref table PIM
+ref table FASES
+ref table TITULOS
+ref table DIM_TIPO_PROCESO
+ref table DIM_PERSONA
+ref table 'TIPO ACTIVIDAD PROYECTO'
+ref table MODIFICACION
+ref table 'RUBRO ABREVIATURA'
+ref table REFRESHTIME
+ref table LocalDateTable_1a451bd8-3939-43a6-93b6-dcd3cf903926
+ref table 'CONCEPTOS GASTO'
+ref table CALENDARIO
+ref table 'SELECCION GASTOS'
+ref table 'SELECCION INGRESOS'
+ref table MEDIDAS_INGRESOS
+ref table NOTAS
+ref table 'TIPO MODIFICACION'
+ref table INDICADOR
+ref table PADRON_PERSONA
+ref table LocalDateTable_d67a600f-667e-42ba-aa10-955cf83e7acd
+ref table PERSONAL_TITULAR
+ref table CONTRATO_PS
+ref table LocalDateTable_041df73d-424e-4514-a343-09ec4cce9a53
+ref table CONTRATO_PS_X_EXPEDIENTE
+ref table 'MEDIDAS CONTRATO'
+ref table CEAM_OCE
+ref table CEAM_OCE_X_EXPEDIENTE
+ref table MEDIDAS_CEAM
+ref table PLANILLA
+ref table PLANILLA_DET
+ref table DISPOSITIVO_LEGAL
+ref table DIM_TIPO_PLANILLA
+ref table RUBRO_FINANCIAMIENTO
+ref table DIM_CLASE_PLANILLA
+ref table F_PERSONAL_ACTIVO
+ref table LocalDateTable_4ffd8f9b-76ef-4d77-98e7-dd794cb37af6
+ref table 'MEDIDAS PERSONAL'
+ref table 'RANGO INEI'
+ref table BANCO
+ref table DIM_FORMA_PAGO
+ref table LocalDateTable_0bdd0bcb-d826-47cc-b6a5-232665800149
+ref table CERTIFICADO_AVANCE
+ref table CERTIFICADO_EXPEDIENTE
+ref table 'MEDIDAS AVANCE'
+ref table VW_CERTIFICADO
+ref table F_CERTIFICADO_REF
+ref table CERTIFICADO_FECHA
+ref table LocalDateTable_3c1aeb7a-4a50-4ecf-ab9f-4b172d6bcaa3
+ref table LocalDateTable_e085a861-7c85-4b9d-9291-542bac85c5bc
+ref table LocalDateTable_7c9fd78c-21d2-42f9-ad6d-81a71a44b06b
+ref table F_INGRESOS
+ref table LocalDateTable_fa199a5b-0699-473d-89b9-1a4a7299499a
+ref table LocalDateTable_e0f95a9e-180d-4ff5-b82f-0a317e154c6e
+ref table LocalDateTable_29b75da3-8c06-4882-adba-7df5b5a6a580
+ref table LocalDateTable_033788f7-548f-4fbb-bfe0-79bf4bdf4f11
+ref table LocalDateTable_6868b670-4029-4c3a-9cd2-267569b99bfa
+ref table LocalDateTable_6c45bd31-56e7-48db-accb-10ca793fa1e1
+ref table LocalDateTable_f188d802-af37-4b6f-bc4c-3df5b9d98285
+ref table LocalDateTable_a5d4e5c2-7f9d-4810-b793-f36b26fd2875
+ref table LocalDateTable_b57d1a55-c489-4cd7-a722-7d6061861b53
+ref table LocalDateTable_0ccab48e-806b-441f-b17b-a810f3c81079
+ref table LocalDateTable_645291cc-ed8c-4b25-8302-52289a6e2cc6
+ref table LocalDateTable_296defd9-76bd-4135-95b3-45eceb0c0bae
+ref table LocalDateTable_c1c9bb4e-0138-4282-9577-7f8c0d2ab462
+ref table VW_COMPROMISO_ANUAL
+ref table LocalDateTable_f50d16a5-dafb-4557-8003-e0bfaa8d493d
+ref table LocalDateTable_ca29f488-b71c-4e61-a7fb-7b7463678f50
+ref table LocalDateTable_dd8d395d-6ce8-4a01-ba88-d0c9a1e8b690
+ref table DIM_META_CC
+ref table LocalDateTable_43a860b4-eb9f-4ba3-ab10-16e88583d5e0
+ref table LocalDateTable_664656ca-9be9-4130-b6a2-5b3e4773f6e5
+ref table LocalDateTable_f26448f8-2fd7-46f1-9b6d-c8b45e4ed286
+ref table INDICADOR_SALDO
+ref table SEGUIMIENTO_CERTIFICADO
+ref table LocalDateTable_aa27c203-982c-4cb7-9689-e879b821465b
+ref table MEDIDAS_SEGUIMIENTO
+ref table F_CERTIFICADO_GRP
+ref table F_EXPEDIENTE_GRP
+ref table ParametroEjecGasto
+ref table ParametroCertificado
+
+ref cultureInfo en-US
+

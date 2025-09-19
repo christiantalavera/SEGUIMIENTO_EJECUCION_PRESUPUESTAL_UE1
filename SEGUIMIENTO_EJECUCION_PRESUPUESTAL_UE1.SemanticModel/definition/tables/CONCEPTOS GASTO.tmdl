@@ -1,0 +1,54 @@
+table 'CONCEPTOS GASTO'
+	lineageTag: c3c2ede3-281a-43d6-ba37-3ab937c4b6c9
+
+	column 'Sub Generica'
+		dataType: string
+		lineageTag: 9e6a646d-f2d8-40a4-b6ff-fbda0cc56114
+		summarizeBy: none
+		sourceColumn: Sub Generica
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nombre
+		dataType: string
+		lineageTag: d61544d5-ffdf-4c5b-9732-c819c7f63e86
+		summarizeBy: none
+		sourceColumn: Nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_eje
+		dataType: string
+		lineageTag: fabb94bf-001f-4e96-ba2d-68b08a44327f
+		summarizeBy: none
+		sourceColumn: ano_eje
+
+		annotation SummarizationSetBy = Automatic
+
+	column PK_SUBGENERICA = 'CONCEPTOS GASTO'[ano_eje]&'CONCEPTOS GASTO'[Categoria]&'CONCEPTOS GASTO'[Sub Generica]
+		lineageTag: 0615b04b-1676-4314-b221-2f2b4d7e27eb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categoria
+		dataType: string
+		lineageTag: 844474b5-b9a7-4063-b529-16f7ab0f0ef1
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'CONCEPTOS GASTO-59483217-419e-4d19-917a-8d3b25846e79' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("nZZNasMwEIWvIrwOJZF/Gi9TSku6CrS7NAvHUYtKkEF2AzlXj9CLVXFcrCFGehIhwZDvjUcznufZbhM+5/NkluTmyxfMfMzFc9V2TcsOgm2EbhtVHZPd7BYtUTRFo6ZDAg9SKNGyM3sV+iRr2bSTKMfRFEdzHC1w9B5HlzhaoijH68rxunK8rpxlOAq3gOMt4HgLeN8C4HnNhifr0fxrYl0jv+lKtR9CC1XL6jZ8zrK+Fyu9l502CcxMLqq70uzl+yDrOxOl6fREbhdxGi/O4+9cDPO2qjt5MmV5kl/mV7C16ir1KfdHMaVJIzTFNUlMU/zf56LZ6OYs6qFpa3UybZO/P2qS50H8Eoi/KGEfpajTR23U46Mj6vVRijrnnaLOeaeoc4gp6hxiijqHmKJOH6Wo00dt1OOjFIXr6vFRijp9lKJwCzw+SlG4BR4fHVHcR0dNiI++385ohJPa4mAnHcWAk07ki3uprUG9tNcgXkozC3BTm0fclKyaiznspm6UbE8lPPUelETtE8CiulEaFbdzN2ovLzx46HCN/fYs0LdnAB+zMcRMxniOwHoFauzzLCPOg2roLslhE9v9AQ==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [ano_eje = _t, Cateogira = _t, #"Sub Generica" = _t, Nombre = _t]),
+				    #"Removed Duplicates" = Table.Distinct(Source),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Duplicates",{{"Cateogira", "Categoria"}}),
+				    #"Uppercased Text" = Table.TransformColumns(#"Renamed Columns",{{"Nombre", Text.Upper, type text}})
+				in
+				    #"Uppercased Text"
+
+	annotation PBI_ResultType = Table
+

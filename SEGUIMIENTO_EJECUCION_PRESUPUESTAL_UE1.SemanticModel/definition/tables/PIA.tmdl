@@ -1,0 +1,128 @@
+table PIA
+	lineageTag: b519b262-1f67-4220-8bfe-ed6b9b5b4405
+
+	column TIPO_MODIFICACION
+		dataType: string
+		lineageTag: 815ae8ea-b108-4d89-aba9-1252588a4aaa
+		summarizeBy: none
+		sourceColumn: TIPO_MODIFICACION
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ano_eje
+		dataType: string
+		lineageTag: 4c876152-b24e-4f0d-99a5-b3fa56dd2d92
+		summarizeBy: none
+		sourceColumn: cmef_ano_eje
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_ejec
+		dataType: string
+		lineageTag: 0a6adf48-516d-418e-b8d6-76d248f2b61c
+		summarizeBy: none
+		sourceColumn: cmef_sec_ejec
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_func
+		dataType: string
+		lineageTag: 4d1422f0-46f3-430f-9712-b20c9fdb130c
+		summarizeBy: none
+		sourceColumn: cmef_sec_func
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_origen
+		dataType: string
+		lineageTag: 7846b699-92db-46b4-9e75-f41560c6383f
+		summarizeBy: none
+		sourceColumn: cmef_origen
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ
+		dataType: string
+		lineageTag: 0a3ec79b-0315-4948-b0c2-345bf3aafdfe
+		summarizeBy: none
+		sourceColumn: cmef_fuente_financ
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ_nombre
+		dataType: string
+		lineageTag: 106a6869-75f3-4ae3-b6ef-80d9bc46bdaf
+		summarizeBy: none
+		sourceColumn: cmef_fuente_financ_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_id_clasificador
+		dataType: string
+		lineageTag: d5054fce-4415-470b-8111-f55d444d6e7a
+		summarizeBy: none
+		sourceColumn: cmef_id_clasificador
+
+		annotation SummarizationSetBy = Automatic
+
+	column MONTO
+		dataType: double
+		lineageTag: f97a601a-4b60-4830-be1f-5f26abdf48da
+		summarizeBy: sum
+		sourceColumn: MONTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FECHA_APRUEBA
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 2561b294-2720-4a59-b264-42d109553f38
+		summarizeBy: none
+		sourceColumn: FECHA_APRUEBA
+
+		variation Variation
+			isDefault
+			relationship: a07ebd6e-9cbb-4edb-a5f6-24c0796800c5
+			defaultHierarchy: LocalDateTable_e085a861-7c85-4b9d-9291-542bac85c5bc.'Date Hierarchy'
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column nmef_pagado
+		dataType: string
+		lineageTag: 1485e9d2-9a32-4246-885d-68424109a745
+		summarizeBy: none
+		sourceColumn: nmef_pagado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PIA-56c16ed9-9cf4-48b6-acd0-6cf80eab1972 = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\EJECUCION_GASTO"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File (8)", each #"Transform File (8)"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File (8)"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File (8)", Table.ColumnNames(#"Transform File (8)"(#"Sample File (8)"))),
+				    #"Removed Columns" = Table.RemoveColumns(#"Expanded Table Column1",{"Source.Name", "nmef_pim", "nmef_certificacion", "nmef_compromiso_anual", "nmef_compromiso", "nmef_devengado", "nmef_girado", "nmef_certificacion_01", "nmef_certificacion_02", "nmef_certificacion_03", "nmef_certificacion_04", "nmef_certificacion_05", "nmef_certificacion_06", "nmef_certificacion_07", "nmef_certificacion_08", "nmef_certificacion_09", "nmef_certificacion_10", "nmef_certificacion_11", "nmef_certificacion_12", "nmef_compromiso_anual_01", "nmef_compromiso_anual_02", "nmef_compromiso_anual_03", "nmef_compromiso_anual_04", "nmef_compromiso_anual_05", "nmef_compromiso_anual_06", "nmef_compromiso_anual_07", "nmef_compromiso_anual_08", "nmef_compromiso_anual_09", "nmef_compromiso_anual_10", "nmef_compromiso_anual_11", "nmef_compromiso_anual_12", "nmef_compromiso_01", "nmef_compromiso_02", "nmef_compromiso_03", "nmef_compromiso_04", "nmef_compromiso_05", "nmef_compromiso_06", "nmef_compromiso_07", "nmef_compromiso_08", "nmef_compromiso_09", "nmef_compromiso_10", "nmef_compromiso_11", "nmef_compromiso_12", "nmef_devengado_01", "nmef_devengado_02", "nmef_devengado_03", "nmef_devengado_04", "nmef_devengado_05", "nmef_devengado_06", "nmef_devengado_07", "nmef_devengado_08", "nmef_devengado_09", "nmef_devengado_10", "nmef_devengado_11", "nmef_devengado_12", "nmef_girado_01", "nmef_girado_02", "nmef_girado_03", "nmef_girado_04", "nmef_girado_05", "nmef_girado_06", "nmef_girado_07", "nmef_girado_08", "nmef_girado_09", "nmef_girado_10", "nmef_girado_11"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Columns",{{"nmef_pia", type number}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each ([nmef_pia] <> 0)),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Filtered Rows",{{"cmef_ano_eje", type text}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type1", "FECHA_APRUEBA", each "01/01/"&[cmef_ano_eje]),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Added Custom",{{"FECHA_APRUEBA", type date}}),
+				    #"Added Custom1" = Table.AddColumn(#"Changed Type2", "TIPO_MODIFICACION", each "INICIAL"),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Added Custom1",{{"TIPO_MODIFICACION", type text}}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Changed Type3",{"cmef_fuente_financ_agregada", "cmef_tipo_recurso"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns1",{{"nmef_pia", "MONTO"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+

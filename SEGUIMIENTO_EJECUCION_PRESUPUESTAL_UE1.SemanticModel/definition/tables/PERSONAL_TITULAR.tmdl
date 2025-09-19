@@ -1,0 +1,67 @@
+table PERSONAL_TITULAR
+	lineageTag: eba9d56a-58b3-4a95-949e-626d3c0b5790
+
+	column cmef_sec_ejec
+		dataType: string
+		lineageTag: b723996a-4646-4de7-ae9b-c8631017bf10
+		summarizeBy: none
+		sourceColumn: cmef_sec_ejec
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_documento
+		dataType: string
+		lineageTag: 7637a4ff-8e0d-4ad6-b789-4d3b8ed3bdbe
+		summarizeBy: none
+		sourceColumn: cmef_tipo_documento
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_numero_documento
+		dataType: string
+		lineageTag: deea3347-d7fb-40e3-b0df-c282c9da2819
+		summarizeBy: none
+		sourceColumn: cmef_numero_documento
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_estado
+		dataType: string
+		lineageTag: 014953f8-8870-415f-a5b3-6cd634de79ee
+		summarizeBy: none
+		sourceColumn: cmef_estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_estado_envio
+		dataType: string
+		lineageTag: 9fff3b94-8923-461f-8162-e16894be0511
+		summarizeBy: none
+		sourceColumn: cmef_estado_envio
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tiene_beneficiario
+		dataType: string
+		lineageTag: fd47b2e3-8570-428d-a56b-661e4a2a8edf
+		summarizeBy: none
+		sourceColumn: cmef_tiene_beneficiario
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PERSONAL_TITULAR-63fb6930-ca4f-436a-add6-ced1b7a0f597 = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\DIM_PERSONAL_TITULAR"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File (13)", each #"Transform File (13)"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File (13)"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File (13)", Table.ColumnNames(#"Transform File (13)"(#"Sample File (13)"))),
+				    #"Removed Columns" = Table.RemoveColumns(#"Expanded Table Column1",{"Source.Name"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

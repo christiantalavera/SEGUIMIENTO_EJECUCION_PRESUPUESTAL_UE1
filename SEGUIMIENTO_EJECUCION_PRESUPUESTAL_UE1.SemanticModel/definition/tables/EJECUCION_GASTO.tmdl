@@ -1,0 +1,950 @@
+table EJECUCION_GASTO
+	lineageTag: 149dc910-81e7-489e-81a4-5ffb92ac92ce
+
+	column 'RUBRO NOMBRE' = EJECUCION_GASTO[CMEF_FUENTE_FINANC]&"-"&EJECUCION_GASTO[CMEF_FUENTE_FINANC_NOMBRE]
+		lineageTag: 0414fba5-708b-4bf1-8f5f-db924135dad5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PK CLASIFICADOR' = EJECUCION_GASTO[CMEF_ANO_EJE]&EJECUCION_GASTO[CMEF_SEC_EJEC]&EJECUCION_GASTO[CMEF_ID_CLASIFICADOR]
+		lineageTag: 92bf49ff-6011-496c-a835-06ee39c6c6ac
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PK_SECFUNC = EJECUCION_GASTO[CMEF_ANO_EJE]&EJECUCION_GASTO[CMEF_SEC_EJEC]&EJECUCION_GASTO[CMEF_SEC_FUNC]
+		lineageTag: fb6a97b4-7cb8-4b95-9310-8b937afde8d4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ACTIVIDAD PROYECTO NOMBRE' = RELATED(DIM_META[ACT PROY NOMBRE])
+		lineageTag: 0f18aa18-dc83-4688-abb5-fdd8ea02fa59
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TIPO PRODUCTO PROYECTO' = RELATED('TIPO ACTIVIDAD PROYECTO'[TIPO ACTIVIDAD PROYECTO])
+		formatString: 0
+		lineageTag: 99e46086-42cb-4bf6-aa89-89f561b34d21
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PK SUB GENERICA' = EJECUCION_GASTO[CMEF_ANO_EJE]&RELATED(DIM_META[TIPO COMPONENTE])&RELATED(CLASIFICADOR[CMEF_SUBGENERICA_DET])
+		lineageTag: f7d2cf5c-4439-4e61-bdaf-cb660ab04ead
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'META NOMBRE' = RELATED(DIM_META[META NOMBRE])
+		lineageTag: 04036cbb-50f8-4e7d-ab5f-591d096a66f6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PK_EJECUTORA = EJECUCION_GASTO[CMEF_ANO_EJE]&EJECUCION_GASTO[CMEF_SEC_EJEC]
+		lineageTag: 8bc29d9f-075a-4d4c-b717-ea8d7e8a3d9d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ano_eje
+		dataType: string
+		lineageTag: e6178eac-89dd-4e52-92ac-344666dd3f95
+		summarizeBy: none
+		sourceColumn: cmef_ano_eje
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_ejec
+		dataType: string
+		lineageTag: be469d1c-00f2-4457-a1cd-66985bb2aabd
+		summarizeBy: none
+		sourceColumn: cmef_sec_ejec
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_func
+		dataType: string
+		lineageTag: dfd506bc-7cb2-4cb8-9241-2d489c12d06b
+		summarizeBy: none
+		sourceColumn: cmef_sec_func
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_origen
+		dataType: string
+		lineageTag: 8621eb13-d663-412b-ad34-8a0a1d3a7c17
+		summarizeBy: none
+		sourceColumn: cmef_origen
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ_agregada
+		dataType: string
+		lineageTag: 8755e2f2-56f3-45f6-8112-3063f0dfff43
+		summarizeBy: none
+		sourceColumn: cmef_fuente_financ_agregada
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ
+		dataType: string
+		lineageTag: 513cf202-551a-4bce-813c-af994a1fc06d
+		summarizeBy: none
+		sourceColumn: cmef_fuente_financ
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ_nombre
+		dataType: string
+		lineageTag: b40bc7c4-bcd8-4a6a-a909-9fa2d272a34f
+		summarizeBy: none
+		sourceColumn: cmef_fuente_financ_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_recurso
+		dataType: string
+		lineageTag: 6a234bfd-6e25-4912-b59f-48915152298f
+		summarizeBy: none
+		sourceColumn: cmef_tipo_recurso
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_id_clasificador
+		dataType: string
+		lineageTag: f602ffa9-6272-4ac6-9dd4-6ed46a09e537
+		summarizeBy: none
+		sourceColumn: cmef_id_clasificador
+
+		annotation SummarizationSetBy = Automatic
+
+	column nmef_pia
+		dataType: double
+		lineageTag: add75431-1ebd-49bd-935d-d7552730e163
+		summarizeBy: sum
+		sourceColumn: nmef_pia
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_pim
+		dataType: double
+		lineageTag: bb28ea83-ce38-4318-bbf9-1bf86d39364b
+		summarizeBy: sum
+		sourceColumn: nmef_pim
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_certificacion
+		dataType: double
+		lineageTag: ab95aa43-6138-4a8a-83c0-5189c464c757
+		summarizeBy: sum
+		sourceColumn: nmef_certificacion
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_compromiso_anual
+		dataType: double
+		lineageTag: a4b11418-bde0-4b46-90d3-d10bda44ca64
+		summarizeBy: sum
+		sourceColumn: nmef_compromiso_anual
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_compromiso
+		dataType: double
+		lineageTag: f0e6cb19-8065-45e6-b317-e90175f25a1b
+		summarizeBy: sum
+		sourceColumn: nmef_compromiso
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_devengado
+		dataType: double
+		lineageTag: 43bf52f2-497f-46cb-a513-38cf7b7751bd
+		summarizeBy: sum
+		sourceColumn: nmef_devengado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_girado
+		dataType: double
+		lineageTag: 6d8a5f00-f262-42f3-bacc-4f68caf35f44
+		summarizeBy: sum
+		sourceColumn: nmef_girado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_certificacion_01
+		dataType: double
+		lineageTag: a603c90a-9b3d-4ca2-b377-42a9e491a273
+		summarizeBy: sum
+		sourceColumn: nmef_certificacion_01
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_certificacion_02
+		dataType: double
+		lineageTag: 0c5e5618-f80f-48e4-abf0-9e3aeb855fe8
+		summarizeBy: sum
+		sourceColumn: nmef_certificacion_02
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_certificacion_03
+		dataType: double
+		lineageTag: b68ece49-db0f-475f-818f-b4a1e569ef8c
+		summarizeBy: sum
+		sourceColumn: nmef_certificacion_03
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_certificacion_04
+		dataType: double
+		lineageTag: 313d6a16-4553-48d5-a9c7-21eaf0bd39a6
+		summarizeBy: sum
+		sourceColumn: nmef_certificacion_04
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_certificacion_05
+		dataType: double
+		lineageTag: a5958b54-cbe9-4398-87bf-a698cb66078f
+		summarizeBy: sum
+		sourceColumn: nmef_certificacion_05
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_certificacion_06
+		dataType: double
+		lineageTag: 9ee4db50-3fc6-450c-ae0e-a13f64407c5d
+		summarizeBy: sum
+		sourceColumn: nmef_certificacion_06
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_certificacion_07
+		dataType: double
+		lineageTag: b17bdf7b-3172-4654-8a85-1492dace231e
+		summarizeBy: sum
+		sourceColumn: nmef_certificacion_07
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_certificacion_08
+		dataType: double
+		lineageTag: 8b20a7b3-1ccb-489f-9409-7c3b318ba2b1
+		summarizeBy: sum
+		sourceColumn: nmef_certificacion_08
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_certificacion_09
+		dataType: double
+		lineageTag: d569ce53-41bc-4718-a322-770887ce3cab
+		summarizeBy: sum
+		sourceColumn: nmef_certificacion_09
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_certificacion_10
+		dataType: double
+		lineageTag: a3b0bb2e-0496-4cac-8688-9e2e3289d808
+		summarizeBy: sum
+		sourceColumn: nmef_certificacion_10
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_certificacion_11
+		dataType: double
+		lineageTag: 04939920-6f8d-4f32-af7e-570619fde9e8
+		summarizeBy: sum
+		sourceColumn: nmef_certificacion_11
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_certificacion_12
+		dataType: double
+		lineageTag: 0a67b76b-7472-416c-a7c4-78bb367a96ec
+		summarizeBy: sum
+		sourceColumn: nmef_certificacion_12
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_compromiso_anual_01
+		dataType: double
+		lineageTag: 6ff75a24-6818-416a-af90-a337630cda16
+		summarizeBy: sum
+		sourceColumn: nmef_compromiso_anual_01
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_compromiso_anual_02
+		dataType: double
+		lineageTag: 1ee0c0fb-b03b-4281-a91c-cb9896aeca46
+		summarizeBy: sum
+		sourceColumn: nmef_compromiso_anual_02
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_compromiso_anual_03
+		dataType: double
+		lineageTag: df10de59-d562-4bb7-ae4d-047d1d92f1d7
+		summarizeBy: sum
+		sourceColumn: nmef_compromiso_anual_03
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_compromiso_anual_04
+		dataType: double
+		lineageTag: cf938210-299b-41c1-8fbf-21afaeba959b
+		summarizeBy: sum
+		sourceColumn: nmef_compromiso_anual_04
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_compromiso_anual_05
+		dataType: double
+		lineageTag: 6d3acdfc-a7df-4937-bd5c-d1b45f248f8b
+		summarizeBy: sum
+		sourceColumn: nmef_compromiso_anual_05
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_compromiso_anual_06
+		dataType: double
+		lineageTag: 38cf5e06-a336-43a7-999d-da872ed625e4
+		summarizeBy: sum
+		sourceColumn: nmef_compromiso_anual_06
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_compromiso_anual_07
+		dataType: double
+		lineageTag: c6e25f26-1f48-4306-a312-56a630c26e1f
+		summarizeBy: sum
+		sourceColumn: nmef_compromiso_anual_07
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_compromiso_anual_08
+		dataType: double
+		lineageTag: 6976c4c0-12c1-485b-a584-13caa3f4544a
+		summarizeBy: sum
+		sourceColumn: nmef_compromiso_anual_08
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_compromiso_anual_09
+		dataType: double
+		lineageTag: b8a930c2-f893-49e3-baa2-84a807f01520
+		summarizeBy: sum
+		sourceColumn: nmef_compromiso_anual_09
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_compromiso_anual_10
+		dataType: double
+		lineageTag: 5c6d9dfa-d648-4422-a93c-1ef5d2e95dc3
+		summarizeBy: sum
+		sourceColumn: nmef_compromiso_anual_10
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_compromiso_anual_11
+		dataType: double
+		lineageTag: fd7e009f-8e3e-44c3-b393-d7b427801d27
+		summarizeBy: sum
+		sourceColumn: nmef_compromiso_anual_11
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_compromiso_anual_12
+		dataType: double
+		lineageTag: 473fd650-344b-49e4-8a7c-b2b642f07206
+		summarizeBy: sum
+		sourceColumn: nmef_compromiso_anual_12
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_compromiso_01
+		dataType: double
+		lineageTag: 404c717f-d480-48cd-8dc3-bf5167dfadca
+		summarizeBy: sum
+		sourceColumn: nmef_compromiso_01
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_compromiso_02
+		dataType: double
+		lineageTag: eaeeaa32-1c0f-46d2-a0e0-1f33fedf1882
+		summarizeBy: sum
+		sourceColumn: nmef_compromiso_02
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_compromiso_03
+		dataType: double
+		lineageTag: ae05a7cd-84e7-4d85-9b5a-d03318fd011b
+		summarizeBy: sum
+		sourceColumn: nmef_compromiso_03
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_compromiso_04
+		dataType: double
+		lineageTag: c1b679fa-c199-4930-83cd-b4e4815360b9
+		summarizeBy: sum
+		sourceColumn: nmef_compromiso_04
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_compromiso_05
+		dataType: double
+		lineageTag: 8b169190-8183-45fc-9a41-7cd96c583e2e
+		summarizeBy: sum
+		sourceColumn: nmef_compromiso_05
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_compromiso_06
+		dataType: double
+		lineageTag: 6291bdc9-22ba-4056-8ae3-1d6e6b852a77
+		summarizeBy: sum
+		sourceColumn: nmef_compromiso_06
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_compromiso_07
+		dataType: double
+		lineageTag: f077dd4f-b7b7-4ff1-aed1-a35c3bd282f3
+		summarizeBy: sum
+		sourceColumn: nmef_compromiso_07
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_compromiso_08
+		dataType: double
+		lineageTag: 8a880720-6415-4852-97a6-c2ba35c630a7
+		summarizeBy: sum
+		sourceColumn: nmef_compromiso_08
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_compromiso_09
+		dataType: double
+		lineageTag: 013827ee-44f7-4455-920d-2edd04a5e4fa
+		summarizeBy: sum
+		sourceColumn: nmef_compromiso_09
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_compromiso_10
+		dataType: double
+		lineageTag: 3330639e-4514-4416-b1ba-c1ab54fe3daa
+		summarizeBy: sum
+		sourceColumn: nmef_compromiso_10
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_compromiso_11
+		dataType: double
+		lineageTag: 9d2db644-847e-4f63-9803-d21727e19822
+		summarizeBy: sum
+		sourceColumn: nmef_compromiso_11
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_compromiso_12
+		dataType: double
+		lineageTag: 74644fdf-9a85-4fa5-82a8-53cc97987248
+		summarizeBy: sum
+		sourceColumn: nmef_compromiso_12
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_devengado_01
+		dataType: double
+		lineageTag: 05861702-ea6a-45c8-9196-5cbc9eb00e8c
+		summarizeBy: sum
+		sourceColumn: nmef_devengado_01
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_devengado_02
+		dataType: double
+		lineageTag: d01740bf-abe9-4add-9a95-d353c56b64b6
+		summarizeBy: sum
+		sourceColumn: nmef_devengado_02
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_devengado_03
+		dataType: double
+		lineageTag: 6fc5d9db-c581-4217-94b7-daed0a482fdd
+		summarizeBy: sum
+		sourceColumn: nmef_devengado_03
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_devengado_04
+		dataType: double
+		lineageTag: 4f7e6cf2-e6cc-4b3f-a53e-3de29697d5ca
+		summarizeBy: sum
+		sourceColumn: nmef_devengado_04
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_devengado_05
+		dataType: double
+		lineageTag: 73cef67c-2307-4cfe-8f14-b501a76c1a28
+		summarizeBy: sum
+		sourceColumn: nmef_devengado_05
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_devengado_06
+		dataType: double
+		lineageTag: 48203a88-10b0-40d6-8ab3-76dd763699b9
+		summarizeBy: sum
+		sourceColumn: nmef_devengado_06
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_devengado_07
+		dataType: double
+		lineageTag: 574def6a-7980-475e-8351-19a5a6156ac8
+		summarizeBy: sum
+		sourceColumn: nmef_devengado_07
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_devengado_08
+		dataType: double
+		lineageTag: d2d14604-1239-4e0d-bb79-84fc2ebab3f4
+		summarizeBy: sum
+		sourceColumn: nmef_devengado_08
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_devengado_09
+		dataType: double
+		lineageTag: f28480a3-85cd-4036-b7f6-d6c002793db3
+		summarizeBy: sum
+		sourceColumn: nmef_devengado_09
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_devengado_10
+		dataType: double
+		lineageTag: 94ce1dda-f78b-4b20-a938-1e6bfb942439
+		summarizeBy: sum
+		sourceColumn: nmef_devengado_10
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_devengado_11
+		dataType: double
+		lineageTag: a95844d9-1908-4d13-98d4-ecc990b7e5b8
+		summarizeBy: sum
+		sourceColumn: nmef_devengado_11
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_devengado_12
+		dataType: double
+		lineageTag: 2a7ac034-7561-46b2-be2b-4faef20d46e1
+		summarizeBy: sum
+		sourceColumn: nmef_devengado_12
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_girado_01
+		dataType: double
+		lineageTag: 8ad26d41-4761-475b-8eaf-c29883508116
+		summarizeBy: sum
+		sourceColumn: nmef_girado_01
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_girado_02
+		dataType: double
+		lineageTag: a7987b20-6841-4f40-8fc4-2bfbf2c7a1ad
+		summarizeBy: sum
+		sourceColumn: nmef_girado_02
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_girado_03
+		dataType: double
+		lineageTag: f827d403-d51e-486e-bfc6-2446d6131a40
+		summarizeBy: sum
+		sourceColumn: nmef_girado_03
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_girado_04
+		dataType: double
+		lineageTag: 84cd4da7-ffc9-4377-b79e-df6b9fe8d3ff
+		summarizeBy: sum
+		sourceColumn: nmef_girado_04
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_girado_05
+		dataType: double
+		lineageTag: 6a154362-88d3-40f6-805d-32677ac9baca
+		summarizeBy: sum
+		sourceColumn: nmef_girado_05
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_girado_06
+		dataType: double
+		lineageTag: 9901554e-b885-41f1-9170-b972830f23b5
+		summarizeBy: sum
+		sourceColumn: nmef_girado_06
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_girado_07
+		dataType: double
+		lineageTag: bd44f590-da0f-44f4-8504-54309f6b8194
+		summarizeBy: sum
+		sourceColumn: nmef_girado_07
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_girado_08
+		dataType: double
+		lineageTag: 87e64d53-b325-4fad-8c35-b2e5192c4ebb
+		summarizeBy: sum
+		sourceColumn: nmef_girado_08
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_girado_09
+		dataType: double
+		lineageTag: d5b78c9f-eccf-4581-8eae-871b951907e6
+		summarizeBy: sum
+		sourceColumn: nmef_girado_09
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_girado_10
+		dataType: double
+		lineageTag: 0be9b92f-244b-461f-8c9d-4e8f8de6a76f
+		summarizeBy: sum
+		sourceColumn: nmef_girado_10
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_girado_11
+		dataType: double
+		lineageTag: 84e02132-5cc3-4c69-9a18-71d256a4226c
+		summarizeBy: sum
+		sourceColumn: nmef_girado_11
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_pagado
+		dataType: double
+		lineageTag: 127e356f-0a74-4e23-8c8e-dfcf38294325
+		summarizeBy: sum
+		sourceColumn: nmef_pagado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_girado_12
+		dataType: double
+		lineageTag: 795e8f35-aa78-45b3-8831-c8021efab424
+		summarizeBy: sum
+		sourceColumn: nmef_girado_12
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_pagado_01
+		dataType: double
+		lineageTag: 98659244-545b-41dc-903c-9adeacb06754
+		summarizeBy: sum
+		sourceColumn: nmef_pagado_01
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_pagado_02
+		dataType: double
+		lineageTag: b3a56995-fe63-42d2-8655-3a438768ff48
+		summarizeBy: sum
+		sourceColumn: nmef_pagado_02
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_pagado_03
+		dataType: double
+		lineageTag: 9c69a9d1-34f9-446f-b40b-652d2121e053
+		summarizeBy: sum
+		sourceColumn: nmef_pagado_03
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_pagado_04
+		dataType: double
+		lineageTag: 3c3b5507-3677-45b4-829d-f6962bc61b2b
+		summarizeBy: sum
+		sourceColumn: nmef_pagado_04
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_pagado_05
+		dataType: double
+		lineageTag: 908f0e6e-5a53-4427-a8d6-2191a19b870a
+		summarizeBy: sum
+		sourceColumn: nmef_pagado_05
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_pagado_06
+		dataType: double
+		lineageTag: 39f46e96-15c4-4a3d-9e8a-9d9e90f44a8b
+		summarizeBy: sum
+		sourceColumn: nmef_pagado_06
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_pagado_07
+		dataType: double
+		lineageTag: 94fec420-2103-4600-a4c3-48baafb1be3b
+		summarizeBy: sum
+		sourceColumn: nmef_pagado_07
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_pagado_08
+		dataType: double
+		lineageTag: 16f23154-7f6d-4f37-98e8-92d3d08f6719
+		summarizeBy: sum
+		sourceColumn: nmef_pagado_08
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_pagado_09
+		dataType: double
+		lineageTag: c7ad3988-14c2-4d63-a40d-c4ded8375786
+		summarizeBy: sum
+		sourceColumn: nmef_pagado_09
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_pagado_10
+		dataType: double
+		lineageTag: 46f5dacf-c3e5-490e-a86f-0342117e0446
+		summarizeBy: sum
+		sourceColumn: nmef_pagado_10
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_pagado_11
+		dataType: double
+		lineageTag: 97cc2b44-6b92-4b0a-9826-8c1ae90907ca
+		summarizeBy: sum
+		sourceColumn: nmef_pagado_11
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_pagado_12
+		dataType: double
+		lineageTag: 2a4220d9-e664-4792-a420-bd67bf89fddd
+		summarizeBy: sum
+		sourceColumn: nmef_pagado_12
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'CLASIFICADOR GASTOS' = RELATED(CLASIFICADOR[CLASIFICADOR NOMBRE])
+		lineageTag: 105c2b59-fded-47a0-a5eb-0273e60aa9a5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition EJECUCION_GASTO-adcfc33e-9d67-4b05-9aed-96eefa58ae8c = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\EJECUCION_GASTO"),
+				    #"Archivos ocultos filtrados1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invocar función personalizada1" = Table.AddColumn(#"Archivos ocultos filtrados1", "Transformar archivo", each #"Transformar archivo"([Content])),
+				    #"Columnas con nombre cambiado1" = Table.RenameColumns(#"Invocar función personalizada1", {"Name", "Source.Name"}),
+				    #"Otras columnas quitadas1" = Table.SelectColumns(#"Columnas con nombre cambiado1", {"Source.Name", "Transformar archivo"}),
+				    #"Columna de tabla expandida1" = Table.ExpandTableColumn(#"Otras columnas quitadas1", "Transformar archivo", Table.ColumnNames(#"Transformar archivo"(#"Archivo de ejemplo"))),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Columna de tabla expandida1",{"Source.Name"}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Columnas quitadas",{{"cmef_ano_eje", type text}, {"cmef_sec_ejec", type text}, {"cmef_sec_func", type text}, {"cmef_origen", type text}, {"cmef_fuente_financ_agregada", type text}, {"cmef_fuente_financ", type text}, {"cmef_fuente_financ_nombre", type text}, {"cmef_tipo_recurso", type text}, {"cmef_id_clasificador", type text}, {"nmef_pia", type number}, {"nmef_pim", type number}, {"nmef_certificacion", type number}, {"nmef_compromiso_anual", type number}, {"nmef_compromiso", type number}, {"nmef_devengado", type number}, {"nmef_girado", type number}, {"nmef_pagado", type number}, {"nmef_certificacion_01", type number}, {"nmef_certificacion_02", type number}, {"nmef_certificacion_03", type number}, {"nmef_certificacion_04", type number}, {"nmef_certificacion_05", type number}, {"nmef_certificacion_06", type number}, {"nmef_certificacion_07", type number}, {"nmef_certificacion_08", type number}, {"nmef_certificacion_09", type number}, {"nmef_certificacion_10", type number}, {"nmef_certificacion_11", type number}, {"nmef_certificacion_12", type number}, {"nmef_compromiso_anual_01", type number}, {"nmef_compromiso_anual_02", type number}, {"nmef_compromiso_anual_03", type number}, {"nmef_compromiso_anual_04", type number}, {"nmef_compromiso_anual_05", type number}, {"nmef_compromiso_anual_06", type number}, {"nmef_compromiso_anual_07", type number}, {"nmef_compromiso_anual_08", type number}, {"nmef_compromiso_anual_09", type number}, {"nmef_compromiso_anual_10", type number}, {"nmef_compromiso_anual_11", type number}, {"nmef_compromiso_anual_12", type number}, {"nmef_compromiso_01", type number}, {"nmef_compromiso_02", type number}, {"nmef_compromiso_03", type number}, {"nmef_compromiso_04", type number}, {"nmef_compromiso_05", type number}, {"nmef_compromiso_06", type number}, {"nmef_compromiso_07", type number}, {"nmef_compromiso_08", type number}, {"nmef_compromiso_09", type number}, {"nmef_compromiso_10", type number}, {"nmef_compromiso_11", type number}, {"nmef_compromiso_12", type number}, {"nmef_devengado_01", type number}, {"nmef_devengado_02", type number}, {"nmef_devengado_03", type number}, {"nmef_devengado_04", type number}, {"nmef_devengado_05", type number}, {"nmef_devengado_06", type number}, {"nmef_devengado_07", type number}, {"nmef_devengado_08", type number}, {"nmef_devengado_09", type number}, {"nmef_devengado_10", type number}, {"nmef_devengado_11", type number}, {"nmef_devengado_12", type number}, {"nmef_girado_01", type number}, {"nmef_girado_02", type number}, {"nmef_girado_03", type number}, {"nmef_girado_04", type number}, {"nmef_girado_05", type number}, {"nmef_girado_06", type number}, {"nmef_girado_07", type number}, {"nmef_girado_08", type number}, {"nmef_girado_09", type number}, {"nmef_girado_10", type number}, {"nmef_girado_11", type number}, {"nmef_girado_12", type number}, {"nmef_pagado_01", type number}, {"nmef_pagado_02", type number}, {"nmef_pagado_03", type number}, {"nmef_pagado_04", type number}, {"nmef_pagado_05", type number}, {"nmef_pagado_06", type number}, {"nmef_pagado_07", type number}, {"nmef_pagado_08", type number}, {"nmef_pagado_09", type number}, {"nmef_pagado_10", type number}, {"nmef_pagado_11", type number}, {"nmef_pagado_12", type number}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Tipo cambiado", each true)
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,64 @@
+table CERTIFICADO_FECHA
+	lineageTag: dd56e012-6123-47de-aa27-6cbe485bd055
+
+	column cmef_ano_eje
+		dataType: string
+		lineageTag: 25525d0b-2263-4f52-9118-ec1a0b8226d4
+		summarizeBy: none
+		sourceColumn: cmef_ano_eje
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_ejec
+		dataType: string
+		lineageTag: 1bef42ad-696d-4d63-a4d5-6597f5cbe5b0
+		summarizeBy: none
+		sourceColumn: cmef_sec_ejec
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_certificado
+		dataType: string
+		lineageTag: 65fe94b4-6352-4564-ac09-659bfd940742
+		summarizeBy: none
+		sourceColumn: cmef_certificado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dmef_fecha_doc
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 30ebf454-244d-4f7b-871a-2354d0a05bf7
+		summarizeBy: none
+		sourceColumn: Dmef_fecha_doc
+
+		variation Variation
+			isDefault
+			relationship: 3925ac3c-8f4b-4735-b4d8-efdedf2a5a8d
+			defaultHierarchy: LocalDateTable_3c1aeb7a-4a50-4ecf-ab9f-4b172d6bcaa3.'Date Hierarchy'
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PK_CERTIFICADO = CERTIFICADO_FECHA[cmef_ano_eje]&CERTIFICADO_FECHA[cmef_sec_ejec]&CERTIFICADO_FECHA[cmef_certificado]
+		lineageTag: 36de4c11-37c7-4434-bbdd-206494c410f5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CERTIFICADO_FECHA-3b18b39a-d169-410d-9550-3944115b274c = m
+		mode: import
+		source =
+				let
+				    Source = F_CERTIFICADO,
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([cmef_secuencia] = "0001") and ([cmef_correlativo] = "0001")),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Filtered Rows",{"cmef_ano_eje", "cmef_sec_ejec", "cmef_certificado", "Dmef_fecha_doc"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns")
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_ResultType = Table
+

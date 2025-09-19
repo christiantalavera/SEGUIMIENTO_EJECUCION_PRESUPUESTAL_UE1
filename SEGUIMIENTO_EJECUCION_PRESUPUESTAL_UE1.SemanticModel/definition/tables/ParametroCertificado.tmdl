@@ -1,0 +1,49 @@
+table ParametroCertificado
+	lineageTag: 3a910716-ad23-4fe6-9ccd-b02b5ec4d653
+
+	column ParametroCertificado
+		lineageTag: b7898352-523a-4cd3-adcf-1dc3d2aa9ff9
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'ParametroCertificado Order'
+
+		relatedColumnDetails
+			groupByColumn: 'ParametroCertificado Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ParametroCertificado Fields'
+		isHidden
+		lineageTag: 200239ed-1dfb-4dee-86d8-e36432824e55
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'ParametroCertificado Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ParametroCertificado Order'
+		isHidden
+		formatString: 0
+		lineageTag: db982101-c84a-4074-8bea-636c2d2331eb
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ParametroCertificado = calculated
+		mode: import
+		source =
+				{
+				    ("RUBRO FINANCIAMIENTO", NAMEOF('F_EXPEDIENTE'[RUBRO NOMBRE]), 0),
+				    ("CLASIFICADOR GASTO", NAMEOF('CLASIFICADOR'[CLASIFICADOR NOMBRE]), 1),
+				    ("META PRESUPUESTAL", NAMEOF('DIM_META'[META NOMBRE]), 2)
+				}
+
+	annotation PBI_Id = e8726d2fa04b4b26bff2645489d3ff41
+

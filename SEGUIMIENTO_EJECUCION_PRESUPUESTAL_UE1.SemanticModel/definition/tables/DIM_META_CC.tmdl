@@ -1,0 +1,74 @@
+table DIM_META_CC
+	lineageTag: ef4e590f-67af-48a6-97cf-027241f2815c
+
+	column cmef_ano_eje
+		dataType: string
+		lineageTag: c5fd5528-2fe6-4f94-9928-c49b5f035e41
+		summarizeBy: none
+		sourceColumn: cmef_ano_eje
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_ejec
+		dataType: string
+		lineageTag: 1fe96dea-12d9-4b1f-b9c8-6b1b7f6076df
+		summarizeBy: none
+		sourceColumn: cmef_sec_ejec
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_func
+		dataType: string
+		lineageTag: 006dee50-66c5-4bb5-a833-592c42925d2d
+		summarizeBy: none
+		sourceColumn: cmef_sec_func
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_id_centro_costo
+		dataType: string
+		lineageTag: b4891c0b-50f1-45ed-8fd0-78a5ad50ddce
+		summarizeBy: none
+		sourceColumn: cmef_id_centro_costo
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_abreviatura
+		dataType: string
+		lineageTag: def16c69-5d34-4abb-901d-65517f9ed15d
+		summarizeBy: none
+		sourceColumn: cmef_abreviatura
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_nombre
+		dataType: string
+		lineageTag: c474412c-4b43-4671-b8c6-be090f5d6d37
+		summarizeBy: none
+		sourceColumn: cmef_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column PK_SECFUNC = DIM_META_CC[cmef_ano_eje]&DIM_META_CC[cmef_sec_ejec]&DIM_META_CC[cmef_sec_func]
+		lineageTag: 9cd8bb68-9443-4b76-9533-e09fc7349056
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_META_CC = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\META_CC"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File (22)", each #"Transform File (22)"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File (22)"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File (22)", Table.ColumnNames(#"Transform File (22)"(#"Sample File (22)"))),
+				    #"Removed Columns" = Table.RemoveColumns(#"Expanded Table Column1",{"Source.Name"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Columns",{{"cmef_ano_eje", type text}, {"cmef_sec_ejec", type text}, {"cmef_sec_func", type text}, {"cmef_id_centro_costo", type text}, {"cmef_abreviatura", type text}, {"cmef_nombre", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

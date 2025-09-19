@@ -1,0 +1,43 @@
+table 'MEDIDAS PERSONAL'
+	lineageTag: 87191ffb-1c8f-4f81-a134-8ce3a2fe4bd5
+
+	measure 'TOTAL PERSONAL' = CALCULATE(COUNTROWS(F_PERSONAL_ACTIVO))
+		formatString: 0
+		lineageTag: cff9ef8d-93a4-44da-8460-12c6d637c1cf
+
+	measure 'TOTAL PERSONAL PLANILLA' = CALCULATE(DISTINCTCOUNT(PLANILLA[cmef_numero_documento]),and(PLANILLA[cmef_estado_registro]="A",PLANILLA[cmef_expediente]<>""))
+		formatString: #,0
+		lineageTag: d1d39680-3c9d-45da-b2f5-d3c13621db2e
+
+		changedProperty = FormatString
+
+	measure 'TOTAL PERSONAL MES' = TOTALYTD([TOTAL PERSONAL PLANILLA],CALENDARIO[Fecha])
+		formatString: 0
+		lineageTag: 147ab967-bb5b-4f5f-b253-af99abbc7241
+
+	measure 'TOTAL MONTO NETO CAB' = CALCULATE(SUM(PLANILLA[nmef_monto_neto_cab]),AND(PLANILLA[cmef_estado_registro]="A",PLANILLA[cmef_expediente]<>""))
+		formatString: #,0.00
+		lineageTag: a43d5543-8942-49e0-9214-f005328db2ee
+
+		changedProperty = FormatString
+
+	column MEDIDAS
+		dataType: string
+		lineageTag: 219838df-6cd4-4b06-b03f-0af55db9f84d
+		summarizeBy: none
+		sourceColumn: MEDIDAS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'MEDIDAS PERSONAL-4ae56ae0-463f-4eb8-a91f-af7680d56e42' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"MEDIDAS PERSONAL" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"MEDIDAS PERSONAL", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"MEDIDAS PERSONAL", "MEDIDAS"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+

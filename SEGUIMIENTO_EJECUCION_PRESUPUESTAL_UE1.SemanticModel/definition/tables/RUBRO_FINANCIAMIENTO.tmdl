@@ -1,0 +1,41 @@
+table RUBRO_FINANCIAMIENTO
+	lineageTag: 2b9f1b1f-ea0b-4614-bb1a-03ed077fb275
+
+	column 'RUBRO FINANCIAMIENTO' = RUBRO_FINANCIAMIENTO[CMEF_FUENTE_FINANC]&"-"&RUBRO_FINANCIAMIENTO[CMEF_FUENTE_FINANC_NOMBRE]
+		lineageTag: 3f4e7882-6e3e-4747-84f4-af531c96d352
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ
+		dataType: string
+		lineageTag: b98aecb9-4489-448d-83f6-9b16571e558e
+		summarizeBy: none
+		sourceColumn: cmef_fuente_financ
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ_nombre
+		dataType: string
+		lineageTag: bf047e64-0002-447a-89a8-aa4a103fce67
+		summarizeBy: none
+		sourceColumn: cmef_fuente_financ_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RUBRO_FINANCIAMIENTO-6542e13d-1d2b-47cf-aafd-ea450f91a2d8 = m
+		mode: import
+		source =
+				let
+				    Source = F_EXPEDIENTE,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"cmef_ano_eje", "cmef_fuente_financ", "cmef_fuente_financ_nombre"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Removed Other Columns",{"cmef_ano_eje"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Columns"),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Duplicates", each ([cmef_fuente_financ] <> null and [cmef_fuente_financ] <> "0.00"))
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

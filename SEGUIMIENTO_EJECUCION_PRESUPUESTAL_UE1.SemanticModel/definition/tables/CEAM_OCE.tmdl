@@ -1,0 +1,101 @@
+table CEAM_OCE
+	lineageTag: d8837e1b-9d73-4cdc-ae31-a93a6be62c53
+
+	column cmef_ano_eje
+		dataType: string
+		lineageTag: 425d9e35-3142-4fe0-be29-aa231252542e
+		summarizeBy: none
+		sourceColumn: cmef_ano_eje
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_ejec
+		dataType: string
+		lineageTag: 879c707f-0639-4bf7-a7f7-4c09dbb4a433
+		summarizeBy: none
+		sourceColumn: cmef_sec_ejec
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ceam_oce_id
+		dataType: string
+		lineageTag: bf3a0b93-7017-4b81-8c0f-747a720e3c7f
+		summarizeBy: none
+		sourceColumn: cmef_ceam_oce_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ceam_requerimiento
+		dataType: string
+		lineageTag: eaccffb8-2a86-4ca5-8efd-0694486bc9e3
+		summarizeBy: none
+		sourceColumn: cmef_ceam_requerimiento
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ceam_oce
+		dataType: string
+		lineageTag: 2aa3643d-9d5d-4aab-a890-3db6b2b015a8
+		summarizeBy: none
+		sourceColumn: cmef_ceam_oce
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ceam_fecha
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ef8641e7-e611-41fd-a6da-2d6f89e5ea50
+		summarizeBy: none
+		sourceColumn: cmef_ceam_fecha
+
+		variation Variation
+			isDefault
+			relationship: cd097478-a14b-43bf-8d44-f36adb369733
+			defaultHierarchy: LocalDateTable_b57d1a55-c489-4cd7-a722-7d6061861b53.'Date Hierarchy'
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cmef_ceam_ruc
+		dataType: string
+		lineageTag: 921e0c03-6075-444a-9690-8526cad4572f
+		summarizeBy: none
+		sourceColumn: cmef_ceam_ruc
+
+		annotation SummarizationSetBy = Automatic
+
+	column nmef_ceam_monto
+		dataType: double
+		lineageTag: 0db75b44-92fd-4625-a8af-ff1c678e55a3
+		summarizeBy: sum
+		sourceColumn: nmef_ceam_monto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'PROVEEDOR NOMBRE' = RELATED(DIM_PERSONA[RUC NOMBRE])
+		lineageTag: d9ce365c-9806-4a9a-83cc-cfc114823ab6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CEAM_OCE-2957d654-8a1b-48b1-a105-391a113992a8 = m
+		mode: import
+		source =
+				let
+				    Source = F_CERTIFICADO,
+				    #"Filtered Rows1" = Table.SelectRows(Source, each ([cmef_tipo_certificacion] = "2")),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Filtered Rows1",{"cmef_ano_eje", "cmef_sec_ejec", "cmef_ceam_oce_id", "cmef_ceam_requerimiento", "cmef_ceam_oce", "cmef_ceam_fecha", "cmef_ceam_ruc", "nmef_ceam_monto"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Other Columns", each ([cmef_ceam_oce_id] <> "" and [cmef_ceam_oce_id] <> "0000000000") and ([nmef_ceam_monto] <> 0)),
+				    #"Removed Duplicates" = Table.Distinct(#"Filtered Rows")
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

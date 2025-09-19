@@ -1,0 +1,260 @@
+table EJECUCION_INGRESO
+	lineageTag: 308cc6e2-89a9-4626-a084-5c78ddd7acfc
+
+	column 'RUBRO NOMBRE' = EJECUCION_INGRESO[CMEF_FUENTE_FINANC]&"-"&EJECUCION_INGRESO[CMEF_FUENTE_FINANC_NOMBRE]
+		lineageTag: 4e6bed24-fbf8-4ac9-93e7-38449f2b8f1d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PK_CLASIFICADOR = EJECUCION_INGRESO[CMEF_ANO_EJE]&EJECUCION_INGRESO[CMEF_SEC_EJEC]&EJECUCION_INGRESO[CMEF_ID_CLASIFICADOR]
+		lineageTag: edd79192-9d11-4143-ba4f-15e5a281fa71
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PK_CLAVEING = EJECUCION_INGRESO[CMEF_ANO_EJE]&EJECUCION_INGRESO[CMEF_SEC_EJEC]&EJECUCION_INGRESO[CMEF_FUENTE_FINANC]&EJECUCION_INGRESO[CMEF_ID_CLASIFICADOR]
+		lineageTag: 2827f5df-3730-4d9c-ae16-b7fa4a9daf3b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PK_EJECUTORA = EJECUCION_INGRESO[CMEF_ANO_EJE]&EJECUCION_INGRESO[CMEF_SEC_EJEC]
+		lineageTag: 6a175cf1-f9dc-4e9e-9648-56a3496e809e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ano_eje
+		dataType: string
+		lineageTag: fcf9846c-a08d-465d-acdf-a0288e7e26cc
+		summarizeBy: none
+		sourceColumn: cmef_ano_eje
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_ejec
+		dataType: string
+		lineageTag: 35eb9b27-4d3c-4882-9255-b6157766fd44
+		summarizeBy: none
+		sourceColumn: cmef_sec_ejec
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_origen
+		dataType: string
+		lineageTag: 4ad71aa8-04c8-4fa0-82e9-ab965aabcb81
+		summarizeBy: none
+		sourceColumn: cmef_origen
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ_agregada
+		dataType: string
+		lineageTag: 34d16272-4611-4957-880d-6030c381fccb
+		summarizeBy: none
+		sourceColumn: cmef_fuente_financ_agregada
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ
+		dataType: string
+		lineageTag: 4d50d595-5f97-4fe7-bf67-89e4ccde8d5e
+		summarizeBy: none
+		sourceColumn: cmef_fuente_financ
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ_nombre
+		dataType: string
+		lineageTag: 5826a71d-12fe-447e-96af-5b7626fe9403
+		summarizeBy: none
+		sourceColumn: cmef_fuente_financ_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_id_clasificador
+		dataType: string
+		lineageTag: ea808c89-4429-4cf9-8387-3b27a8c37d88
+		summarizeBy: none
+		sourceColumn: cmef_id_clasificador
+
+		annotation SummarizationSetBy = Automatic
+
+	column nmef_pia
+		dataType: double
+		lineageTag: 5a8e13de-9d11-4c85-acd7-e2bfaf98ceff
+		summarizeBy: sum
+		sourceColumn: nmef_pia
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_modificacion
+		dataType: double
+		lineageTag: e09e39d0-1d2c-4218-99c5-e55f0126aa09
+		summarizeBy: sum
+		sourceColumn: nmef_modificacion
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_pim
+		dataType: double
+		lineageTag: 837b4b0c-f2e6-4991-b088-7f31427cebd2
+		summarizeBy: sum
+		sourceColumn: nmef_pim
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_recaudado
+		dataType: double
+		lineageTag: 0db18057-b463-4a41-8d0c-c6ad03470085
+		summarizeBy: sum
+		sourceColumn: nmef_recaudado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_recaudado_01
+		dataType: double
+		lineageTag: ec48484d-abd8-40af-8f3e-30fca7f59551
+		summarizeBy: sum
+		sourceColumn: nmef_recaudado_01
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_recaudado_02
+		dataType: double
+		lineageTag: e8120bcb-b5a0-45b4-b354-2bd6aa1bb251
+		summarizeBy: sum
+		sourceColumn: nmef_recaudado_02
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_recaudado_03
+		dataType: double
+		lineageTag: 548e980a-d0aa-47d7-b0a6-f57d86043715
+		summarizeBy: sum
+		sourceColumn: nmef_recaudado_03
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_recaudado_04
+		dataType: double
+		lineageTag: 57745381-ac22-446d-ab62-8736be7979cf
+		summarizeBy: sum
+		sourceColumn: nmef_recaudado_04
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_recaudado_05
+		dataType: double
+		lineageTag: 0ca2f81f-52f9-4344-b387-b715c20a746a
+		summarizeBy: sum
+		sourceColumn: nmef_recaudado_05
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_recaudado_06
+		dataType: double
+		lineageTag: b7b303b7-037d-4c6b-9b23-0b1016e60dad
+		summarizeBy: sum
+		sourceColumn: nmef_recaudado_06
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_recaudado_07
+		dataType: double
+		lineageTag: 2ce41fda-bbfc-4e83-9bb3-ac172aa4b327
+		summarizeBy: sum
+		sourceColumn: nmef_recaudado_07
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_recaudado_08
+		dataType: double
+		lineageTag: 2c0578b6-07e1-4fe7-9aeb-afe4e28d0137
+		summarizeBy: sum
+		sourceColumn: nmef_recaudado_08
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_recaudado_09
+		dataType: double
+		lineageTag: 668e2f8d-dc82-4049-8d0c-5542df5a86c4
+		summarizeBy: sum
+		sourceColumn: nmef_recaudado_09
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_recaudado_10
+		dataType: double
+		lineageTag: bf312be4-4806-4679-abda-3d2d19124d9d
+		summarizeBy: sum
+		sourceColumn: nmef_recaudado_10
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_recaudado_11
+		dataType: double
+		lineageTag: c4f6def6-0a02-4037-8bc4-d0291df620cb
+		summarizeBy: sum
+		sourceColumn: nmef_recaudado_11
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_recaudado_12
+		dataType: double
+		lineageTag: aba81b7a-8e2a-4822-9b0e-c48fdacde528
+		summarizeBy: sum
+		sourceColumn: nmef_recaudado_12
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition EJECUCION_INGRESO-01d5e99f-e7b8-471c-93db-5cde81dd4df4 = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\EJECUCION_INGRESO"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File (5)", each #"Transform File (5)"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File (5)"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File (5)", Table.ColumnNames(#"Transform File (5)"(#"Sample File (5)"))),
+				    #"Removed Columns" = Table.RemoveColumns(#"Expanded Table Column1",{"Source.Name"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Columns",{{"nmef_pia", type number}, {"nmef_modificacion", type number}, {"nmef_pim", type number}, {"nmef_recaudado", type number}, {"nmef_recaudado_01", type number}, {"nmef_recaudado_02", type number}, {"nmef_recaudado_03", type number}, {"nmef_recaudado_04", type number}, {"nmef_recaudado_05", type number}, {"nmef_recaudado_06", type number}, {"nmef_recaudado_07", type number}, {"nmef_recaudado_08", type number}, {"nmef_recaudado_09", type number}, {"nmef_recaudado_10", type number}, {"nmef_recaudado_11", type number}, {"nmef_recaudado_12", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

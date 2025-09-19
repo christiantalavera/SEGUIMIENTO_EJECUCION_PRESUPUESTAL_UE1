@@ -1,0 +1,47 @@
+table FASES
+	lineageTag: 078261d0-c599-4c1e-94e0-2712b3cc792d
+
+	column FASE
+		dataType: string
+		lineageTag: 403c414b-f48d-40f0-8eee-7a27cb482ed2
+		summarizeBy: none
+		sourceColumn: FASE
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOMBRE
+		dataType: string
+		lineageTag: 295c1bd3-0d66-46a2-9f82-197480c15585
+		summarizeBy: none
+		sourceColumn: NOMBRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CICLO
+		dataType: string
+		lineageTag: 47ef0c59-b282-46d1-883d-eb932b5a11c6
+		summarizeBy: none
+		sourceColumn: CICLO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORDEN
+		dataType: int64
+		formatString: 0
+		lineageTag: 56bb247d-cc08-490f-a949-b98e285d57e7
+		summarizeBy: none
+		sourceColumn: ORDEN
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FASES-28dbbe11-9633-4df1-84eb-5ad4b3748247 = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("Xc65DcAgDAXQXajT5BoAYctywSFD0qDsv0acuMhR8eHxZffuKLjBhRyL5Mg164V8bdc5umNQB42AOyby8ObJmK4nlq/NZkVj8b/eYiYaBRPwB9cb2WY2lMjJ2pxIsD5rsfWD3+D/QRc7Tg==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [FASE = _t, NOMBRE = _t, CICLO = _t, ORDEN = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"FASE", type text}, {"NOMBRE", type text}, {"CICLO", type text}, {"ORDEN", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

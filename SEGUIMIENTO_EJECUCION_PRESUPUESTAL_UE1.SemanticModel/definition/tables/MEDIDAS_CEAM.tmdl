@@ -1,0 +1,42 @@
+table MEDIDAS_CEAM
+	lineageTag: 68fb9aa8-47be-4b4b-9788-0b6185055383
+
+	measure 'TOTAL COMPROMISO CEAM' = CALCULATE(SUM(CEAM_OCE_X_EXPEDIENTE[NMEF_MONTO_NACIONAL]),CEAM_OCE_X_EXPEDIENTE[CMEF_CICLO]&CEAM_OCE_X_EXPEDIENTE[CMEF_FASE]="GC")
+		lineageTag: e8c9865e-dae1-4ee4-9bba-ecef3db97ec0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TOTAL DEVENGADO CEAM' = CALCULATE(SUM(CEAM_OCE_X_EXPEDIENTE[NMEF_MONTO_NACIONAL]),CEAM_OCE_X_EXPEDIENTE[CMEF_CICLO]&CEAM_OCE_X_EXPEDIENTE[CMEF_FASE]="GD")
+		lineageTag: 291c1566-be77-459a-9ebe-115b60e4a3c1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TOTAL GIRADO CEAM' = CALCULATE(SUM(CEAM_OCE_X_EXPEDIENTE[NMEF_MONTO_NACIONAL]),CEAM_OCE_X_EXPEDIENTE[CMEF_CICLO]&CEAM_OCE_X_EXPEDIENTE[CMEF_FASE]="GG")
+		lineageTag: 3784c454-eeb4-402b-99cd-0bb1207a5fb3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TOTAL PAGADO CEAM' = CALCULATE(SUM(CEAM_OCE_X_EXPEDIENTE[NMEF_MONTO_NACIONAL]),CEAM_OCE_X_EXPEDIENTE[CMEF_CICLO]&CEAM_OCE_X_EXPEDIENTE[CMEF_FASE]="GP")
+		lineageTag: b503b3e3-01bc-4fcf-aaf4-6ed673af6a0b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MEDIAS
+		dataType: string
+		lineageTag: 96c11884-a4d9-4b44-9d94-4cdfb27fbecd
+		summarizeBy: none
+		sourceColumn: MEDIAS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MEDIDAS_CEAM-66fde3ed-1c62-41db-ba85-190501a82ce1 = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [MEDIAS = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"MEDIAS", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

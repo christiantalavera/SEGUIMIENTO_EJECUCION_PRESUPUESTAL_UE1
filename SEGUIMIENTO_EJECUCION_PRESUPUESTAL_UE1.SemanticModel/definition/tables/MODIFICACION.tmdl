@@ -1,0 +1,146 @@
+table MODIFICACION
+	lineageTag: b862e23b-a7d6-444f-97b8-1967c5142072
+
+	column PK_SECFUNC = MODIFICACION[CMEF_ANO_EJE]&MODIFICACION[CMEF_SEC_EJEC]&MODIFICACION[CMEF_SEC_FUNC]
+		lineageTag: b22c4991-e7d8-499a-9107-3893020d5a10
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PK_CLASIFICADOR = MODIFICACION[CMEF_ANO_EJE]&MODIFICACION[CMEF_SEC_EJEC]&MODIFICACION[CMEF_id_CLASIFICADOR]
+		lineageTag: 6ac25a89-3fe4-40fe-84cf-ef44045c5c41
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ano_eje
+		dataType: string
+		lineageTag: 9dcaf9f0-2dfc-4e19-9585-93f15cf2ea56
+		summarizeBy: none
+		sourceColumn: cmef_ano_eje
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_ejec
+		dataType: string
+		lineageTag: 03017911-1657-4a8a-a7f3-d1b062dd3ae5
+		summarizeBy: none
+		sourceColumn: cmef_sec_ejec
+
+		annotation SummarizationSetBy = Automatic
+
+	column dmef_fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 43b2cb89-6f3c-4650-8a95-ed7ce3ef3f15
+		summarizeBy: none
+		sourceColumn: dmef_fecha
+
+		variation Variation
+			isDefault
+			relationship: c028e1c2-c5d1-43f5-a81f-edd0ab19ea53
+			defaultHierarchy: LocalDateTable_7c9fd78c-21d2-42f9-ad6d-81a71a44b06b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cmef_sec_func
+		dataType: string
+		lineageTag: 19b0517b-640c-43c0-91ab-a2cf82cca77d
+		summarizeBy: none
+		sourceColumn: cmef_sec_func
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_origen
+		dataType: string
+		lineageTag: 548e0260-ba05-42dd-ae43-8a5295b62e72
+		summarizeBy: none
+		sourceColumn: cmef_origen
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ_agregada
+		dataType: string
+		lineageTag: ef821317-182e-46ff-9ce2-d9e85e2cb560
+		summarizeBy: none
+		sourceColumn: cmef_fuente_financ_agregada
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ
+		dataType: string
+		lineageTag: 33c29d4c-6b3d-43cf-b3d8-1d06fc181195
+		summarizeBy: none
+		sourceColumn: cmef_fuente_financ
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ_nombre
+		dataType: string
+		lineageTag: 7c13bb7e-2f86-4f46-a137-22ffbc7f430b
+		summarizeBy: none
+		sourceColumn: cmef_fuente_financ_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_recurso
+		dataType: string
+		lineageTag: 72b0fa94-ab7a-4fee-a95c-23d85c61bde9
+		summarizeBy: none
+		sourceColumn: cmef_tipo_recurso
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_id_clasificador
+		dataType: string
+		lineageTag: 160c1fb4-cb88-4c3f-b22b-fb4bf1564a30
+		summarizeBy: none
+		sourceColumn: cmef_id_clasificador
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_modificacion
+		dataType: string
+		lineageTag: 59c465a0-d1a6-4e85-a720-caf5158e5025
+		summarizeBy: none
+		sourceColumn: cmef_tipo_modificacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_modificacion_nombre
+		dataType: string
+		lineageTag: 0d0f9334-8ca0-4473-813d-2497cee49a4e
+		summarizeBy: none
+		sourceColumn: cmef_tipo_modificacion_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column nmef_modificacion
+		dataType: double
+		lineageTag: 27df394d-034f-46ab-b69d-83c58ee2fa20
+		summarizeBy: sum
+		sourceColumn: nmef_modificacion
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition MODIFICACION-491a0676-221f-4fee-86e0-7b5bbf598c01 = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\MODIFICACION"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File (11)", each #"Transform File (11)"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File (11)"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File (11)", Table.ColumnNames(#"Transform File (11)"(#"Sample File (11)"))),
+				    #"Removed Columns" = Table.RemoveColumns(#"Expanded Table Column1",{"Source.Name"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Columns",{{"nmef_modificacion", type number}, {"dmef_fecha", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,39 @@
+table 'SELECCION INGRESOS'
+	lineageTag: 37db31fd-2096-4eac-a647-330ef1532cc8
+
+	column Valores
+		dataType: int64
+		formatString: 0
+		lineageTag: 79f45a96-c113-49cd-b54e-78977cad5fc7
+		summarizeBy: sum
+		sourceColumn: Valores
+
+		annotation SummarizationSetBy = Automatic
+
+	column Seleccion
+		dataType: string
+		lineageTag: 39666929-a987-4bf8-aa6d-ae792d39d522
+		summarizeBy: none
+		sourceColumn: Seleccion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Medida
+		dataType: string
+		lineageTag: 1e5f6b10-50cc-4208-b8a2-db35b23716ca
+		summarizeBy: none
+		sourceColumn: Medida
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'SELECCION INGRESOS-67685126-b150-491b-829c-8f2a94c10e8d' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUXJJLUktys3MS0zJB/Kic/PzSvIVUhCCsUqxOtFKRkC5oNTkxNIUFHVFMCGgqlgA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Valores = _t, Seleccion = _t, Medida = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Valores", Int64.Type}, {"Seleccion", type text}, {"Medida", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

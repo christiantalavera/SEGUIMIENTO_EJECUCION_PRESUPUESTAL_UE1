@@ -1,0 +1,31 @@
+table DIM_FORMA_PAGO
+	lineageTag: 46985de2-c6e7-46eb-89ea-f161214b3fde
+
+	column forma_pago
+		dataType: int64
+		formatString: 0
+		lineageTag: dab37aae-be0c-4aca-af45-0e697eeba903
+		summarizeBy: none
+		sourceColumn: forma_pago
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre
+		dataType: string
+		lineageTag: 92180e44-4084-4990-919c-56b528ee6464
+		summarizeBy: none
+		sourceColumn: nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_FORMA_PAGO-45644d66-4432-4faa-a3a6-8749aa20bb7b = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("Lcs9CsAgDEDhq0jmLv3dVUJbkMTGOIn3v0Yl7fg+eK3BDBP4wMQOycWKpB761GAZHi98KlquIzOLEyyZqfiQPt+GK0pE4WKwGyQ8b2GD4z+1Kgv0/gI=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [forma_pago = _t, nombre = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"forma_pago", Int64.Type}, {"nombre", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

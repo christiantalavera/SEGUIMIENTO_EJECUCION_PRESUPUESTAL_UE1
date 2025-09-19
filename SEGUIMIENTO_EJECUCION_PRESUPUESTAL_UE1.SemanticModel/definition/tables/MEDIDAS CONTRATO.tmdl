@@ -1,0 +1,37 @@
+table 'MEDIDAS CONTRATO'
+	lineageTag: 003ecca0-32d6-43a6-a3bb-c236406b8b7a
+
+	measure 'TOTAL COMPROMISO CONTRATO_PS' = CALCULATE(SUM(CONTRATO_PS_X_EXPEDIENTE[NMEF_MONTO_NACIONAL]),CONTRATO_PS_X_EXPEDIENTE[CMEF_CICLO]&CONTRATO_PS_X_EXPEDIENTE[CMEF_FASE]="GC")
+		lineageTag: 33042405-7722-48d4-837a-bfd31cc77d57
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TOTAL DEVENGADO CONTRATO_PS' = CALCULATE(SUM(CONTRATO_PS_X_EXPEDIENTE[NMEF_MONTO_NACIONAL]),CONTRATO_PS_X_EXPEDIENTE[CMEF_CICLO]&CONTRATO_PS_X_EXPEDIENTE[CMEF_FASE]="GD")
+		lineageTag: 356c965e-9cfb-4b15-a979-15120d3460f2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TOTAL GIRADO CONTRATO_PS' = CALCULATE(SUM(CONTRATO_PS_X_EXPEDIENTE[NMEF_MONTO_NACIONAL]),CONTRATO_PS_X_EXPEDIENTE[CMEF_CICLO]&CONTRATO_PS_X_EXPEDIENTE[CMEF_FASE]="GG")
+		lineageTag: a5f879a9-2f10-4399-aa25-06c8bbb25548
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MEDIDAS
+		dataType: string
+		lineageTag: 902755b2-469a-416a-a9c7-23ef0be60b96
+		summarizeBy: none
+		sourceColumn: MEDIDAS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'MEDIDAS CONTRATO-d71e15d3-a6aa-498e-9a51-21874df80852' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [MEDIDAS = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"MEDIDAS", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

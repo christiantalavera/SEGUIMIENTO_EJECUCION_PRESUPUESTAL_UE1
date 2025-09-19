@@ -1,0 +1,52 @@
+table DIM_CLASE_PLANILLA
+	lineageTag: db98f5ff-b0a9-40bd-9f5b-17e70b6c0801
+
+	column cmef_clase_planilla
+		dataType: string
+		lineageTag: 28dbd7fc-0329-4fdd-a6bd-5359ab7f38c1
+		summarizeBy: none
+		sourceColumn: cmef_clase_planilla
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_nombre
+		dataType: string
+		lineageTag: 965d8e35-c066-4d75-9779-26e7d9b3ba0c
+		summarizeBy: none
+		sourceColumn: cmef_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_estado
+		dataType: string
+		lineageTag: 12ee3e78-4bc6-424a-9669-0321aae4acfd
+		summarizeBy: none
+		sourceColumn: cmef_estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_planilla
+		dataType: string
+		lineageTag: e2c8147c-b9e3-4f1a-af87-3cd2135d89c2
+		summarizeBy: none
+		sourceColumn: cmef_tipo_planilla
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_CLASE_PLANILLA-897a4567-91f8-4940-ba1e-bc10e9f7a720 = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\DIM_CLASE_PLANILLA"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File (18)", each #"Transform File (18)"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File (18)"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File (18)", Table.ColumnNames(#"Transform File (18)"(#"Sample File (18)"))),
+				    #"Removed Columns" = Table.RemoveColumns(#"Expanded Table Column1",{"Source.Name"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Columns")
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,1138 @@
+expression 'Sample File' =
+		let
+		    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\DIM_CLASIFICADOR\"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: 8da96e93-7a2c-41f3-8a47-7e67ee8622dc
+	queryGroup: 'Transform File from DIM_CLASIFICADOR\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter1 = #"Sample File" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: e414b66d-872c-44c1-a6e1-3594a98d7a7b
+	queryGroup: 'Transform File from DIM_CLASIFICADOR\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File' =
+		let
+		    Source = Csv.Document(Parameter1,[Delimiter=",", Columns=20, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: e2e43081-69be-4357-a793-388aaba742ab
+	queryGroup: 'Transform File from DIM_CLASIFICADOR'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File' =
+		let
+		    Origen = (Parameter1 as binary) => let
+		    Source = Csv.Document(Parameter1,[Delimiter=",", Columns=20, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Origen
+	lineageTag: 5e31880f-6594-4eb5-901a-f94d1ec211cc
+	queryGroup: 'Transform File from DIM_CLASIFICADOR\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression 'Sample File (2)' =
+		let
+		    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\DIM_EJECUTORA"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: 9b79c629-77b9-4805-a776-f34d6708de2e
+	queryGroup: 'Transform File from DIM_EJECUTORA\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter2 = #"Sample File (2)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (2)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: b21a562e-184f-4742-9707-91a155285e6b
+	queryGroup: 'Transform File from DIM_EJECUTORA\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (2)' =
+		let
+		    Source = Csv.Document(Parameter2,[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: 9fa40ae1-a5d8-4ea8-8444-fadbbbd08fa3
+	queryGroup: 'Transform File from DIM_EJECUTORA'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File (2)' =
+		let
+		    Origen = (Parameter2 as binary) => let
+		    Source = Csv.Document(Parameter2,[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Origen
+	lineageTag: 89d18222-466c-4a3b-9273-e378039d72fb
+	queryGroup: 'Transform File from DIM_EJECUTORA\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression 'Sample File (3)' =
+		let
+		    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\DIM_META"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: 6cd12d1f-d00f-42a8-ae3c-1528525d0810
+	queryGroup: 'Transform File from DIM_META (2)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter3 = #"Sample File (3)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (3)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 4c789fa9-9388-4691-bd8c-efb629cf0fd6
+	queryGroup: 'Transform File from DIM_META (2)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (3)' =
+		let
+		    Source = Csv.Document(Parameter3,[Delimiter=",", Columns=27, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: 5b1758f5-7e36-42e2-9072-4b4b05af755c
+	queryGroup: 'Transform File from DIM_META (2)'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File (3)' =
+		let
+		    Origen = (Parameter3 as binary) => let
+		    Source = Csv.Document(Parameter3,[Delimiter=",", Columns=27, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Origen
+	lineageTag: ff6e29f1-c26d-4511-af85-a6ed988ed1f9
+	queryGroup: 'Transform File from DIM_META (2)\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression 'Sample File (4)' =
+		let
+		    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\EJECUCION_GASTO"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: 1dd50e7a-f46d-4720-a17b-1f7488de7c6c
+	queryGroup: 'Transform File from EJECUCION_GASTO (2)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter4 = #"Sample File (4)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (4)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 2e16e0f7-73c4-4cff-9f46-e271c5cb3300
+	queryGroup: 'Transform File from EJECUCION_GASTO (2)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (4)' =
+		let
+		    Source = Csv.Document(Parameter4,[Delimiter=",", Columns=76, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: 9b279afb-9e22-4e49-b0b4-8f50de0f250a
+	queryGroup: 'Transform File from EJECUCION_GASTO (2)'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File (4)' =
+		let
+		    Origen = (Parameter4 as binary) => let
+		    Source = Csv.Document(Parameter4,[Delimiter=",", Columns=76, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Origen
+	lineageTag: b65604b3-275a-46b2-ab8e-d6f194c2c93b
+	queryGroup: 'Transform File from EJECUCION_GASTO (2)\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression 'Sample File (5)' =
+		let
+		    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\EJECUCION_INGRESO"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: a60f6f52-56d3-4229-8f57-5abc919e5add
+	queryGroup: 'Transform File from EJECUCION_INGRESO (2)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter5 = #"Sample File (5)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (5)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 2ca57591-7c08-44ea-b63a-2e2c2d129048
+	queryGroup: 'Transform File from EJECUCION_INGRESO (2)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (5)' =
+		let
+		    Source = Csv.Document(Parameter5,[Delimiter=",", Columns=23, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: 5dd8b409-683d-42ff-acc0-80e249efb12a
+	queryGroup: 'Transform File from EJECUCION_INGRESO (2)'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File (5)' =
+		let
+		    Origen = (Parameter5 as binary) => let
+		    Source = Csv.Document(Parameter5,[Delimiter=",", Columns=23, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Origen
+	lineageTag: 8990d347-9bf1-49aa-9684-4fff1c506919
+	queryGroup: 'Transform File from EJECUCION_INGRESO (2)\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression 'Sample File (6)' =
+		let
+		    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\F_CERTIFICADO"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: 4f96f484-b6c5-46d4-ba6f-91ad3d0f11e3
+	queryGroup: 'Transform File from F_CERTIFICADO (2)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter6 = #"Sample File (6)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (6)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: e354f051-90ea-4ec6-ad82-6d071a0459cd
+	queryGroup: 'Transform File from F_CERTIFICADO (2)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (6)' =
+		let
+		    Source = Csv.Document(Parameter6,[Delimiter=",", Columns=48, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: 0d4bdbb7-69c8-4373-8fce-65975a645f1d
+	queryGroup: 'Transform File from F_CERTIFICADO (2)'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File (6)' =
+		let
+		    Origen = (Parameter6 as binary) => let
+		    Source = Csv.Document(Parameter6,[Delimiter=",", Columns=48, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Origen
+	lineageTag: 6b8b478d-7329-4282-8c21-170facee9f51
+	queryGroup: 'Transform File from F_CERTIFICADO (2)\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression 'Sample File (7)' =
+		let
+		    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\F_EXPEDIENTE"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: d9a33707-2bfc-4a8e-9d00-c3a5007236b6
+	queryGroup: 'Transform File from F_EXPEDIENTE (2)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter7 = #"Sample File (7)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (7)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: be1d4ace-0b7f-4598-b98c-c4af15b9c2ea
+	queryGroup: 'Transform File from F_EXPEDIENTE (2)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (7)' =
+		let
+		    Source = Csv.Document(Parameter7,[Delimiter=",", Columns=102, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: 19787388-de4a-4127-a305-577cc2850423
+	queryGroup: 'Transform File from F_EXPEDIENTE (2)'
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression 'Transform File (7)' =
+		let
+		    Origen = (Parameter7 as binary) => let
+		    Source = Csv.Document(Parameter7,[Delimiter=",", Columns=102, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Origen
+	lineageTag: 96b5ceea-672d-45bd-9c72-04d4e392b2cf
+	queryGroup: 'Transform File from F_EXPEDIENTE (2)\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression 'Sample File (8)' =
+		let
+		    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\EJECUCION_GASTO"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: 469c82b6-44ed-41f8-88f6-820a8f5bef6a
+	queryGroup: 'Transform File from EJECUCION_GASTO (3)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter8 = #"Sample File (8)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (8)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 2d941902-a0fc-4051-89f0-6091907d3f60
+	queryGroup: 'Transform File from EJECUCION_GASTO (3)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (8)' =
+		let
+		    Source = Csv.Document(Parameter8,[Delimiter=",", Columns=76, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: 5274169e-89ca-4ee3-a2bf-a73d5163621c
+	queryGroup: 'Transform File from EJECUCION_GASTO (3)'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File (8)' =
+		let
+		    Origen = (Parameter8 as binary) => let
+		    Source = Csv.Document(Parameter8,[Delimiter=",", Columns=76, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Origen
+	lineageTag: b672ef78-833e-4e82-b503-64edc58004fa
+	queryGroup: 'Transform File from EJECUCION_GASTO (3)\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+expression 'Sample File (9)' =
+		let
+		    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\DIM_TIPO_PROCESO"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: 0efd2403-05de-42b0-8d34-3995d6668cfa
+	queryGroup: 'Transform File from DIM_TIPO_PROCESO (2)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter9 = #"Sample File (9)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (9)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 5b031171-83c0-4728-8f0d-e60ab45d8d57
+	queryGroup: 'Transform File from DIM_TIPO_PROCESO (2)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (9)' =
+		let
+		    Source = Csv.Document(Parameter9,[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: 26bee37d-6376-4e50-870a-2d52d11af259
+	queryGroup: 'Transform File from DIM_TIPO_PROCESO (2)'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File (9)' =
+		let
+		    Origen = (Parameter9 as binary) => let
+		    Source = Csv.Document(Parameter9,[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Origen
+	lineageTag: 5bca75ec-7234-463f-9fee-714901c921cd
+	queryGroup: 'Transform File from DIM_TIPO_PROCESO (2)\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+expression 'Sample File (10)' =
+		let
+		    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\DIM_PERSONA"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: 7155644d-5dd8-445a-b874-1bf2570cb52e
+	queryGroup: 'Transform File from DIM_PERSONA (2)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter10 = #"Sample File (10)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (10)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 64a2eab0-8a28-41c0-977b-aeecd851d7cd
+	queryGroup: 'Transform File from DIM_PERSONA (2)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (10)' =
+		let
+		    Source = Csv.Document(Parameter10,[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: b5a0b13c-caf9-4c60-977c-8e86b01dc322
+	queryGroup: 'Transform File from DIM_PERSONA (2)'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File (10)' =
+		let
+		    Origen = (Parameter10 as binary) => let
+		    Source = Csv.Document(Parameter10,[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Origen
+	lineageTag: 8aaf0d45-a2be-47da-a2dd-1578e5d23136
+	queryGroup: 'Transform File from DIM_PERSONA (2)\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+expression 'Sample File (11)' =
+		let
+		    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\MODIFICACION"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: b0372afd-ee8f-445f-a19e-e46ead35aad2
+	queryGroup: 'Transform File from MODIFICACION (2)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter11 = #"Sample File (11)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (11)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 4b6ddecf-0946-4632-ae5f-446994eeac07
+	queryGroup: 'Transform File from MODIFICACION (2)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (11)' =
+		let
+		    Source = Csv.Document(Parameter11,[Delimiter=",", Columns=13, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: 8e7c1964-b0b1-4493-a4d4-2a9399e60915
+	queryGroup: 'Transform File from MODIFICACION (2)'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File (11)' =
+		let
+		    Origen = (Parameter11 as binary) => let
+		    Source = Csv.Document(Parameter11,[Delimiter=",", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Origen
+	lineageTag: 53546cea-a449-432a-92fa-15d6cd19ff03
+	queryGroup: 'Transform File from MODIFICACION (2)\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression 'Sample File (12)' =
+		let
+		    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\DIM_PADRON_PERSONA"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: 270c5920-f31b-4bf2-914d-1a25dcd33e46
+	queryGroup: 'Transform File from DIM_PADRON_PERSONA\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter12 = #"Sample File (12)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (12)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 379cba70-f828-45b7-be63-e5cdd9756e85
+	queryGroup: 'Transform File from DIM_PADRON_PERSONA\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (12)' =
+		let
+		    Source = Csv.Document(Parameter12,[Delimiter=",", Columns=21, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: ec1a3e3c-c274-4a30-b198-a955fdc2de7a
+	queryGroup: 'Transform File from DIM_PADRON_PERSONA'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File (12)' =
+		let
+		    Origen = (Parameter12 as binary) => let
+		    Source = Csv.Document(Parameter12,[Delimiter=",", Columns=21, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Origen
+	lineageTag: 532b1abb-da51-4db4-817b-79ed3c2a896e
+	queryGroup: 'Transform File from DIM_PADRON_PERSONA\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+expression 'Sample File (13)' =
+		let
+		    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\DIM_PERSONAL_TITULAR"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: 1ae1200f-180d-47dd-912d-aab93aa6d475
+	queryGroup: 'Transform File from DIM_PERSONAL_TITULAR\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter13 = #"Sample File (13)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (13)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 4f30535f-d2cc-412d-bf89-a13896d7e910
+	queryGroup: 'Transform File from DIM_PERSONAL_TITULAR\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (13)' =
+		let
+		    Source = Csv.Document(Parameter13,[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: fbd994fc-5310-4401-b0d1-0764068eb69e
+	queryGroup: 'Transform File from DIM_PERSONAL_TITULAR'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File (13)' =
+		let
+		    Origen = (Parameter13 as binary) => let
+		    Source = Csv.Document(Parameter13,[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Origen
+	lineageTag: 22405e7f-8686-46b5-b1f7-f6ae1b445f57
+	queryGroup: 'Transform File from DIM_PERSONAL_TITULAR\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+expression 'Sample File (14)' =
+		let
+		    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\DIM_CONTRATO_PS"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: 00c31782-04a3-4043-95db-98a8ca210e68
+	queryGroup: 'Transform File from DIM_CONTRATO_PS\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter14 = #"Sample File (14)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (14)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 8abb8750-df15-4ba7-8455-99c316d34c3e
+	queryGroup: 'Transform File from DIM_CONTRATO_PS\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (14)' =
+		let
+		    Source = Csv.Document(Parameter14,[Delimiter=",", Columns=26, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: c37e985a-a8c7-4088-9fd8-c99b51065986
+	queryGroup: 'Transform File from DIM_CONTRATO_PS'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File (14)' =
+		let
+		    Origen = (Parameter14 as binary) => let
+		    Source = Csv.Document(Parameter14,[Delimiter=",", Columns=26, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Origen
+	lineageTag: 595df29a-0a8b-410c-980d-6810e78bd47e
+	queryGroup: 'Transform File from DIM_CONTRATO_PS\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression 'Sample File (15)' =
+		let
+		    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\F_PERS_TITU_CAB_MONTO2"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: a4aa5e94-bc32-45d5-a14f-337f83deded5
+	queryGroup: 'Transform File from F_PERS_TITU_CAB_MONTO2\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter15 = #"Sample File (15)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (15)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 6dbdb290-0972-4a5f-8000-091121824da2
+	queryGroup: 'Transform File from F_PERS_TITU_CAB_MONTO2\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (15)' =
+		let
+		    Source = Csv.Document(Parameter15,[Delimiter=",", Columns=24, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: 2ecdcc2a-7e68-43e1-843f-65ea8fbd50a0
+	queryGroup: 'Transform File from F_PERS_TITU_CAB_MONTO2'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File (15)' =
+		let
+		    Origen = (Parameter15 as binary) => let
+		    Source = Csv.Document(Parameter15,[Delimiter=",", Columns=24, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Origen
+	lineageTag: 4069b0bb-48b5-49ac-918a-913762d36060
+	queryGroup: 'Transform File from F_PERS_TITU_CAB_MONTO2\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+expression 'Sample File (16)' =
+		let
+		    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\F_PERS_TITU_DET_MONTO2"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: 8f1a730f-f550-4316-86f6-c46381395dd6
+	queryGroup: 'Transform File from F_PERS_TITU_DET_MONTO2\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter16 = #"Sample File (16)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (16)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 8226c3a3-20d9-43b3-8a72-f9a36fb25cb7
+	queryGroup: 'Transform File from F_PERS_TITU_DET_MONTO2\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (16)' =
+		let
+		    Source = Csv.Document(Parameter16,[Delimiter=",", Columns=23, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: 0c617370-ebfd-4031-9217-42170006238b
+	queryGroup: 'Transform File from F_PERS_TITU_DET_MONTO2'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File (16)' =
+		let
+		    Origen = (Parameter16 as binary) => let
+		    Source = Csv.Document(Parameter16,[Delimiter=",", Columns=23, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Origen
+	lineageTag: bb1d5828-66f3-4006-8cfd-c63fd8d307f8
+	queryGroup: 'Transform File from F_PERS_TITU_DET_MONTO2\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+expression 'Sample File (17)' =
+		let
+		    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\DIM_TIPO_PLANILLA"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: 6853d03c-37e8-4e66-a201-9da48dce85e8
+	queryGroup: 'Transform File from DIM_TIPO_PLANILLA (2)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter17 = #"Sample File (17)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (17)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: c5587c40-79db-4170-bcd9-ba70b1849f9c
+	queryGroup: 'Transform File from DIM_TIPO_PLANILLA (2)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (17)' =
+		let
+		    Source = Csv.Document(Parameter17,[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: 316a0f2d-4317-4730-9094-1111da0c623f
+	queryGroup: 'Transform File from DIM_TIPO_PLANILLA (2)'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File (17)' =
+		let
+		    Origen = (Parameter17 as binary) => let
+		    Source = Csv.Document(Parameter17,[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Origen
+	lineageTag: 1b0e1302-048f-4f27-b99a-77b0353f29e8
+	queryGroup: 'Transform File from DIM_TIPO_PLANILLA (2)\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+expression 'Sample File (18)' =
+		let
+		    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\DIM_CLASE_PLANILLA"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: e878561c-969b-45a4-b755-b0b84b347795
+	queryGroup: 'Transform File from DIM_CLASE_PLANILLA (2)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter18 = #"Sample File (18)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (18)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 4cf2a04b-357b-44db-b741-2b6a73ca83c8
+	queryGroup: 'Transform File from DIM_CLASE_PLANILLA (2)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (18)' =
+		let
+		    Source = Csv.Document(Parameter18,[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: 38c07bea-f4b5-4457-a91a-6be5c4b47b15
+	queryGroup: 'Transform File from DIM_CLASE_PLANILLA (2)'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File (18)' =
+		let
+		    Origen = (Parameter18 as binary) => let
+		    Source = Csv.Document(Parameter18,[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Origen
+	lineageTag: c2b6f16f-3f8a-42bd-97d2-2af2560b1f5a
+	queryGroup: 'Transform File from DIM_CLASE_PLANILLA (2)\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+expression 'Sample File (19)' =
+		let
+		    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\VW_NOTAS"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: cb6f27fe-558c-41e7-bfb8-c942aef1091d
+	queryGroup: 'Transform File from VW_NOTAS\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter19 = #"Sample File (19)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (19)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 309e18d1-c099-47dc-be77-2ab39d2049e6
+	queryGroup: 'Transform File from VW_NOTAS\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (19)' =
+		let
+		    Source = Csv.Document(Parameter19,[Delimiter=",", Columns=13, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: cad7864c-ea92-47bc-a2b2-c63146271015
+	queryGroup: 'Transform File from VW_NOTAS'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File (19)' =
+		let
+		    Origen = (Parameter19 as binary) => let
+		    Source = Csv.Document(Parameter19,[Delimiter=",", Columns=13, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Origen
+	lineageTag: 4e2cf361-e1c5-4a50-9849-1be427445066
+	queryGroup: 'Transform File from VW_NOTAS\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+expression 'Sample File (20)' =
+		let
+		    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\WV_PERSONAL_ACTIVO"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: 76c4d002-aa13-4404-9981-f2b78b44ae69
+	queryGroup: 'Transform File from WV_PERSONAL_ACTIVO\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter20 = #"Sample File (20)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (20)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 473cfca1-0f02-4216-a85c-e59e9e2d1945
+	queryGroup: 'Transform File from WV_PERSONAL_ACTIVO\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (20)' =
+		let
+		    Source = Csv.Document(Parameter20,[Delimiter=",", Columns=11, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: f58e4b24-c565-46d3-8728-ba1f19976f1a
+	queryGroup: 'Transform File from WV_PERSONAL_ACTIVO'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File (20)' =
+		let
+		    Origen = (Parameter20 as binary) => let
+		    Source = Csv.Document(Parameter20,[Delimiter=",", Columns=11, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Origen
+	lineageTag: 7a9ab7ef-bc41-4105-b26d-661addfb5298
+	queryGroup: 'Transform File from WV_PERSONAL_ACTIVO\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+expression 'Sample File (21)' =
+		let
+		    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\DISPOSITIVO_LEGAL"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: be4f3fb2-a14c-4c7e-af09-a1f688a38e27
+	queryGroup: 'Transform File from DISPOSITIVO_LEGAL (2)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter21 = #"Sample File (21)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (21)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 3cbf2ce3-3f22-48a0-8fdc-00e6f2fe1244
+	queryGroup: 'Transform File from DISPOSITIVO_LEGAL (2)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (21)' =
+		let
+		    Source = Csv.Document(Parameter21,[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: 4b465965-6d61-4f89-baaa-2f044daffa2b
+	queryGroup: 'Transform File from DISPOSITIVO_LEGAL (2)'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File (21)' =
+		let
+		    Origen = (Parameter21 as binary) => let
+		    Source = Csv.Document(Parameter21,[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Origen
+	lineageTag: 05672612-0666-4482-9c77-e3195952c595
+	queryGroup: 'Transform File from DISPOSITIVO_LEGAL (2)\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression 'Errors in F_PERSONAL_ACTIVO' =
+		let
+		Source = F_PERSONAL_ACTIVO,
+		  #"Detected Type Mismatches" = let
+		    tableWithOnlyPrimitiveTypes = Table.SelectColumns(Source, Table.ColumnsOfType(Source, {type nullable number, type nullable text, type nullable logical, type nullable date, type nullable datetime, type nullable datetimezone, type nullable time, type nullable duration})),
+		    recordTypeFields = Type.RecordFields(Type.TableRow(Value.Type(tableWithOnlyPrimitiveTypes))),
+		    fieldNames = Record.FieldNames(recordTypeFields),
+		    fieldTypes = List.Transform(Record.ToList(recordTypeFields), each [Type]),
+		    pairs = List.Transform(List.Positions(fieldNames), (i) => {fieldNames{i}, (v) => if v = null or Value.Is(v, fieldTypes{i}) then v else error [Message = "The type of the value does not match the type of the column.", Detail = v], fieldTypes{i}})
+		in
+		    Table.TransformColumns(Source, pairs),
+		  #"Added Index" = Table.AddIndexColumn(#"Detected Type Mismatches", "Row Number" ,1),
+		  #"Kept Errors" = Table.SelectRowsWithErrors(#"Added Index", {"cmef_tipo_documento", "cmef_numero_documento", "cmef_tipo_planilla", "cmef_clase_planilla", "cmef_apellido_paterno", "cmef_apellido_materno", "cmef_nombre", "sexo", "cmef_fecha_nacimiento", "cmef_es_titular", "cmef_es_fallecido", "EDAD"}),
+		  #"Reordered Columns" = Table.ReorderColumns(#"Kept Errors", {"Row Number", "cmef_tipo_documento", "cmef_numero_documento", "cmef_tipo_planilla", "cmef_clase_planilla", "cmef_apellido_paterno", "cmef_apellido_materno", "cmef_nombre", "sexo", "cmef_fecha_nacimiento", "cmef_es_titular", "cmef_es_fallecido", "EDAD"})
+		in
+		  #"Reordered Columns"
+	lineageTag: efb080e7-30ec-4f30-a593-33c2f18a294f
+	queryGroup: 'Query Errors - 4/03/2023 16:10:33'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression FechaRefresco =
+		let
+		    Source = DateTimeZone.LocalNow
+		in
+		    Source
+	lineageTag: 564ceaa8-298e-4dc3-8d4b-c15949a75ed7
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression 'Sample File (22)' =
+		let
+		    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\META_CC"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: f785e7e2-53ae-4871-94ea-caeab08994ff
+	queryGroup: 'Transform File from META_CC\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter22 = #"Sample File (22)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (22)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 8fd50896-b29f-4481-a750-501d0900c42b
+	queryGroup: 'Transform File from META_CC\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (22)' =
+		let
+		    Source = Csv.Document(Parameter22,[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: ce313049-c763-4df1-823a-0ff40df5e9b8
+	queryGroup: 'Transform File from META_CC'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File (22)' =
+		let
+		    Origen = (Parameter22 as binary) => let
+		    Source = Csv.Document(Parameter22,[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Origen
+	lineageTag: 8f0947b8-b13f-4098-8577-8032211ab21f
+	queryGroup: 'Transform File from META_CC\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+expression 'Archivo de ejemplo' =
+		let
+		    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\EJECUCION_GASTO"),
+		    Navegación1 = Source{0}[Content]
+		in
+		    Navegación1
+	lineageTag: 77fcc35a-36b2-4953-902e-42a86d5ec075
+	queryGroup: 'Transformar archivo de EJECUCION_GASTO\Consultas auxiliares'
+
+	annotation PBI_ResultType = Binary
+
+expression Parámetro1 = #"Archivo de ejemplo" meta [IsParameterQuery=true, BinaryIdentifier=#"Archivo de ejemplo", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 623f2743-7e20-4a05-9828-f9017cfbabcd
+	queryGroup: 'Transformar archivo de EJECUCION_GASTO\Consultas auxiliares'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transformar archivo de ejemplo' =
+		let
+		    Origen = Csv.Document(Parámetro1,[Delimiter=",", Columns=89, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true])
+		in
+		    #"Encabezados promovidos"
+	lineageTag: 54f7013d-d47f-40ce-9210-996499eddd73
+	queryGroup: 'Transformar archivo de EJECUCION_GASTO'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transformar archivo' =
+		let
+		    Origen = (Parámetro1 as binary) => let
+		    Origen = Csv.Document(Parámetro1,[Delimiter=",", Columns=89, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true])
+		in
+		    #"Encabezados promovidos"
+		in
+		    Origen
+	lineageTag: 650fc9e1-8cac-4678-8c2a-252b51904a49
+	queryGroup: 'Transformar archivo de EJECUCION_GASTO\Consultas auxiliares'
+
+	annotation PBI_ResultType = Function
+
+	annotation PBI_NavigationStepName = Navegación
+
+expression 'Archivo de ejemplo (2)' =
+		let
+		    Origen = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\SEGUIMIENTO_CERTIFICADO"),
+		    Navegación1 = Origen{0}[Content]
+		in
+		    Navegación1
+	lineageTag: 02ba1784-68e6-405c-ba9d-05da3d82d8ca
+	queryGroup: 'Transformar archivo de SEGUIMIENTO_CERTIFICADO\Consultas auxiliares'
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Binary
+
+expression Parámetro2 = #"Archivo de ejemplo (2)" meta [IsParameterQuery=true, BinaryIdentifier=#"Archivo de ejemplo (2)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 6c68a871-b4f9-42d5-8122-09a53d0dd4f2
+	queryGroup: 'Transformar archivo de SEGUIMIENTO_CERTIFICADO\Consultas auxiliares'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transformar archivo de ejemplo (2)' =
+		let
+		    Origen = Csv.Document(Parámetro2,[Delimiter=",", Columns=28, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true])
+		in
+		    #"Encabezados promovidos"
+	lineageTag: 56351145-57e5-482e-84c0-df92d6c809bd
+	queryGroup: 'Transformar archivo de SEGUIMIENTO_CERTIFICADO'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transformar archivo (2)' =
+		let
+		    Origen = (Parámetro2 as binary) => let
+		    Origen = Csv.Document(Parámetro2,[Delimiter=",", Columns=28, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true])
+		in
+		    #"Encabezados promovidos"
+		in
+		    Origen
+	lineageTag: 717de412-3d88-485a-9573-b7a87b3472eb
+	queryGroup: 'Transformar archivo de SEGUIMIENTO_CERTIFICADO\Consultas auxiliares'
+
+	annotation PBI_ResultType = Function
+
+expression 'Errors in SEGUIMIENTO_CERTIFICADO' =
+		let
+		Source = SEGUIMIENTO_CERTIFICADO,
+		  #"Detected Type Mismatches" = let
+		    tableWithOnlyPrimitiveTypes = Table.SelectColumns(Source, Table.ColumnsOfType(Source, {type nullable number, type nullable text, type nullable logical, type nullable date, type nullable datetime, type nullable datetimezone, type nullable time, type nullable duration})),
+		    recordTypeFields = Type.RecordFields(Type.TableRow(Value.Type(tableWithOnlyPrimitiveTypes))),
+		    fieldNames = Record.FieldNames(recordTypeFields),
+		    fieldTypes = List.Transform(Record.ToList(recordTypeFields), each [Type]),
+		    pairs = List.Transform(List.Positions(fieldNames), (i) => {fieldNames{i}, (v) => if v = null or Value.Is(v, fieldTypes{i}) then v else error [Message = "The type of the value does not match the type of the column.", Detail = v], fieldTypes{i}})
+		in
+		    Table.TransformColumns(Source, pairs),
+		  #"Added Index" = Table.AddIndexColumn(#"Detected Type Mismatches", "Row Number" ,1),
+		  #"Kept Errors" = Table.SelectRowsWithErrors(#"Added Index", {"cmef_ano_eje", "cmef_sec_ejec", "cmef_certificado", "cmef_secuencia", "cmef_fuente_financ_agregada", "cmef_fuente_financ", "cmef_fuente_financ_nombre", "cmef_certificado_glosa", "cmef_cod_doc", "cmef_cod_doc_nombre", "cmef_num_doc", "cmef_fecha_doc", "cmef_expediente", "cmef_cod_doc_expediente", "cmef_cod_doc_expediente_nombre", "cmef_num_doc_expediente", "cmef_expediente_glosa", "cmef_tipo_id", "cmef_ruc", "cmef_proveedor_nombre", "nmef_monto_certificado", "nmef_monto_comprometido_anual", "nmef_monto_compromiso", "nmef_monto_devengado", "nmef_monto_girado", "nmef_monto_expediente_comp", "nmef_monto_expediente_dev", "nmef_monto_expediente_gir"}),
+		  #"Reordered Columns" = Table.ReorderColumns(#"Kept Errors", {"Row Number", "cmef_ano_eje", "cmef_sec_ejec", "cmef_certificado", "cmef_secuencia", "cmef_fuente_financ_agregada", "cmef_fuente_financ", "cmef_fuente_financ_nombre", "cmef_certificado_glosa", "cmef_cod_doc", "cmef_cod_doc_nombre", "cmef_num_doc", "cmef_fecha_doc", "cmef_expediente", "cmef_cod_doc_expediente", "cmef_cod_doc_expediente_nombre", "cmef_num_doc_expediente", "cmef_expediente_glosa", "cmef_tipo_id", "cmef_ruc", "cmef_proveedor_nombre", "nmef_monto_certificado", "nmef_monto_comprometido_anual", "nmef_monto_compromiso", "nmef_monto_devengado", "nmef_monto_girado", "nmef_monto_expediente_comp", "nmef_monto_expediente_dev", "nmef_monto_expediente_gir"})
+		in
+		  #"Reordered Columns"
+	lineageTag: 64ffc9fd-a6b7-4b6a-8523-d35e146edfc1
+	queryGroup: 'Query Errors - 21/03/2025 08:16:53 a m'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Sample File (23)' =
+		let
+		    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\DIM_TIPO_PROCESO"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: 6f9c9715-9224-4dc3-9846-5e5424eeb691
+	queryGroup: 'Transform File from DIM_TIPO_PROCESO\Helper Queries'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter23 = #"Sample File (23)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (23)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: bd9cbf79-28ea-4bb4-afef-11c5b7a2b15c
+	queryGroup: 'Transform File from DIM_TIPO_PROCESO\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (23)' =
+		let
+		    Source = Csv.Document(Parameter23,[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Use First Row as Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Change Type" = Table.TransformColumnTypes(#"Use First Row as Headers",{{"cmef_tipo_proceso", Int64.Type}, {"cmef_nombre", type text}, {"cmef_descripcion_abreviada", type text}})
+		in
+		    #"Change Type"
+	lineageTag: 5b00bb4d-bcf3-4ccd-ae9d-4c3395a6f817
+	queryGroup: 'Transform File from DIM_TIPO_PROCESO'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File (23)' =
+		let
+		    Source = (Parameter23 as binary) => let
+		    Source = Csv.Document(Parameter23,[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Use First Row as Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Change Type" = Table.TransformColumnTypes(#"Use First Row as Headers",{{"cmef_tipo_proceso", Int64.Type}, {"cmef_nombre", type text}, {"cmef_descripcion_abreviada", type text}})
+		in
+		    #"Change Type"
+		in
+		    Source
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transform Sample File (23)""}" ]
+	lineageTag: 0ef69ae7-517a-46ad-958b-8afc88888a93
+	queryGroup: 'Transform File from DIM_TIPO_PROCESO\Helper Queries'
+
+	annotation PBI_ResultType = Function
+

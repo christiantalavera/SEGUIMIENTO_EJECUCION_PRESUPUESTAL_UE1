@@ -1,0 +1,66 @@
+table DIM_PERSONA
+	lineageTag: 45aa6ee9-e64d-492e-876f-6d8e179961ba
+
+	column 'RUC NOMBRE' = DIM_PERSONA[CMEF_RUC]&"-"&DIM_PERSONA[CMEF_NOMBRE]
+		lineageTag: 39a3339c-fe5c-49ae-a745-f94be6174283
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_RUC = DIM_PERSONA[CMEF_SEC_EJEC]&DIM_PERSONA[CMEF_TIPO_ID]&DIM_PERSONA[CMEF_RUC]
+		lineageTag: 999e1180-a16e-466f-8127-bb25d354e327
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_ejec
+		dataType: string
+		lineageTag: 3cfff63a-ef13-4636-9db0-4da48af1736a
+		summarizeBy: none
+		sourceColumn: cmef_sec_ejec
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_id
+		dataType: string
+		lineageTag: 3dedca08-1f6e-456f-980c-5674e5851081
+		summarizeBy: none
+		sourceColumn: cmef_tipo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ruc
+		dataType: string
+		lineageTag: 5dffa0dd-acb6-4b16-a4c2-540671dca69d
+		summarizeBy: none
+		sourceColumn: cmef_ruc
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_nombre
+		dataType: string
+		lineageTag: 9e444742-ae12-4e74-b621-4a166b7c94ff
+		summarizeBy: none
+		sourceColumn: cmef_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_PERSONA-964fd2ac-6fb5-4969-b90b-099c9636e88a = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\DIM_PERSONA"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File (10)", each #"Transform File (10)"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File (10)"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File (10)", Table.ColumnNames(#"Transform File (10)"(#"Sample File (10)"))),
+				    #"Removed Columns" = Table.RemoveColumns(#"Expanded Table Column1",{"Source.Name"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Columns", {"cmef_ruc"})
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

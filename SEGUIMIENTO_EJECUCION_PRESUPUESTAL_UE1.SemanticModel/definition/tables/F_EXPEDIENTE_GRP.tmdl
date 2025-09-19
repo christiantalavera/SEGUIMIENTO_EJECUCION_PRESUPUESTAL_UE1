@@ -1,0 +1,277 @@
+table F_EXPEDIENTE_GRP
+	lineageTag: 0e6c3c93-1c97-4fd6-9c20-e2d65911f3b8
+
+	column cmef_ano_eje
+		dataType: string
+		lineageTag: 352f7f53-205c-4969-b3a3-4154eb232d42
+		summarizeBy: none
+		sourceColumn: cmef_ano_eje
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_ejec
+		dataType: string
+		lineageTag: c2f50900-44e9-4888-a262-89075078eba3
+		summarizeBy: none
+		sourceColumn: cmef_sec_ejec
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_expediente
+		dataType: string
+		lineageTag: f0104620-2af4-4eab-97d7-5b4dee629330
+		summarizeBy: none
+		sourceColumn: cmef_expediente
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_secuencia_padre
+		dataType: string
+		lineageTag: a581d655-a10e-433a-9717-ca6551f4d630
+		summarizeBy: none
+		sourceColumn: cmef_secuencia_padre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_operacion
+		dataType: string
+		lineageTag: e143aef6-452e-4f48-acb1-c9029e3a8d7e
+		summarizeBy: none
+		sourceColumn: cmef_tipo_operacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_operacion_nombre
+		dataType: string
+		lineageTag: af5c3610-d390-4cc4-8b4e-bd749a387e5d
+		summarizeBy: none
+		sourceColumn: cmef_tipo_operacion_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_proyecto
+		dataType: string
+		lineageTag: c1dbe69d-2624-4f49-b8ed-15a8e79b9aa9
+		summarizeBy: none
+		sourceColumn: cmef_proyecto
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_recurso
+		dataType: string
+		lineageTag: cd8b4480-a989-47ba-b105-38151980b4b8
+		summarizeBy: none
+		sourceColumn: cmef_tipo_recurso
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_recurso_nombre
+		dataType: string
+		lineageTag: 9f7ebb7c-9385-4a1a-bf66-c18aa607fedf
+		summarizeBy: none
+		sourceColumn: cmef_tipo_recurso_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ
+		dataType: string
+		lineageTag: 63486205-e00d-4309-8efb-95e8540e549f
+		summarizeBy: none
+		sourceColumn: cmef_fuente_financ
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ_nombre
+		dataType: string
+		lineageTag: 32ba670e-cf01-47cc-be59-d35f56f259d7
+		summarizeBy: none
+		sourceColumn: cmef_fuente_financ_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_id
+		dataType: string
+		lineageTag: 74991b10-0394-489c-af73-baf80a66c083
+		summarizeBy: none
+		sourceColumn: cmef_tipo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ruc
+		dataType: string
+		lineageTag: 26d0cb76-42e4-46b1-83a3-938436cf89c1
+		summarizeBy: none
+		sourceColumn: cmef_ruc
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_proveedor_nombre
+		dataType: string
+		lineageTag: 8fac1848-9ced-4e04-9333-ac6057af613f
+		summarizeBy: none
+		sourceColumn: cmef_proveedor_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_certificado
+		dataType: string
+		lineageTag: d2f51e25-386f-4b0f-84f9-6280592428b0
+		summarizeBy: none
+		sourceColumn: cmef_certificado
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_certificado_secuencia
+		dataType: string
+		lineageTag: 0023eda4-4872-4e29-b5f8-4be288609bd1
+		summarizeBy: none
+		sourceColumn: cmef_certificado_secuencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_id_clasificador
+		dataType: string
+		lineageTag: cdfc1b06-4aec-4133-8a7a-b815a1ec01ec
+		summarizeBy: none
+		sourceColumn: cmef_id_clasificador
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_func
+		dataType: string
+		lineageTag: a76aaea3-ad91-445d-9ce8-11585ed9bf82
+		summarizeBy: none
+		sourceColumn: cmef_sec_func
+
+		annotation SummarizationSetBy = Automatic
+
+	column PK_CLASIFICADOR = F_EXPEDIENTE_GRP[CMEF_ANO_EJE]&F_EXPEDIENTE_GRP[CMEF_SEC_EJEC]&F_EXPEDIENTE_GRP[CMEF_ID_CLASIFICADOR]
+		lineageTag: a797576b-39e2-4c4c-b9e1-13cf3ad8faf9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PK_EJECUTORA = F_EXPEDIENTE_GRP[CMEF_ANO_EJE]&F_EXPEDIENTE_GRP[CMEF_SEC_EJEC]
+		lineageTag: f3a4846a-0847-4ec2-b0d9-4b63b3664add
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PK_SECFUNC = F_EXPEDIENTE_GRP[CMEF_ANO_EJE]&F_EXPEDIENTE_GRP[CMEF_SEC_EJEC]&F_EXPEDIENTE_GRP[CMEF_SEC_FUNC]
+		lineageTag: 09f0c203-9f2b-43ba-af7b-7b3973f2a423
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column MONTO_COMPROMISO
+		dataType: double
+		lineageTag: e591e8dc-9b36-4d68-be1d-647969568112
+		summarizeBy: sum
+		sourceColumn: MONTO_COMPROMISO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MONTO_DEVENGADO
+		dataType: double
+		lineageTag: e2c31245-7503-4ec1-b746-44e64b4528a0
+		summarizeBy: sum
+		sourceColumn: MONTO_DEVENGADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MONTO_GIRADO
+		dataType: double
+		lineageTag: 8580106e-e16f-4277-aa61-9cdd31c73756
+		summarizeBy: sum
+		sourceColumn: MONTO_GIRADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MONTO_PAGADO
+		dataType: double
+		lineageTag: aa213676-e8c4-46e9-a271-a9b1ff485147
+		summarizeBy: sum
+		sourceColumn: MONTO_PAGADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'RUBRO NOMBRE' = ```
+			F_EXPEDIENTE_GRP[cmef_fuente_financ]&"-"&F_EXPEDIENTE_GRP[cmef_fuente_financ_nombre]
+			
+			```
+		lineageTag: d6cd9018-0450-401f-bc2c-77c152d33ed7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TIPO RECURSO NOMBRE' = F_EXPEDIENTE_GRP[cmef_tipo_recurso]&"-"&F_EXPEDIENTE_GRP[cmef_tipo_recurso_nombre]
+		lineageTag: bbbbbb15-a663-4d15-8abf-abc4c6f8b086
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PROVEEDOR NOMBRE' = F_EXPEDIENTE_GRP[cmef_ruc]&"-"&F_EXPEDIENTE_GRP[cmef_proveedor_nombre]
+		lineageTag: 1df2d929-029b-41d1-bdf3-6fed2258fc66
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CLASIFICADOR NOMBRE' = RELATED(CLASIFICADOR[CLASIFICADOR NOMBRE])
+		lineageTag: e6e2ba86-a916-4410-9e65-8e0198c7fdd6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'META NOMBRE' = RELATED(DIM_META[META NOMBRE])
+		lineageTag: dd8f359c-dc92-4adc-8d58-b8bbc7018265
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TIPO OPERACION NOMBRE' = F_EXPEDIENTE_GRP[cmef_tipo_operacion]&"-"&F_EXPEDIENTE_GRP[cmef_tipo_operacion_nombre]
+		lineageTag: e2df300c-6c36-4e78-86c5-03f728171af0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MONTO SALDO' = F_EXPEDIENTE_GRP[MONTO_COMPROMISO]-F_EXPEDIENTE_GRP[MONTO_DEVENGADO]
+		lineageTag: 7c702ff4-36d1-4110-a9c4-6bbe00cf4c61
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'FILTRO SALDO POSITIVO' = IF(F_EXPEDIENTE_GRP[MONTO SALDO] > 0, "CON SALDO POR DEVENGAR", "SIN SALDO POR DEVENGAR")
+		lineageTag: 2ca09fa4-6878-4a94-81df-f26de3b76597
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition F_EXPEDIENTE_GRP = m
+		mode: import
+		source =
+				let
+				    Origen = F_EXPEDIENTE,
+				    #"Filas filtradas" = Table.SelectRows(Origen, each ([cmef_ciclo] = "G")),
+				    #"Personalizada agregada" = Table.AddColumn(#"Filas filtradas", "FASE", each [cmef_ciclo]&[cmef_fase]),
+				    #"Columna condicional agregada" = Table.AddColumn(#"Personalizada agregada", "MONTO_COMPROMISO", each if [FASE] = "GC" then [nmef_monto_nacional] else 0),
+				    #"Columna condicional agregada1" = Table.AddColumn(#"Columna condicional agregada", "MONTO_DEVENGADO", each if [FASE] = "GD" then [nmef_monto_nacional] else 0),
+				    #"Columna condicional agregada2" = Table.AddColumn(#"Columna condicional agregada1", "MONTO_GIRADO", each if [FASE] = "GG" then [nmef_monto_nacional] else 0),
+				    #"Columna condicional agregada3" = Table.AddColumn(#"Columna condicional agregada2", "MONTO_PAGADO", each if [FASE] = "GP" then [nmef_monto_nacional] else 0),
+				    #"Filas agrupadas" = Table.Group(#"Columna condicional agregada3", {"cmef_ano_eje", "cmef_sec_ejec", "cmef_expediente", "cmef_secuencia_padre", "cmef_tipo_operacion", "cmef_tipo_operacion_nombre", "cmef_proyecto", "cmef_tipo_recurso", "cmef_tipo_recurso_nombre", "cmef_fuente_financ", "cmef_fuente_financ_nombre", "cmef_tipo_id", "cmef_ruc", "cmef_proveedor_nombre", "cmef_certificado", "cmef_certificado_secuencia", "cmef_id_clasificador", "cmef_sec_func"}, {{"MONTO_COMPROMISO", each List.Sum([MONTO_COMPROMISO]), type number}, {"MONTO_DEVENGADO", each List.Sum([MONTO_DEVENGADO]), type number}, {"MONTO_GIRADO", each List.Sum([MONTO_GIRADO]), type number}, {"MONTO_PAGADO", each List.Sum([MONTO_PAGADO]), type number}})
+				in
+				    #"Filas agrupadas"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

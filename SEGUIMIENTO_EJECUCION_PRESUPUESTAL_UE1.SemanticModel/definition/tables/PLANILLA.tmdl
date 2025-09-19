@@ -1,0 +1,241 @@
+table PLANILLA
+	lineageTag: 4c457394-4502-4782-b096-fe15e405b743
+
+	column cmef_sec_ejec
+		dataType: string
+		lineageTag: 77346ec1-b68a-4cb5-833b-c8d759e219dc
+		summarizeBy: none
+		sourceColumn: cmef_sec_ejec
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_documento
+		dataType: string
+		lineageTag: 430b3008-71a6-474c-ada8-5b74273cbacd
+		summarizeBy: none
+		sourceColumn: cmef_tipo_documento
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_numero_documento
+		dataType: string
+		lineageTag: 7f2a75ed-9dec-403a-82b5-3c35432992fd
+		summarizeBy: none
+		sourceColumn: cmef_numero_documento
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_planilla
+		dataType: string
+		lineageTag: fa725927-c59c-44bf-96af-d6a3acddabe2
+		summarizeBy: none
+		sourceColumn: cmef_tipo_planilla
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_clase_planilla
+		dataType: string
+		lineageTag: 3c513909-0b4c-4e60-aa15-fc4b7400ef17
+		summarizeBy: none
+		sourceColumn: cmef_clase_planilla
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ano_proceso
+		dataType: string
+		lineageTag: 4dca2a5b-9652-4047-8f48-3e8abae2b777
+		summarizeBy: none
+		sourceColumn: cmef_ano_proceso
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_mes_proceso
+		dataType: string
+		lineageTag: cc7920b4-e171-4891-ba95-41c6b6878bc2
+		summarizeBy: none
+		sourceColumn: cmef_mes_proceso
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_correlativo_planilla
+		dataType: string
+		lineageTag: 09cf498b-8210-4d3d-8b10-e4657239eff5
+		summarizeBy: none
+		sourceColumn: cmef_correlativo_planilla
+
+		annotation SummarizationSetBy = Automatic
+
+	column nmef_monto_neto_cab
+		dataType: double
+		lineageTag: d52c305a-3968-47b9-99d8-ac6522a51840
+		summarizeBy: sum
+		sourceColumn: nmef_monto_neto_cab
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_monto_neto_ing
+		dataType: double
+		lineageTag: 151e7b8c-b8c6-4df2-849e-ca48d4148826
+		summarizeBy: sum
+		sourceColumn: nmef_monto_neto_ing
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_monto_neto_des
+		dataType: double
+		lineageTag: b34933c6-c165-4eca-91b6-806489386cc0
+		summarizeBy: sum
+		sourceColumn: nmef_monto_neto_des
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cmef_estado
+		dataType: string
+		lineageTag: e5cfec9a-db4e-4dd5-b488-5af9bd9f07b1
+		summarizeBy: none
+		sourceColumn: cmef_estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_estado_envio
+		dataType: string
+		lineageTag: 9c87113c-648b-4cc0-a7fe-bbfcc511a98d
+		summarizeBy: none
+		sourceColumn: cmef_estado_envio
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_estado_registro
+		dataType: string
+		lineageTag: 45149177-227b-43c0-bb77-0b1ef559a60c
+		summarizeBy: none
+		sourceColumn: cmef_estado_registro
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_origen_dato
+		dataType: string
+		lineageTag: cb973533-4f81-4489-b715-cf34086198db
+		summarizeBy: none
+		sourceColumn: cmef_origen_dato
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_expediente
+		dataType: string
+		lineageTag: 3a4b9694-f2d3-4fc5-8b20-777cb981883d
+		summarizeBy: none
+		sourceColumn: cmef_expediente
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ
+		dataType: string
+		lineageTag: 9f47577e-8668-46d9-876c-a55a83403dcb
+		summarizeBy: none
+		sourceColumn: cmef_fuente_financ
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_banco
+		dataType: string
+		lineageTag: 5c588bcf-f162-4b79-9345-b847561e5f38
+		summarizeBy: none
+		sourceColumn: cmef_banco
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_cci
+		dataType: string
+		lineageTag: 98a2bfa2-88ed-4170-aae9-2334855fec4a
+		summarizeBy: none
+		sourceColumn: cmef_cci
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_forma_pago_mcpp
+		dataType: string
+		lineageTag: b235a983-8ee0-46cd-a33f-6d64403f1df3
+		summarizeBy: none
+		sourceColumn: cmef_forma_pago_mcpp
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_origen_cuenta
+		dataType: string
+		lineageTag: 9dedd558-a806-4bf2-b032-420bfb859a5d
+		summarizeBy: none
+		sourceColumn: cmef_origen_cuenta
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_numero_docurespo
+		dataType: string
+		lineageTag: 05d01db1-09f0-4401-9ce1-e3405e85ab1e
+		summarizeBy: none
+		sourceColumn: cmef_numero_docurespo
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_docurespo
+		dataType: string
+		lineageTag: d3e7d2da-8b2a-45c6-ab1e-f582307ac5b1
+		summarizeBy: none
+		sourceColumn: cmef_tipo_docurespo
+
+		annotation SummarizationSetBy = Automatic
+
+	column PK_NRODOC = PLANILLA[cmef_tipo_documento]&PLANILLA[cmef_numero_documento]
+		lineageTag: 6ff240d6-e275-4234-bd49-bb9ad9261bda
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FECHA PLANILLA' = PLANILLA[cmef_mes_proceso]&"/"&"01/"&PLANILLA[cmef_ano_proceso]
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: c707065a-bc4a-414c-98bb-e4c4d0488609
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column nmef_monto_det
+		dataType: double
+		lineageTag: 28663767-b8f6-46bd-b9e5-655e36acc10c
+		summarizeBy: sum
+		sourceColumn: nmef_monto_det
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition PLANILLA-22eb172a-2583-408e-87eb-54a5bf55909d = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\F_PERS_TITU_CAB_MONTO2"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File (15)", each #"Transform File (15)"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File (15)"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File (15)", Table.ColumnNames(#"Transform File (15)"(#"Sample File (15)"))),
+				    #"Removed Columns" = Table.RemoveColumns(#"Expanded Table Column1",{"Source.Name"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Columns",{{"nmef_monto_det", type number}, {"nmef_monto_neto_des", type number}, {"nmef_monto_neto_cab", type number}, {"nmef_monto_neto_ing", type number}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each ([cmef_sec_ejec] <> null))
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_ResultType = Table
+

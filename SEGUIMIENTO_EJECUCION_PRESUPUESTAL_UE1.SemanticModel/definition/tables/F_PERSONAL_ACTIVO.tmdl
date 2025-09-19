@@ -1,0 +1,154 @@
+table F_PERSONAL_ACTIVO
+	lineageTag: e9b2d8ed-34ed-4beb-9224-03830b676541
+
+	column cmef_tipo_documento
+		dataType: string
+		lineageTag: a2d7caa9-c0bd-4416-9438-67868a29d962
+		summarizeBy: none
+		sourceColumn: cmef_tipo_documento
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_numero_documento
+		dataType: string
+		lineageTag: c2511d1f-79fd-4059-a838-d56d36d7fa9e
+		summarizeBy: none
+		sourceColumn: cmef_numero_documento
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_planilla
+		dataType: string
+		lineageTag: 7318f2ce-c7d7-44b6-9bc6-91780433eadd
+		summarizeBy: none
+		sourceColumn: cmef_tipo_planilla
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_clase_planilla
+		dataType: string
+		lineageTag: 2939d6a4-ba9c-47e9-9626-4bd78aad12b6
+		summarizeBy: none
+		sourceColumn: cmef_clase_planilla
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_apellido_paterno
+		dataType: string
+		lineageTag: f0e61a7b-9501-4e70-b747-5527900b9a31
+		summarizeBy: none
+		sourceColumn: cmef_apellido_paterno
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_apellido_materno
+		dataType: string
+		lineageTag: ab05b076-6740-41c4-8a76-51814173eb48
+		summarizeBy: none
+		sourceColumn: cmef_apellido_materno
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_nombre
+		dataType: string
+		lineageTag: 7fb8fd76-4f93-4f32-b684-d27d200562be
+		summarizeBy: none
+		sourceColumn: cmef_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fecha_nacimiento
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 59d470df-af2a-49e0-b70f-0c1bbb250cdd
+		summarizeBy: none
+		sourceColumn: cmef_fecha_nacimiento
+
+		variation Variation
+			isDefault
+			relationship: 37cfb038-2b86-445c-9c4b-b706a4716530
+			defaultHierarchy: LocalDateTable_4ffd8f9b-76ef-4d77-98e7-dd794cb37af6.'Date Hierarchy'
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cmef_es_titular
+		dataType: string
+		lineageTag: 946235ed-3b44-4d80-a429-1de624753e6c
+		summarizeBy: none
+		sourceColumn: cmef_es_titular
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_es_fallecido
+		dataType: string
+		lineageTag: c0df9831-591c-4403-a149-ae0fe6654aff
+		summarizeBy: none
+		sourceColumn: cmef_es_fallecido
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RANGO INEI' =
+			IF( F_PERSONAL_ACTIVO[EDAD]=0,0,IF(AND(F_PERSONAL_ACTIVO[EDAD]>=1,F_PERSONAL_ACTIVO[EDAD]<=29),1,
+			               IF(AND(F_PERSONAL_ACTIVO[EDAD]>=30,F_PERSONAL_ACTIVO[EDAD]<=44),2,
+			               IF(AND(F_PERSONAL_ACTIVO[EDAD]>=45,F_PERSONAL_ACTIVO[EDAD]<=59),3,
+			               IF(AND(F_PERSONAL_ACTIVO[EDAD]>=60,F_PERSONAL_ACTIVO[EDAD]<=70),4,5))))
+			               )
+		formatString: 0
+		lineageTag: ddac432a-65ad-4565-9c61-1d3f57493831
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RANGO DESCRIP' = RELATED('RANGO INEI'[DESCRIPCION])
+		lineageTag: f08372b9-8ab9-4ec8-a11c-c5361dc3ae57
+		summarizeBy: none
+		sortByColumn: 'RANGO INEI'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column sexo
+		dataType: string
+		lineageTag: 06520c06-d61c-4636-88c5-ff9f66aed59b
+		summarizeBy: none
+		sourceColumn: sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	column EDAD
+		dataType: int64
+		formatString: 0
+		lineageTag: b72ce225-8831-43c7-808d-65496ff0c5a4
+		summarizeBy: sum
+		sourceColumn: EDAD
+
+		annotation SummarizationSetBy = Automatic
+
+	partition F_PERSONAL_ACTIVO-375761b8-1371-48e8-9ea4-99173a45c5b3 = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\WV_PERSONAL_ACTIVO"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File (20)", each #"Transform File (20)"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File (20)"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File (20)", Table.ColumnNames(#"Transform File (20)"(#"Sample File (20)"))),
+				    #"Removed Columns" = Table.RemoveColumns(#"Expanded Table Column1",{"Source.Name"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Columns"),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Duplicates",{{"cmef_fecha_nacimiento", type date}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "AGE", each Date.From(DateTime.LocalNow()) - [cmef_fecha_nacimiento]),
+				    #"Calculated Total Years" = Table.TransformColumns(#"Added Custom",{{"AGE", each Duration.TotalDays(_) / 365, type number}}),
+				    #"Rounded Down" = Table.TransformColumns(#"Calculated Total Years",{{"AGE", Number.RoundDown, Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Rounded Down",{{"AGE", "EDAD"}}),
+				    #"Removed Errors" = Table.RemoveRowsWithErrors(#"Renamed Columns", {"cmef_fecha_nacimiento"})
+				in
+				    #"Removed Errors"
+
+	annotation PBI_ResultType = Table
+

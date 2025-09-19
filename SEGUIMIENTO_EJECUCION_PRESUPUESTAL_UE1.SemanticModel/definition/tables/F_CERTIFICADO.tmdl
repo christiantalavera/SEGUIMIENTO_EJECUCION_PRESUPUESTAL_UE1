@@ -1,0 +1,567 @@
+table F_CERTIFICADO
+	lineageTag: 165e6c5a-0c8b-46e3-b564-3e4ad2ea9370
+
+	column PK_CLASIFICADOR = F_CERTIFICADO[CMEF_ANO_EJE]&F_CERTIFICADO[CMEF_SEC_EJEC]&F_CERTIFICADO[CMEF_ID_CLASIFICADOR]
+		lineageTag: 01267a52-900d-4e0b-bc9c-80b8397077c9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PK_SECFUNC = F_CERTIFICADO[CMEF_ANO_EJE]&F_CERTIFICADO[CMEF_SEC_EJEC]&F_CERTIFICADO[CMEF_SEC_FUNC]
+		lineageTag: 6b70cd85-ac28-4b32-b904-21446966cc29
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RUBRO NOMBRE' = F_CERTIFICADO[CMEF_FUENTE_FINANC]&"-"&F_CERTIFICADO[CMEF_FUENTE_FINANC_NOMBRE]
+		lineageTag: ac39377d-2e34-4009-ace7-c407ad6a3ccd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CLASIFICADOR NOMBRE' = RELATED(CLASIFICADOR[CLASIFICADOR NOMBRE])
+		lineageTag: d3473b33-67e7-40ef-903d-fe83ccc8d07e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'META NOMBRE' = RELATED(DIM_META[META NOMBRE])
+		lineageTag: 61243e60-6935-4c01-b952-bd24f225d779
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RUC NOMBRE' = F_CERTIFICADO[CMEF_RUC]&"-"&F_CERTIFICADO[CMEF_PROVEEDOR_NOMBRE]
+		lineageTag: 702881b3-c49f-43c5-8694-08e8c203439a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TIPO OPERACION NOMBRE' = F_CERTIFICADO[CMEF_TIPO_OPERACION]&"-"&F_CERTIFICADO[CMEF_TIPO_OPERACION_NOMBRE]
+		lineageTag: cf39d556-e83a-4138-b1c6-02ccbc181044
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GLOSA DETALLE' = F_CERTIFICADO[CMEF_SECUENCIA]&" RB:"&F_CERTIFICADO[CMEF_FUENTE_FINANC]&"  "&F_CERTIFICADO[CMEF_GLOSA]
+		lineageTag: 650c3b62-b2a6-4379-b593-9e87df11e221
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PK_CERTIFICADO = F_CERTIFICADO[CMEF_ANO_EJE]&F_CERTIFICADO[CMEF_SEC_EJEC]&F_CERTIFICADO[CMEF_CERTIFICADO]&F_CERTIFICADO[CMEF_SECUENCIA]
+		lineageTag: b94284c5-5665-41ab-8ff8-a5f9bae58775
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TIPO CERTIFICACION NOMBRE' = F_CERTIFICADO[CMEF_TIPO_CERTIFICACION]&"-"&F_CERTIFICADO[CMEF_TIPO_CERTIFICACION_NOMBRE]
+		lineageTag: e391c144-da11-4e52-8453-c53e20312d34
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TIPO ACTIVIDAD PROYECTO' = RELATED(DIM_META[TIPO ACIVIDAD PROYECTO NOMBRE])
+		lineageTag: 187201fa-0e92-4782-9416-0316c9b36693
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PRODUCTO PROYECTO NOMBRE' = RELATED(DIM_META[ACT PROY NOMBRE])
+		lineageTag: 304222f8-12f5-46df-aa4f-cdd3267b0adc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PK_EJECUTORA = F_CERTIFICADO[CMEF_ANO_EJE]&F_CERTIFICADO[CMEF_SEC_EJEC]
+		lineageTag: 58d3d4d5-bf9d-4097-803c-2aa028c94567
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'COD DOC NOMBRE' = F_CERTIFICADO[CMEF_COD_DOC]&"-"&F_CERTIFICADO[CMEF_COD_DOC_NOMBRE]
+		lineageTag: 3549f220-8250-45a5-96b4-11b707de0ab7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DISPOSITIVO LEGAL' = F_CERTIFICADO[CMEF_DISPOSITIVO_LEGAL]&"-"&F_CERTIFICADO[CMEF_DISPOSITIVO_LEGAL_NOMBRE]
+		lineageTag: 41d6e796-e513-4b32-a88c-663421b46723
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PK_CERTIFICADO_PADRE = F_CERTIFICADO[CMEF_ANO_EJE]&F_CERTIFICADO[CMEF_SEC_EJEC]&F_CERTIFICADO[CMEF_CERTIFICADO]
+		lineageTag: 6d86debf-e2b4-44ce-a4f4-e5d46b250b55
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NRO CERTIFICADO' = F_CERTIFICADO[CMEF_ANO_EJE]&"-"&F_CERTIFICADO[CMEF_CERTIFICADO]&"-"&F_CERTIFICADO[CMEF_SECUENCIA]&"-"&F_CERTIFICADO[CMEF_CORRELATIVO]
+		lineageTag: acc881be-5904-468c-8a0f-e8ac46a3587c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ano_eje
+		dataType: string
+		lineageTag: 43984df2-0cd8-47af-89bb-9dc3966eb9b0
+		summarizeBy: none
+		sourceColumn: cmef_ano_eje
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_ejec
+		dataType: string
+		lineageTag: c97b3021-8756-4d5c-94d7-b7ad1c78af45
+		summarizeBy: none
+		sourceColumn: cmef_sec_ejec
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_certificado
+		dataType: string
+		lineageTag: e6988b5b-dd05-4247-ab20-b04022439147
+		summarizeBy: none
+		sourceColumn: cmef_certificado
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_secuencia
+		dataType: string
+		lineageTag: bad9eeb7-0271-4365-8d92-f17871421003
+		summarizeBy: none
+		sourceColumn: cmef_secuencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_correlativo
+		dataType: string
+		lineageTag: b627a0f7-57ad-4045-9919-7eb0b360c77d
+		summarizeBy: none
+		sourceColumn: cmef_correlativo
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_secuencia_padre
+		dataType: string
+		lineageTag: d94d55e3-7885-4e66-b2b6-2bbd89eb75b3
+		summarizeBy: none
+		sourceColumn: cmef_secuencia_padre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_es_compromiso
+		dataType: string
+		lineageTag: 187b0cdd-32fb-41a6-b07f-7eccf10d1615
+		summarizeBy: none
+		sourceColumn: cmef_es_compromiso
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_cod_doc
+		dataType: string
+		lineageTag: 67d75a96-8ce2-4fd2-a69b-d4baf36d3433
+		summarizeBy: none
+		sourceColumn: cmef_cod_doc
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_cod_doc_nombre
+		dataType: string
+		lineageTag: 3138c966-a0ca-4b1e-925e-8efc710687a0
+		summarizeBy: none
+		sourceColumn: cmef_cod_doc_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_num_doc
+		dataType: string
+		lineageTag: d86e04f5-c0cc-4314-91bf-587bf58cbfa3
+		summarizeBy: none
+		sourceColumn: cmef_num_doc
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dmef_fecha_doc
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: db9bfa7c-ab80-49ee-a3e1-7a9167960b55
+		summarizeBy: none
+		sourceColumn: Dmef_fecha_doc
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cmef_glosa
+		dataType: string
+		lineageTag: 1889bc3e-f916-422d-9e3c-b4551a646b35
+		summarizeBy: none
+		sourceColumn: cmef_glosa
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ_agregada
+		dataType: string
+		lineageTag: dd086397-b2e9-46f8-9d78-b5d7e6bd3684
+		summarizeBy: none
+		sourceColumn: cmef_fuente_financ_agregada
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ
+		dataType: string
+		lineageTag: 5fe7f0e9-6b86-4820-bd6d-4852a87e5779
+		summarizeBy: none
+		sourceColumn: cmef_fuente_financ
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ_nombre
+		dataType: string
+		lineageTag: 20fbebb3-6579-47d3-ae7c-879ccdc6d028
+		summarizeBy: none
+		sourceColumn: cmef_fuente_financ_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_id
+		dataType: string
+		lineageTag: 4e959d69-d2ef-4c14-bd98-e80c9c7707c1
+		summarizeBy: none
+		sourceColumn: cmef_tipo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ruc
+		dataType: string
+		lineageTag: c321728c-1830-4b7c-aedf-e8e93f21ba7f
+		summarizeBy: none
+		sourceColumn: cmef_ruc
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_proveedor_nombre
+		dataType: string
+		lineageTag: 16bbe490-fc5d-468f-a46f-4a18e861de75
+		summarizeBy: none
+		sourceColumn: cmef_proveedor_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_func
+		dataType: string
+		lineageTag: b0864fb1-acfe-4164-b138-0a61ea2d763c
+		summarizeBy: none
+		sourceColumn: cmef_sec_func
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_id_clasificador
+		dataType: string
+		lineageTag: a2cbe2f7-ce42-4a11-b44e-a25481371cc5
+		summarizeBy: none
+		sourceColumn: cmef_id_clasificador
+
+		annotation SummarizationSetBy = Automatic
+
+	column nmef_tipo_cambio
+		dataType: double
+		lineageTag: 115e3dda-db66-4a99-ad9f-d6b2904eca32
+		summarizeBy: sum
+		sourceColumn: nmef_tipo_cambio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cmef_moneda
+		dataType: string
+		lineageTag: c41c9e32-354c-4f0d-8c60-52b8b6dfed57
+		summarizeBy: none
+		sourceColumn: cmef_moneda
+
+		annotation SummarizationSetBy = Automatic
+
+	column nmef_monto
+		dataType: double
+		lineageTag: 5b67616c-e0d7-4e7c-a9f7-4d7b7e229a69
+		summarizeBy: sum
+		sourceColumn: nmef_monto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_monto_nacional
+		dataType: double
+		lineageTag: 9fd7cbd6-9972-42f9-aa98-3fd2e971e753
+		summarizeBy: sum
+		sourceColumn: nmef_monto_nacional
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cmef_estado_envio
+		dataType: string
+		lineageTag: 521b33c0-915d-4075-a662-60301732ad5c
+		summarizeBy: none
+		sourceColumn: cmef_estado_envio
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_estado_registro
+		dataType: string
+		lineageTag: 1edf2898-6b2a-4778-8c29-e11109a8784a
+		summarizeBy: none
+		sourceColumn: cmef_estado_registro
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_registro
+		dataType: string
+		lineageTag: e8e27c80-9525-4e17-81fd-42c982840091
+		summarizeBy: none
+		sourceColumn: cmef_tipo_registro
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_registro_nombre
+		dataType: string
+		lineageTag: c7f0b165-468f-42dd-a947-ba24d3bb3812
+		summarizeBy: none
+		sourceColumn: cmef_tipo_registro_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_operacion
+		dataType: string
+		lineageTag: 0fb978b2-f6c8-4b53-9082-093ce3937629
+		summarizeBy: none
+		sourceColumn: cmef_tipo_operacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_operacion_nombre
+		dataType: string
+		lineageTag: 8607871d-0672-4f42-81a0-e2199be69890
+		summarizeBy: none
+		sourceColumn: cmef_tipo_operacion_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_dispositivo_legal
+		dataType: string
+		lineageTag: 87e3cec6-f252-4add-8883-5363d82d3119
+		summarizeBy: none
+		sourceColumn: cmef_dispositivo_legal
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_dispositivo_legal_nombre
+		dataType: string
+		lineageTag: 1bd0573e-fdcd-45b2-989a-c11688b0c03c
+		summarizeBy: none
+		sourceColumn: cmef_dispositivo_legal_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_dispositivo_legal_descripcion
+		dataType: string
+		lineageTag: ba134701-b54c-44c8-b173-c9ea62a99daa
+		summarizeBy: none
+		sourceColumn: cmef_dispositivo_legal_descripcion
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fecha_bd_oracle
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 2f7ffba7-7aff-4d54-9aea-a52ff74c6ab2
+		summarizeBy: none
+		sourceColumn: cmef_fecha_bd_oracle
+
+		variation Variation
+			isDefault
+			relationship: 7674886f-bb39-4927-bdf3-be1a3506e078
+			defaultHierarchy: LocalDateTable_6868b670-4029-4c3a-9cd2-267569b99bfa.'Date Hierarchy'
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cmef_usuario_creacion_clt
+		dataType: string
+		lineageTag: 41eaee35-fae8-4e90-86cb-449b1ef919f4
+		summarizeBy: none
+		sourceColumn: cmef_usuario_creacion_clt
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fecha_creacion_clt
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: aecca154-57da-4a75-b9f0-72380237b883
+		summarizeBy: none
+		sourceColumn: cmef_fecha_creacion_clt
+
+		variation Variation
+			isDefault
+			relationship: d239319f-e50c-4b29-bcac-509d345575c0
+			defaultHierarchy: LocalDateTable_6c45bd31-56e7-48db-accb-10ca793fa1e1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cmef_usuario_modificacion_clt
+		dataType: string
+		lineageTag: aedf22ca-1cd4-4a93-a438-9c17a841854d
+		summarizeBy: none
+		sourceColumn: cmef_usuario_modificacion_clt
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fecha_modificacion_clt
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 36fcaf1d-3b5a-4d2d-a19a-8be0c5b04a67
+		summarizeBy: none
+		sourceColumn: cmef_fecha_modificacion_clt
+
+		variation Variation
+			isDefault
+			relationship: bb8d1174-0bc3-4f9c-8626-49cfbf5aae30
+			defaultHierarchy: LocalDateTable_f188d802-af37-4b6f-bc4c-3df5b9d98285.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cmef_tipo_certificacion
+		dataType: string
+		lineageTag: ac0d7faf-da58-47bd-aca9-bfc1b099e977
+		summarizeBy: none
+		sourceColumn: cmef_tipo_certificacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_tipo_certificacion_nombre
+		dataType: string
+		lineageTag: 950ab1e7-93ac-446f-b78c-462c6e1a1ac9
+		summarizeBy: none
+		sourceColumn: cmef_tipo_certificacion_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ceam_oce_id
+		dataType: string
+		lineageTag: a1bff99a-ca02-4739-b831-d4a97faf418b
+		summarizeBy: none
+		sourceColumn: cmef_ceam_oce_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ceam_requerimiento
+		dataType: string
+		lineageTag: f59b6d19-243d-4f18-9c84-6cee7fe10c6d
+		summarizeBy: none
+		sourceColumn: cmef_ceam_requerimiento
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ceam_oce
+		dataType: string
+		lineageTag: 6dc49ced-5eb6-4850-84ae-f7f44e69cf6e
+		summarizeBy: none
+		sourceColumn: cmef_ceam_oce
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_ceam_fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 742b7ef6-1abc-492d-ad30-9129247d6d60
+		summarizeBy: none
+		sourceColumn: cmef_ceam_fecha
+
+		variation Variation
+			isDefault
+			relationship: c14cd536-50ff-4ca7-a09d-70ec2e8ddfb4
+			defaultHierarchy: LocalDateTable_a5d4e5c2-7f9d-4810-b793-f36b26fd2875.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cmef_ceam_ruc
+		dataType: string
+		lineageTag: e10edcb1-8e51-4ba7-9621-42d568372d9f
+		summarizeBy: none
+		sourceColumn: cmef_ceam_ruc
+
+		annotation SummarizationSetBy = Automatic
+
+	column nmef_ceam_monto
+		dataType: double
+		lineageTag: 5049ef54-0da5-491f-b778-8426963ece8f
+		summarizeBy: sum
+		sourceColumn: nmef_ceam_monto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_monto_certificado
+		dataType: double
+		lineageTag: 70d0607e-88e0-49f0-a3cc-c7f299b292fe
+		summarizeBy: sum
+		sourceColumn: nmef_monto_certificado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nmef_monto_comprometido_anual
+		dataType: double
+		lineageTag: 5e418193-3090-42a3-8b42-6205fe1697bc
+		summarizeBy: sum
+		sourceColumn: nmef_monto_comprometido_anual
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PK_CERTIFICADO_SEC = F_CERTIFICADO[cmef_ano_eje]&F_CERTIFICADO[cmef_sec_ejec]&F_CERTIFICADO[cmef_certificado]&F_CERTIFICADO[cmef_secuencia_padre]
+		lineageTag: 4455c0f5-39d2-4fa5-84e8-be8f5ab6bc66
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition F_CERTIFICADO-fb298b37-0bdc-44f8-8bd8-5976030c12b2 = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\UES_SERVICE_SIAF\SERVICE_SIAF_0196\CSV\F_CERTIFICADO"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File (6)", each #"Transform File (6)"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File (6)"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File (6)", Table.ColumnNames(#"Transform File (6)"(#"Sample File (6)"))),
+				    #"Removed Columns" = Table.RemoveColumns(#"Expanded Table Column1",{"Source.Name"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Columns",{{"nmef_ceam_monto", type number}, {"nmef_monto_certificado", type number}, {"nmef_monto_comprometido_anual", type number}, {"nmef_monto_nacional", type number}, {"nmef_monto", type number}, {"nmef_tipo_cambio", type number}, {"cmef_fecha_doc", type date}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"cmef_fecha_doc", "Dmef_fecha_doc"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"cmef_fecha_creacion_clt", type date}, {"cmef_fecha_modificacion_clt", type date}, {"cmef_ceam_fecha", type date}, {"cmef_fecha_bd_oracle", type date}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

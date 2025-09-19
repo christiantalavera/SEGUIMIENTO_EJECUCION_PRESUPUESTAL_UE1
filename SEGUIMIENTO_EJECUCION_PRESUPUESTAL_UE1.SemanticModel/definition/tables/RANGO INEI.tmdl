@@ -1,0 +1,34 @@
+table 'RANGO INEI'
+	lineageTag: df9ecb1e-d25e-48b0-ae26-1cf7ebf471f5
+
+	column 'RANGO INEI'
+		dataType: int64
+		formatString: 0
+		lineageTag: 86eedc88-b8da-4afe-abde-a7e6e841b361
+		summarizeBy: none
+		sourceColumn: RANGO INEI
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCRIPCION
+		dataType: string
+		lineageTag: 4467fa07-ead1-428a-b4e0-5dc238cd1b46
+		summarizeBy: none
+		sourceColumn: DESCRIPCION
+		sortByColumn: 'RANGO INEI'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'RANGO INEI-ce1741ef-3e7c-4a94-8c3a-be93aac094ea' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("VczBCoMwDMbxVwk5OfDQaju3Y6BFNtSAcbuUPpTP5IsZLQx3ze//JSU0WOPEMMf+JctMgTHXCa1e3/yNUxSo7AMImifQtrLcTm/UKXyGhQV+XWu0c+7atZeucl7d//1x6iHC/Vh2pgic4ot0VmUkKYQ57w==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"RANGO INEI" = _t, DESCRIPCION = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"RANGO INEI", Int64.Type}, {"DESCRIPCION", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

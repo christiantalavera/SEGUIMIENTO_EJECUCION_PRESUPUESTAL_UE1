@@ -1,0 +1,33 @@
+table INDICADOR
+	lineageTag: 59457eb8-7c46-4653-b974-b079f0a67c95
+
+	column INDICADOR
+		dataType: string
+		lineageTag: 13eddaa7-6d24-45d0-94a7-40dd8354f0b4
+		summarizeBy: none
+		sourceColumn: INDICADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALOR
+		dataType: int64
+		formatString: 0
+		lineageTag: cfb8b823-feeb-4cc7-a039-e135df89d266
+		summarizeBy: sum
+		sourceColumn: VALOR
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition INDICADOR-d71552c1-ec1e-4eb2-8df0-83711a784622 = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WcnH1UfB1DVbSUTJUitWJVnKEcY2UYmMB", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [INDICADOR = _t, VALOR = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"INDICADOR", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

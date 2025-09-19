@@ -1,0 +1,29 @@
+{
+  "version": "3.0.2",
+  "author": {
+    "name": "Fredrik Hedenström",
+    "email": "fredrik.hedenstrom@outlook.com"
+  },
+  "resources": [
+    {
+      "resourceId": "rId0",
+      "sourceType": 5,
+      "file": "resources/summaryTableEBA1E7D9C77B47D0914D7D98B4D120DC.pbiviz.json"
+    }
+  ],
+  "visual": {
+    "guid": "summaryTableEBA1E7D9C77B47D0914D7D98B4D120DC",
+    "name": "summaryTable",
+    "displayName": "Summary Table",
+    "version": "3.0.2",
+    "description": "The summary table is a custom visual that allows you to define tables in Power BI with summary rows and custom styling. The most common scenario for using this custom visual is to create various income statement reports.",
+    "supportUrl": "http://www.fredrikhedenstrom.com",
+    "gitHubUrl": "https://github.com/fredrikheden/summarytable",
+    "visualClassName": "Visual"
+  },
+  "metadata": {
+    "pbivizjson": {
+      "resourceId": "rId0"
+    }
+  }
+}

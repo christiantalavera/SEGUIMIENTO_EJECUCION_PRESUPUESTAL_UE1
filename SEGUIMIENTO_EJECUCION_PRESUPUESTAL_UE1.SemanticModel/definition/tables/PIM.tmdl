@@ -1,0 +1,153 @@
+table PIM
+	lineageTag: dba0cb2d-9d6e-4caf-ae94-0a62bc7a42c5
+
+	column cmef_ano_eje
+		lineageTag: d5938fd5-1079-42db-9f29-e58fe90cf054
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [cmef_ano_eje]
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_ejec
+		lineageTag: acedca21-bb6d-46f3-9f79-4e3503f6f852
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [cmef_sec_ejec]
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_func
+		lineageTag: aca76998-125c-480d-a37f-ea26b8ee8dd0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [cmef_sec_func]
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_origen
+		lineageTag: 42d04514-1c27-4765-8f67-bd5a8d96a170
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [cmef_origen]
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ
+		lineageTag: 7352ab95-1ddc-4742-9026-6775630eed78
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [cmef_fuente_financ]
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ_Nombre
+		lineageTag: f292c8d2-fb36-483e-b12d-7ba7cf6796ec
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [cmef_fuente_financ_Nombre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_id_clasificador
+		lineageTag: 185f4e52-c8b9-4111-bd8e-d5efa314b808
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [cmef_id_clasificador]
+
+		annotation SummarizationSetBy = Automatic
+
+	column monto
+		lineageTag: d4a18c62-bac6-47b9-b204-2891fec5b21e
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [monto]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fecha_aprueba
+		dataType: dateTime
+		formatString: d/mm/yyyy
+		lineageTag: 1e6754dd-5170-49e6-9a7e-6458cc9eeef0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [fecha_aprueba]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column tipo_modificacion
+		lineageTag: ee7252fb-396e-49d5-8326-3b0a4da5adb5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [tipo_modificacion]
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_modificacion_nombre
+		lineageTag: 80a75b00-a365-4405-92ac-f62e2e1816bc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [tipo_modificacion_nombre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RUBRO NOMBRE' = PIM[cmef_fuente_financ]&"-"&PIM[cmef_fuente_financ_Nombre]
+		lineageTag: 1d158d8f-dbf6-4de1-96e2-1e893ba37f61
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PK CLASIFICADOR' = PIM[cmef_ano_eje]&PIM[cmef_sec_ejec]&PIM[cmef_id_clasificador]
+		lineageTag: 9ba243f4-e112-4afa-bb6a-994392004dba
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PK_SECfUNC = PIM[cmef_ano_eje]&PIM[cmef_sec_ejec]&PIM[cmef_sec_func]
+		lineageTag: 4378cb15-fc92-4f6f-ae4f-6efa257c07aa
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PIM-ae3a6567-06ae-4f6f-be24-8011d6f3ed4e = calculated
+		mode: import
+		source = ```
+				
+				VAR A = SELECTCOLUMNS(MODIFICACION,"cmef_ano_eje",MODIFICACION[CMEF_ANO_EJE],
+				                                 "cmef_sec_ejec",MODIFICACION[CMEF_SEC_EJEC],
+				                                 "cmef_sec_func",MODIFICACION[CMEF_SEC_FUNC],
+				                                "cmef_origen",MODIFICACION[CMEF_ORIGEN],
+				                                "cmef_fuente_financ",MODIFICACION[CMEF_FUENTE_FINANC],
+				                                "cmef_fuente_financ_Nombre",MODIFICACION[CMEF_FUENTE_FINANC_NOMBRE],
+				                                "cmef_id_clasificador",MODIFICACION[CMEF_id_CLASIFICADOR],
+				                                "monto",MODIFICACION[NMEF_MODIFICACION],
+				                                "fecha_aprueba",MODIFICACION[DMEF_FECHA],
+				                                "tipo_modificacion",MODIFICACION[cmef_tipo_modificacion],
+				                                "tipo_modificacion_nombre",MODIFICACION[cmef_tipo_modificacion_nombre])
+				                  
+				VAR B = SELECTCOLUMNS(PIA,"cmef_ano_eje",PIA[CMEF_ANO_EJE],
+				                          "cmef_sec_ejec",PIA[CMEF_SEC_EJEC],
+				                          "cmef_sec_func",PIA[CMEF_SEC_FUNC],
+				                          "cmef_origen",PIA[CMEF_ORIGEN],
+				                          "cmef_fuente_financ",PIA[CMEF_FUENTE_FINANC],
+				                          "cmef_fuente_financ_nombre",PIA[CMEF_FUENTE_FINANC_NOMBRE],
+				                          "cmef_id_clasificador",PIA[CMEF_ID_CLASIFICADOR],
+				                          "monto",PIA[MONTO],
+				                          "fecha_aprueba",PIA[FECHA_APRUEBA],
+				                          "tipo_modificacion","000",
+				                          "tipo_modificacion_nombre",PIA[TIPO_MODIFICACION])
+				                          
+				VAR RESULT =  UNION(A,B)
+				
+				   return RESULT 
+				
+				```
+
+	annotation PBI_Id = c6b6c0ef768b44859f3d9be58224fe2f
+

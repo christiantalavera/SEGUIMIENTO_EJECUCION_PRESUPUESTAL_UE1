@@ -1,0 +1,92 @@
+table VW_COMPROMISO_ANUAL
+	lineageTag: c2fc1c73-ea38-4f19-922a-ee53e0c83b69
+
+	column cmef_ano_eje
+		dataType: string
+		lineageTag: 126a086c-85a5-41ec-b764-abff688baec2
+		summarizeBy: none
+		sourceColumn: cmef_ano_eje
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_sec_ejec
+		dataType: string
+		lineageTag: 35bfed49-fd1c-45ca-9ad4-cef73e329a97
+		summarizeBy: none
+		sourceColumn: cmef_sec_ejec
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_certificado
+		dataType: string
+		lineageTag: fc86371e-5b01-4810-97a7-f80b1cff7d03
+		summarizeBy: none
+		sourceColumn: cmef_certificado
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_secuencia
+		dataType: string
+		lineageTag: 504ef6e6-dc73-415b-b4a3-5cb35d5a2e6b
+		summarizeBy: none
+		sourceColumn: cmef_secuencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_glosa
+		dataType: string
+		lineageTag: f5a287d2-5bef-4171-956a-7333f800a960
+		summarizeBy: none
+		sourceColumn: cmef_glosa
+
+		annotation SummarizationSetBy = Automatic
+
+	column cmef_fuente_financ
+		dataType: string
+		lineageTag: b464cf85-7626-44e5-ba8e-59b1c06f476a
+		summarizeBy: none
+		sourceColumn: cmef_fuente_financ
+
+		annotation SummarizationSetBy = Automatic
+
+	column NMEF_MONTO_CERTIFICADO
+		dataType: double
+		lineageTag: 22c38f27-550c-40c5-9ddf-5e3a5f321f3e
+		summarizeBy: sum
+		sourceColumn: NMEF_MONTO_CERTIFICADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NMEF_MONTO_COMPROMETIDO_ANUAL
+		dataType: double
+		lineageTag: 4806fda8-e5de-42bb-ba43-62da2d5a2815
+		summarizeBy: sum
+		sourceColumn: NMEF_MONTO_COMPROMETIDO_ANUAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cmef_secuencia_padre
+		dataType: string
+		lineageTag: f70ff79d-e3e5-4857-8f0f-c26ab58663c1
+		summarizeBy: none
+		sourceColumn: cmef_secuencia_padre
+
+		annotation SummarizationSetBy = Automatic
+
+	partition VW_COMPROMISO_ANUAL-2e5d63dd-ebf8-495a-9cae-ea3c788c44dc = m
+		mode: import
+		source =
+				let
+				    Source = F_CERTIFICADO,
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([cmef_es_compromiso] = "S")),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Filtered Rows",{"cmef_ano_eje", "cmef_sec_ejec", "cmef_certificado", "cmef_secuencia", "cmef_secuencia_padre", "cmef_glosa", "cmef_fuente_financ", "nmef_monto_certificado", "nmef_monto_comprometido_anual"}),
+				    #"Grouped Rows" = Table.Group(#"Removed Other Columns", {"cmef_ano_eje", "cmef_sec_ejec", "cmef_certificado", "cmef_secuencia", "cmef_secuencia_padre", "cmef_glosa", "cmef_fuente_financ"}, {{"NMEF_MONTO_CERTIFICADO", each List.Sum([nmef_monto_certificado]), type nullable number}, {"NMEF_MONTO_COMPROMETIDO_ANUAL", each List.Sum([nmef_monto_comprometido_anual]), type nullable number}})
+				in
+				    #"Grouped Rows"
+
+	annotation PBI_ResultType = Table
+
